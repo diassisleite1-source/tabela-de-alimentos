@@ -1,1682 +1,1381 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Silene Rodrigues Nutre — Ficha Técnica de Alimentos</title>
-  <style>
-    :root {
-      --bg: #f6f4f0;
-      --card: #ffffff;
-      --ink: #1e293b;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --slate: #0f172a;
-      --terracotta: #ea580c;
-      --terracotta-dark: #c2410c;
-      --teal: #0f766e;
-      --teal-soft: #f0fdfa;
-      --purple: #5b21b6;
-      --purple-soft: #f5f3ff;
-      --emerald: #065f46;
-      --emerald-soft: #ecfdf5;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --blue: #1d4ed8;
-      --blue-soft: #eff6ff;
-      --gray-soft: #f1f5f9;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Cabeçalho Robusto */
-    .brand-header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #334155 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 22px 20px;
-      border-bottom: 5px solid var(--terracotta);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
-    }
-
-    .brand-badge {
-      display: inline-block;
-      background: var(--terracotta);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: clamp(1.7rem, 5.5vw, 2.5rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.08;
-      text-transform: uppercase;
-    }
-
-    .brand-subtitle {
-      margin: 8px 0 0;
-      color: #cbd5e1;
-      font-size: 0.96rem;
-    }
-
-    /* Painel de Entrada */
-    .input-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 600px) {
-      .form-grid {
-        grid-template-columns: 1.8fr 1fr;
-      }
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--slate);
-      margin-bottom: 6px;
-    }
-
-    .field input {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      background: #ffffff;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .field input:focus {
-      border-color: var(--terracotta);
-    }
-
-    .actions-row {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn-primary {
-      flex: 1 1 210px;
-      background: var(--terracotta);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 13px 18px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.2s, opacity 0.2s;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--terracotta-dark);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
-
-    .btn-secondary {
-      background: #f1f5f9;
-      color: var(--slate);
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-secondary:hover {
-      background: #e2e8f0;
-    }
-
-    .quick-picks {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .quick-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .chip {
-      background: #fff7ed;
-      color: #9a3412;
-      border: 1px solid #fed7aa;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chip:hover {
-      background: #ffedd5;
-    }
-
-    .env-bar {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .env-btn {
-      background: #f8fafc;
-      color: var(--slate);
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .env-btn.active {
-      background: var(--teal);
-      color: #ffffff;
-      border-color: var(--teal);
-    }
-
-    .pct-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--slate);
-    }
-
-    .pct-box input {
-      width: 64px;
-      padding: 4px 6px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      text-align: center;
-      border: 1px solid #94a3b8;
-      border-radius: 8px;
-      background: #ffffff;
-      color: var(--slate);
-      outline: none;
-    }
-
-    .pct-box input:focus {
-      border-color: var(--terracotta);
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--teal);
-      min-height: 20px;
-    }
-
-    .web-ref-box {
-      margin-top: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    /* Seções Coloridas em Coluna Única */
-    .hidden {
-      display: none !important;
-    }
-
-    #resultadoArea {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .section-card {
-      background: var(--card);
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-
-    .section-head {
-      padding: 14px 18px;
-      color: #ffffff;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
-    .section-pill {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .btn-clear-hist {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-clear-hist:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    .section-body {
-      padding: 16px 18px;
-    }
-
-    /* Azul Petróleo: Rendimento e Porções */
-    .head-teal { background: var(--teal); }
-    .body-teal { background: var(--teal-soft); }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (min-width: 600px) {
-      .metrics-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .metric-box {
-      background: #ffffff;
-      border: 1px solid #99f6e4;
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .metric-title {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--teal);
-    }
-
-    .metric-val {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--slate);
-      margin: 4px 0;
-    }
-
-    .metric-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .stepper button {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--teal);
-      background: #ffffff;
-      color: var(--teal);
-      font-size: 1.1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .stepper span {
-      font-size: 1.15rem;
-      font-weight: 900;
-      min-width: 28px;
-      text-align: center;
-    }
-
-    /* Roxo: Informações Nutricionais */
-    .head-purple { background: var(--purple); }
-    .body-purple { background: var(--purple-soft); }
-
-    .nutri-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .tag-purple {
-      background: #ede9fe;
-      color: var(--purple);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .nutri-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 600px) {
-      .nutri-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .nutri-item {
-      background: #ffffff;
-      border: 1px solid #ddd6fe;
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .nutri-name {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--purple);
-      text-transform: uppercase;
-    }
-
-    .nutri-num {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--slate);
-      margin-top: 2px;
-    }
-
-    .nutri-total {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Verde Esmeralda: Ingredientes */
-    .head-emerald { background: var(--emerald); }
-    .body-emerald { background: var(--emerald-soft); }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      background: #ffffff;
-      border-radius: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #ffffff;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid #d1fae5;
-      font-size: 0.9rem;
-    }
-
-    th {
-      background: #a7f3d0;
-      color: var(--emerald);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Âmbar: Acompanhamentos */
-    .head-amber { background: var(--amber); }
-    .body-amber { background: var(--amber-soft); }
-
-    .acompanhamento-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .acomp-card {
-      background: #ffffff;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .acomp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .acomp-title {
-      font-weight: 800;
-      color: var(--slate);
-    }
-
-    .acomp-qty {
-      background: #fef3c7;
-      color: var(--amber);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .acomp-desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    /* Azul Royal: Modo de Preparo e Dicas */
-    .head-blue { background: var(--blue); }
-    .body-blue { background: var(--blue-soft); }
-
-    .steps-list {
-      margin: 0;
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .steps-list li {
-      background: #ffffff;
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-    }
-
-    .tip-box {
-      margin-top: 12px;
-      background: #ffffff;
-      border-left: 4px solid var(--blue);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
-      color: var(--slate);
-    }
-
-    /* Histórico com botão de excluir */
-    .head-gray { background: #334155; }
-    .body-gray { background: var(--gray-soft); }
-
-    .history-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .history-pill {
-      display: inline-flex;
-      align-items: center;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .history-btn {
-      background: transparent;
-      border: none;
-      padding: 7px 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--slate);
-      cursor: pointer;
-    }
-
-    .history-btn:hover {
-      color: var(--terracotta);
-      background: #fff7ed;
-    }
-
-    .history-del {
-      background: transparent;
-      border: none;
-      border-left: 1px solid #e2e8f0;
-      padding: 7px 9px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .history-del:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-      }
-      .input-card, .actions-row, .quick-picks, .env-bar, .stepper button, .section-gray, .btn-secondary {
-        display: none !important;
-      }
-      .container {
-        max-width: 100%;
-        padding: 0;
-      }
-      .section-card {
-        box-shadow: none;
-        break-inside: avoid;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Light Wars AR - 360° Espacial</title>
+    <!-- Tailwind CSS para layout responsivo e utilitários -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fontes sci-fi de alta legibilidade */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: #050a14;
+            color: #e0f7ff;
+            font-family: 'Rajdhani', sans-serif;
+            touch-action: none;
+        }
+
+        .font-display {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Vídeo da câmera traseira em tela cheia */
+        #camera-feed {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            background: #000;
+        }
+
+        /* Canvas principal do jogo (drones projetados, lasers, partículas) */
+        #game-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* Fallback sci-fi animado caso a câmera não esteja disponível */
+        #fallback-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.14) 0%, rgba(5, 10, 20, 0.96) 70%),
+                linear-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 44px 44px, 44px 44px;
+            display: block;
+        }
+
+        /* Canvas principal do jogo (drones projetados, lasers, partículas) */
+        #game-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: block;
+            cursor: grab;
+        }
+
+        #game-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Scanlines táticas sutis */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            z-index: 12;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 3px,
+                rgba(0, 0, 0, 0.07) 4px
+            );
+        }
+
+        /* Flash vermelho nas bordas ao levar dano */
+        #damage-flash {
+            position: fixed;
+            inset: 0;
+            z-index: 15;
+            pointer-events: none;
+            box-shadow: inset 0 0 90px 28px rgba(255, 0, 85, 0.85);
+            background: rgba(255, 0, 60, 0.18);
+            opacity: 0;
+            transition: opacity 0.15s ease-out;
+        }
+
+        /* Flash ciano sutil ao disparar */
+        #muzzle-flash {
+            position: fixed;
+            inset: 0;
+            z-index: 14;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 88%, rgba(0, 240, 255, 0.35), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.08s ease-out;
+        }
+
+        /* Mira central fixa */
+        #crosshair {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            pointer-events: none;
+            transition: transform 0.08s ease-out, filter 0.1s ease-out;
+        }
+
+        #crosshair .ch-stroke {
+            stroke: #00f0ff;
+            transition: stroke 0.1s ease;
+        }
+
+        #crosshair .ch-dot {
+            fill: #39ff14;
+            transition: fill 0.1s ease;
+        }
+
+        /* Estado de mira travada no alvo */
+        #crosshair.locked {
+            transform: translate(-50%, -50%) scale(1.12);
+            filter: drop-shadow(0 0 12px #ff2a55);
+        }
+
+        #crosshair.locked .ch-stroke {
+            stroke: #ff2a55;
+        }
+
+        #crosshair.locked .ch-dot {
+            fill: #ff2a55;
+        }
+
+        #crosshair.firing {
+            transform: translate(-50%, -50%) scale(1.28) rotate(10deg);
+        }
+
+        /* Painéis translúcidos estilo cyberpunk */
+        .hud-panel {
+            background: rgba(5, 14, 28, 0.76);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 240, 255, 0.38);
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.16);
+        }
+
+        /* Radar circular */
+        #radar-canvas {
+            display: block;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+        }
+
+        /* Botão de tiro grande */
+        #fire-btn {
+            background: radial-gradient(circle at 30% 30%, #00f0ff, #0077ff 65%, #003388);
+            border: 3px solid #9ff8ff;
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.65), inset 0 0 16px rgba(255, 255, 255, 0.35);
+            transition: transform 0.06s ease, box-shadow 0.06s ease;
+        }
+
+        #fire-btn.locked-btn {
+            background: radial-gradient(circle at 30% 30%, #ff5c7c, #ff0044 65%, #880022);
+            border-color: #ffb3c4;
+            box-shadow: 0 0 30px rgba(255, 0, 68, 0.85), inset 0 0 18px rgba(255, 255, 255, 0.4);
+        }
+
+        #fire-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* Setas de direção nas bordas da tela */
+        .edge-arrow {
+            position: fixed;
+            z-index: 22;
+            pointer-events: none;
+            color: #ff9900;
+            filter: drop-shadow(0 0 10px rgba(255, 102, 0, 0.9));
+            animation: pulseArrow 0.8s ease-in-out infinite alternate;
+            display: none;
+        }
+
+        @keyframes pulseArrow {
+            from { opacity: 0.45; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1.1); }
+        }
+
+        .hp-bar-fill {
+            transition: width 0.25s ease-out, background-color 0.25s ease-out;
+        }
+    </style>
 </head>
 <body>
-  <main class="container">
-    <!-- Cabeçalho Robusto -->
-    <header class="brand-header">
-      <span class="brand-badge">Nutrição &amp; Gastronomia</span>
-      <h1 class="brand-title">Silene Rodrigues Nutre</h1>
-      <p class="brand-subtitle">Ficha técnica de alimentos, rendimento, porções por ambiente, informações nutricionais e acompanhamentos.</p>
+    <!-- Câmera Traseira AR (sempre visível em tela cheia no fundo) -->
+    <video id="camera-feed" autoplay playsinline muted></video>
+
+    <!-- Aviso explícito de erro de câmera (sem esconder o motivo) -->
+    <div id="camera-error-modal" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-slate-950/90 backdrop-blur-md hidden">
+        <div class="hud-panel rounded-3xl p-6 max-w-md w-full text-center border-rose-500/70">
+            <div class="inline-block px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 text-[11px] font-display tracking-widest mb-3">
+                ERRO NA CÂMERA TRASEIRA
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Não foi possível abrir a câmera</h3>
+            <p id="camera-error-reason" class="text-sm text-rose-200 bg-rose-950/50 border border-rose-500/40 rounded-xl p-3 mb-4 text-left break-words"></p>
+            <p class="text-xs text-slate-300 mb-5 leading-relaxed">
+                Dica: no celular, o navegador exige <strong>HTTPS</strong> (ex: GitHub Pages, Vercel ou Netlify) e permissão de câmera liberada. Abrir direto como arquivo local (<code>file://</code>) bloqueia a câmera.
+            </p>
+            <button id="retry-camera-btn" type="button" class="w-full py-3.5 rounded-2xl font-display font-bold text-sm tracking-wider text-slate-950 bg-gradient-to-r from-cyan-300 to-emerald-300 hover:brightness-110 active:scale-95 transition">
+                TENTAR CÂMERA NOVAMENTE
+            </button>
+        </div>
+    </div>
+
+    <!-- Scanlines sutis -->
+    <div class="scanlines"></div>
+
+    <!-- Canvas principal (drones projetados em 360°, lasers, partículas) -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Efeitos de flash -->
+    <div id="muzzle-flash"></div>
+    <div id="damage-flash"></div>
+
+    <!-- Setas direcionais para localizar o drone mais próximo fora da tela -->
+    <div id="arrow-left" class="edge-arrow left-3 top-1/2 -translate-y-1/2">
+        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    </div>
+    <div id="arrow-right" class="edge-arrow right-3 top-1/2 -translate-y-1/2">
+        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+    </div>
+    <div id="arrow-up" class="edge-arrow top-28 left-1/2 -translate-x-1/2">
+        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+    </div>
+    <div id="arrow-down" class="edge-arrow bottom-28 left-1/2 -translate-x-1/2">
+        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+    </div>
+
+    <!-- Mira central fixa -->
+    <div id="crosshair" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+            <circle class="ch-stroke" cx="50" cy="50" r="34" fill="none" stroke-width="2.5" stroke-dasharray="14 10" />
+            <circle class="ch-dot" cx="50" cy="50" r="4.5" />
+            <line class="ch-stroke" x1="50" y1="4" x2="50" y2="24" stroke-width="3" stroke-linecap="round" />
+            <line class="ch-stroke" x1="50" y1="76" x2="50" y2="96" stroke-width="3" stroke-linecap="round" />
+            <line class="ch-stroke" x1="4" y1="50" x2="24" y2="50" stroke-width="3" stroke-linecap="round" />
+            <line class="ch-stroke" x1="76" y1="50" x2="96" y2="50" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <div id="lock-label" class="hidden absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap font-display text-[10px] font-bold tracking-widest text-rose-400 bg-slate-950/80 px-2 py-0.5 rounded border border-rose-500/60">
+            ALVO TRAVADO
+        </div>
+    </div>
+
+    <!-- HUD SUPERIOR -->
+    <header id="hud-top" class="fixed top-0 left-0 right-0 z-30 p-3 flex items-start justify-between gap-2 hidden pointer-events-none">
+        <!-- Radar Tático Circular (Canto Superior Esquerdo) -->
+        <div class="hud-panel rounded-full p-1 pointer-events-auto">
+            <canvas id="radar-canvas" width="96" height="96"></canvas>
+        </div>
+
+        <!-- Centro: Pontos, Onda e Barra de Vida -->
+        <div class="flex flex-col items-center gap-1.5 flex-1 max-w-[210px]">
+            <div class="hud-panel rounded-xl px-3 py-1.5 w-full flex items-center justify-around">
+                <div class="text-center">
+                    <div class="text-[9px] font-bold tracking-widest text-cyan-300">PONTOS</div>
+                    <div id="score-text" class="font-display text-base font-bold text-white leading-tight">0</div>
+                </div>
+                <div class="h-6 w-px bg-cyan-500/30"></div>
+                <div class="text-center">
+                    <div class="text-[9px] font-bold tracking-widest text-fuchsia-300">ONDA</div>
+                    <div id="wave-text" class="font-display text-base font-bold text-fuchsia-400 leading-tight">1</div>
+                </div>
+            </div>
+            <div class="hud-panel rounded-xl px-2.5 py-1.5 w-full">
+        <!-- Direita: Áudio, Volume e Recalibrar Centro -->
+        <div class="flex flex-col items-end gap-1.5 pointer-events-auto">
+            <div class="flex items-center gap-1.5">
+                <button id="audio-toggle" type="button" class="hud-panel rounded-xl p-2 text-cyan-300 hover:text-white" title="Ativar/Silenciar Som" aria-label="Som">
+                    <svg id="audio-icon-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+                    </svg>
+                    <svg id="audio-icon-off" class="w-5 h-5 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="hud-panel rounded-xl px-2 py-1 flex items-center gap-1.5">
+                <span class="text-[9px] font-display text-cyan-300">VOL</span>
+                <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.6" class="w-16 accent-cyan-400 cursor-pointer" aria-label="Volume">
+            </div>
+            <button id="recenter-btn" type="button" class="hud-panel rounded-xl px-2.5 py-1.5 text-[9px] font-display font-bold text-cyan-200 tracking-wider hover:bg-cyan-500/20 active:scale-95 transition" title="Recalibrar Centro">
+                RECALIBRAR CENTRO
+            </button>
+        </div>
     </header>
 
-    <!-- Painel de Entrada -->
-    <section class="input-card">
-      <div class="form-grid">
-        <div class="field">
-          <label for="pratoInput">1. Nome do Prato</label>
-          <input
-            id="pratoInput"
-            type="text"
-            placeholder="Ex.: Feijoada completa, Frango grelhado, Strogonoff..."
-            autocomplete="off"
-          />
-        </div>
-        <div class="field">
-          <label for="pessoasInput">2. Quantidade de Pessoas</label>
-          <input
-            id="pessoasInput"
-            type="number"
-            min="1"
-            max="500"
-            value="4"
-          />
-        </div>
-      </div>
+    <!-- Banner de status rápido -->
+    <div id="status-banner" class="fixed top-28 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full hud-panel font-display text-[11px] sm:text-xs tracking-widest text-cyan-200 hidden pointer-events-none whitespace-nowrap"></div>
 
-      <div class="env-bar" id="envBar">
-        <span class="quick-label">Ambiente / Porção:</span>
-        <button type="button" class="env-btn active" data-env="salao" data-pct="100">Salão (100%)</button>
-        <button type="button" class="env-btn" data-env="delivery" data-pct="115">Delivery / Marmita (+15%)</button>
-        <button type="button" class="env-btn" data-env="buffet" data-pct="85">Buffet / Evento (-15%)</button>
-        <button type="button" class="env-btn" data-env="dieta" data-pct="75">Nutrição / Dieta (-25%)</button>
-        <button type="button" class="env-btn" data-env="local3kg" data-pct="30">Padrão do Local (30% · 3kg/90p)</button>
-        <button type="button" class="env-btn" data-env="personalizado">Personalizado</button>
-        <span class="pct-box">
-          <label for="porcentagemInput" style="margin:0;font-size:0.78rem;">Porcentagem:</label>
-          <input
-            id="porcentagemInput"
-            type="number"
-            min="1"
-            max="500"
-            step="1"
-            value="100"
-            aria-label="Porcentagem que vai no prato"
-          />
-          <span>%</span>
-        </span>
-      </div>
-
-      <div class="actions-row">
-        <button type="button" class="btn-primary" id="gerarBtn">Pesquisar e Montar Ficha</button>
-        <button type="button" class="btn-secondary" id="copiarBtn">Copiar WhatsApp</button>
-        <button type="button" class="btn-secondary" id="imprimirBtn">Imprimir / PDF</button>
-      </div>
-
-      <div class="quick-picks">
-        <span class="quick-label">Exemplos rápidos:</span>
-        <button type="button" class="chip" data-prato="Strogonoff de Frango">Strogonoff de Frango</button>
-        <button type="button" class="chip" data-prato="Feijoada Completa">Feijoada Completa</button>
-        <button type="button" class="chip" data-prato="Frango Grelhado com Legumes">Frango Grelhado</button>
-        <button type="button" class="chip" data-prato="Moqueca de Peixe">Moqueca de Peixe</button>
-        <button type="button" class="chip" data-prato="Baião de Dois">Baião de Dois</button>
-      </div>
-
-      <div class="status-msg" id="statusMsg">Digite o nome do prato e a quantidade de pessoas e clique em "Pesquisar e Montar Ficha".</div>
-      <div class="web-ref-box hidden" id="webRefBox"></div>
-    </section>
-
-    <!-- Área de Resultados -->
-    <section id="resultadoArea" class="hidden">
-      <!-- Rendimento e Porções -->
-      <article class="section-card">
-        <div class="section-head head-teal">
-          <h2 id="tituloPrato">Ficha Técnica</h2>
-          <span class="section-pill" id="badgePessoas">4 pessoas · Salão (100%)</span>
-        </div>
-        <div class="section-body body-teal">
-          <div class="metrics-grid">
-            <div class="metric-box">
-              <div class="metric-title">Rendimento Total</div>
-              <div class="metric-val" id="rendimentoTotal">0 g</div>
-              <div class="metric-sub" id="fatorCoccao">Fator: 1.00</div>
+    <!-- HUD INFERIOR -->
+    <footer id="hud-bottom" class="fixed bottom-0 left-0 right-0 z-30 p-4 flex items-end justify-between gap-2 hidden pointer-events-none">
+        <!-- Munição + Recarregar -->
+        <div class="flex flex-col gap-2 pointer-events-auto">
+            <div class="hud-panel rounded-xl px-3.5 py-2 text-center">
+                <div class="text-[10px] font-bold tracking-widest text-cyan-300">MUNIÇÃO</div>
+                <div class="font-display text-2xl font-black text-white">
+                    <span id="ammo-current">12</span><span class="text-cyan-400/70 text-base"> / 12</span>
+                </div>
             </div>
-
-            <div class="metric-box">
-              <div class="metric-title">Qtd. de Porções</div>
-              <div class="stepper">
-                <button type="button" id="menosBtn" aria-label="Diminuir porções">−</button>
-                <span id="qtdPorcoes">4</span>
-                <button type="button" id="maisBtn" aria-label="Aumentar porções">+</button>
-              </div>
-              <div class="metric-sub" id="ambienteLabel">Ambiente: Salão (100%)</div>
-            </div>
-
-            <div class="metric-box">
-              <div class="metric-title">Peso por Porção</div>
-              <div class="metric-val" id="pesoPorcao">0 g</div>
-              <div class="metric-sub">Porção média pronta</div>
-            </div>
-
-            <div class="metric-box">
-              <div class="metric-title">Tempo Estimado</div>
-              <div class="metric-val" id="tempoPreparo">35 min</div>
-              <div class="metric-sub" id="categoriaPrato">Prato Principal</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Informações Nutricionais -->
-      <article class="section-card">
-        <div class="section-head head-purple">
-          <h2>Informações Nutricionais do Prato</h2>
-          <span class="section-pill">Valores por porção</span>
-        </div>
-        <div class="section-body body-purple">
-          <div class="nutri-tags" id="nutriTags"></div>
-          <div class="nutri-grid" id="nutriGrid"></div>
-        </div>
-      </article>
-
-      <!-- Ingredientes -->
-      <article class="section-card">
-        <div class="section-head head-emerald">
-          <h2>Ingredientes e Quantidades</h2>
-          <span class="section-pill" id="badgeIngredientes">0 itens</span>
-        </div>
-        <div class="section-body body-emerald">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Ingrediente</th>
-                  <th>Quantidade</th>
-                  <th>Observação</th>
-                </tr>
-              </thead>
-              <tbody id="ingredientesBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </article>
-
-      <!-- Sugestões de Acompanhamentos -->
-      <article class="section-card">
-        <div class="section-head head-amber">
-          <h2>Sugestões de Acompanhamentos</h2>
-          <span class="section-pill">Harmonização</span>
-        </div>
-        <div class="section-body body-amber">
-          <div class="acompanhamento-list" id="acompanhamentosList"></div>
-        </div>
-      </article>
-
-      <!-- Modo de Preparo e Dicas -->
-      <article class="section-card">
-        <div class="section-head head-blue">
-          <h2>Modo de Preparo e Dicas Nutricionais</h2>
-          <span class="section-pill">Execução</span>
-        </div>
-        <div class="section-body body-blue">
-          <ol class="steps-list" id="passosList"></ol>
-          <div class="tip-box" id="dicaBox"></div>
-        </div>
-      </article>
-    </section>
-
-    <!-- Histórico Recente -->
-    <section class="section-card section-gray">
-      <div class="section-head head-gray">
-        <h2>Histórico Recente</h2>
-        <button type="button" class="btn-clear-hist" id="limparHistBtn">Limpar tudo</button>
-      </div>
-      <div class="section-body body-gray">
-        <div class="history-list" id="historyList"></div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const STORAGE_KEY = "silene_rodrigues_nutre_historico_v5";
-    const PCT_STORAGE_KEY = "silene_rodrigues_nutre_pct_custom_v2";
-
-    const AMBIENTES_FIXOS = {
-      salao: { chave: "salao", nome: "Salão", pct: 100 },
-      delivery: { chave: "delivery", nome: "Delivery / Marmita", pct: 115 },
-      buffet: { chave: "buffet", nome: "Buffet / Evento", pct: 85 },
-      dieta: { chave: "dieta", nome: "Nutrição / Dieta", pct: 75 },
-      local3kg: { chave: "local3kg", nome: "Padrão do Local (3kg/90p)", pct: 30 }
-    };
-
-    const BASE_PRATOS = {
-      "strogonoff de frango": {
-        nome: "Strogonoff de Frango",
-        categoria: "Prato Principal",
-        tempo: "35 min",
-        fatorCoccao: 0.88,
-        pesoPorcaoBase: 280,
-        perfil: ["Proteico", "Cremoso"],
-        alergenos: ["Leite/Lactose", "Pode conter mostarda"],
-        nutriPorPorcao: {
-          calorias: 360,
-          carboidratos: 11,
-          proteinas: 31,
-          gorduras: 21,
-          fibras: 1.8,
-          sodio: 640
-        },
-        ingredientesBase: [
-          { nome: "Peito de frango em cubos", qtd: 150, un: "g", obs: "Limpo e sem pele" },
-          { nome: "Creme de leite", qtd: 50, un: "g", obs: "Adicionar ao final sem ferver muito" },
-          { nome: "Molho de tomate", qtd: 45, un: "ml", obs: "De preferência sem adição excessiva de açúcar" },
-          { nome: "Cogumelos fatiados (champignon)", qtd: 25, un: "g", obs: "Escorridos" },
-          { nome: "Cebola picada", qtd: 25, un: "g", obs: "Em cubos pequenos" },
-          { nome: "Azeite ou óleo", qtd: 8, un: "ml", obs: "Para refogar" }
-        ],
-        acompanhamentosBase: [
-          { nome: "Arroz branco ou integral soltinho", qtd: 110, un: "g", motivo: "Equilibra a cremosidade do molho e completa a refeição." },
-          { nome: "Batata palha assada ou tradicional", qtd: 25, un: "g", motivo: "Traz crocância e contraste de textura." },
-          { nome: "Salada verde com folhas e tomate", qtd: 80, un: "g", motivo: "Adiciona fibras, frescor e leveza ao prato." }
-        ],
-        passos: [
-          "Tempere os cubos de frango e doure em fogo médio-alto com azeite para manter a suculência.",
-          "Refogue a cebola até ficar transparente, junte o molho de tomate e os cogumelos.",
-          "Reduza o fogo, incorpore o creme de leite misturando suavemente e desligue antes de ferver forte."
-        ],
-        dica: "Para uma versão mais leve, utilize creme de leite light ou iogurte natural integral sem açúcar e acompanhe com arroz integral e salada crua."
-      },
-      "feijoada completa": {
-        nome: "Feijoada Completa",
-        categoria: "Prato Principal Tradicional",
-        tempo: "1h 50min",
-        fatorCoccao: 1.35,
-        pesoPorcaoBase: 420,
-        perfil: ["Rico em Ferro e Fibras", "Sustentável para grandes grupos"],
-        alergenos: ["Carnes suínas / verificar embutidos"],
-        nutriPorPorcao: {
-          calorias: 540,
-          carboidratos: 38,
-          proteinas: 28,
-          gorduras: 29,
-          fibras: 9.5,
-          sodio: 980
-        },
-        ingredientesBase: [
-          { nome: "Feijão preto cru", qtd: 110, un: "g", obs: "Padrão 100%: 110g/p (em 30% fica ~33g/p, equivalente a 3kg/90p)" },
-          { nome: "Carne seca / charque dessalgada", qtd: 55, un: "g", obs: "Cortada em cubos" },
-          { nome: "Linguiça calabresa defumada", qtd: 45, un: "g", obs: "Em rodelas" },
-          { nome: "Costelinha ou lombo suíno", qtd: 60, un: "g", obs: "Escaldado se necessário" },
-          { nome: "Alho, cebola e folha de louro", qtd: 25, un: "g", obs: "Base aromática" }
-        ],
-        acompanhamentosBase: [
-          { nome: "Couve manteiga refogada fininha", qtd: 70, un: "g", motivo: "Fonte de vitamina C que favorece a absorção do ferro do feijão." },
-          { nome: "Farofa temperada", qtd: 45, un: "g", motivo: "Complementa o caldo e traz textura." },
-          { nome: "Laranja-pera em rodelas ou gomos", qtd: 65, un: "g", motivo: "Auxilia na digestão e na absorção de ferro." },
-          { nome: "Arroz branco cozido", qtd: 100, un: "g", motivo: "Forma a dupla clássica de aminoácidos com o feijão." }
-        ],
-        passos: [
-          "Dessalgue e pré-cozinhe as carnes conforme o corte, reservando os pedaços.",
-          "Cozinhe o feijão preto com louro até amaciar e junte as carnes para apurar o sabor.",
-          "Finalize com refogado de alho e cebola e ajuste o caldo até atingir consistência encorpada."
-        ],
-        dica: "No padrão do local (3 kg para 90 pessoas, cerca de 33 g de feijão cru por pessoa), a porcentagem de 30% escala toda a ficha automaticamente."
-      },
-      "frango grelhado com legumes": {
-        nome: "Frango Grelhado com Legumes",
-        categoria: "Refeição Equilibrada",
-        tempo: "25 min",
-        fatorCoccao: 0.85,
-        pesoPorcaoBase: 320,
-        perfil: ["Alto teor proteico", "Baixo teor de gordura saturada"],
-        alergenos: ["Sem glúten e sem lactose por padrão"],
-        nutriPorPorcao: {
-          calorias: 295,
-          carboidratos: 16,
-          proteinas: 36,
-          gorduras: 9,
-          fibras: 4.5,
-          sodio: 480
-        },
-        ingredientesBase: [
-          { nome: "Filé de frango", qtd: 150, un: "g", obs: "Temperado com ervas, limão, alho e sal moderado" },
-          { nome: "Brócolis em floretes", qtd: 60, un: "g", obs: "Cozidos no vapor al dente" },
-          { nome: "Cenoura em rodelas ou palitos", qtd: 50, un: "g", obs: "Cozida no vapor ou salteada" },
-          { nome: "Abobrinha em meia-lua", qtd: 50, un: "g", obs: "Salteada rapidamente" },
-          { nome: "Azeite extravirgem", qtd: 7, un: "ml", obs: "Para grelhar e finalizar" }
-        ],
-        acompanhamentosBase: [
-          { nome: "Purê de batata-doce ou mandioca", qtd: 100, un: "g", motivo: "Fornece carboidrato complexo de digestão equilibrada." },
-          { nome: "Mix de folhas verdes com limão", qtd: 60, un: "g", motivo: "Aumenta o volume do prato com poucas calorias." }
-        ],
-        passos: [
-          "Aqueça bem a grelha ou frigideira antiaderente com um fio de azeite e grelhe o frango sem virar em excesso.",
-          "Cozinhe os legumes no vapor até ficarem macios, porém firmes, preservando nutrientes.",
-          "Monte o prato distribuindo proteína, legumes e acompanhamento e finalize com ervas frescas."
-        ],
-        dica: "Não cozinhe os legumes em excesso para manter cor viva, textura firme e maior preservação de vitaminas."
-      },
-      "moqueca de peixe": {
-        nome: "Moqueca de Peixe",
-        categoria: "Prato Principal",
-        tempo: "40 min",
-        fatorCoccao: 0.92,
-        pesoPorcaoBase: 340,
-        perfil: ["Fonte de Ômega-3 e Proteínas", "Aromático"],
-        alergenos: ["Peixe"],
-        nutriPorPorcao: {
-          calorias: 330,
-          carboidratos: 10,
-          proteinas: 29,
-          gorduras: 19,
-          fibras: 2.6,
-          sodio: 590
-        },
-        ingredientesBase: [
-          { nome: "Postas ou filés de peixe firme (cação, badejo ou dourado)", qtd: 160, un: "g", obs: "Temperados com limão, alho e sal" },
-          { nome: "Tomate em rodelas", qtd: 55, un: "g", obs: "Maduro e firme" },
-          { nome: "Pimentão e cebola em rodelas", qtd: 45, un: "g", obs: "Cortes uniformes" },
-          { nome: "Leite de coco", qtd: 55, un: "ml", obs: "Adicionado no final" },
-          { nome: "Azeite de dendê", qtd: 8, un: "ml", obs: "Usar com moderação para sabor característico" },
-          { nome: "Coentro e cebolinha", qtd: 10, un: "g", obs: "Picados para finalizar" }
-        ],
-        acompanhamentosBase: [
-          { nome: "Arroz branco soltinho", qtd: 110, un: "g", motivo: "Absorve o caldo temperado da moqueca." },
-          { nome: "Pirão leve ou farofa de mandioca", qtd: 40, un: "g", motivo: "Complementa o sabor regional do prato." }
-        ],
-        passos: [
-          "Faça camadas de cebola, tomate e pimentão no fundo da panela e acomode o peixe por cima.",
-          "Tampe e cozinhe em fogo baixo para que o peixe solte seus sucos sem desmanchar.",
-          "Acrescente o leite de coco e o dendê nos minutos finais, finalize com coentro e sirva."
-        ],
-        dica: "Evite mexer o peixe com colher durante o cozimento; balance suavemente a panela para não quebrar as postas."
-      },
-      "baiao de dois": {
-        nome: "Baião de Dois",
-        categoria: "Prato Único Regional",
-        tempo: "40 min",
-        fatorCoccao: 1.85,
-        pesoPorcaoBase: 330,
-        perfil: ["Prato Completo", "Energético e Proteico"],
-        alergenos: ["Leite/Lactose (queijo coalho/requeijão)"],
-        nutriPorPorcao: {
-          calorias: 415,
-          carboidratos: 46,
-          proteinas: 21,
-          gorduras: 16,
-          fibras: 5.2,
-          sodio: 720
-        },
-        ingredientesBase: [
-          { nome: "Arroz agulhinha ou parboilizado", qtd: 85, un: "g", obs: "Lavado e escorrido" },
-          { nome: "Feijão-verde ou feijão-de-corda cozido", qtd: 95, un: "g", obs: "Escorrido, reservando um pouco do caldo" },
-          { nome: "Queijo coalho em cubos", qtd: 40, un: "g", obs: "Opcionalmente dourado" },
-          { nome: "Carne de sol desfiada ou em cubinhos", qtd: 55, un: "g", obs: "Dessalgada" },
-          { nome: "Nata ou creme de leite", qtd: 25, un: "g", obs: "Para cremosidade" },
-          { nome: "Coentro fresco picado", qtd: 12, un: "g", obs: "Adicionado no final" }
-        ],
-        acompanhamentosBase: [
-          { nome: "Vinagrete fresco de tomate, cebola e pimentão", qtd: 65, un: "g", motivo: "Traz acidez e frescor para equilibrar a densidade do prato." },
-          { nome: "Carne assada ou linguiça artesanal", qtd: 50, un: "g", motivo: "Reforça a porção proteica se desejado." }
-        ],
-        passos: [
-          "Refogue a carne de sol com cebola e alho e acrescente o arroz e o feijão cozido.",
-          "Adicione água quente ou caldo do feijão aos poucos até o arroz cozinhar e ficar macio.",
-          "Misture o queijo coalho, a nata e o coentro no final, deixando descansar por 3 minutos."
-        ],
-        dica: "Controle o sal antes de temperar, pois tanto a carne de sol quanto o queijo coalho já aportam sódio natural."
-      }
-    };
-
-    let fichaAtual = null;
-    let modoAmbiente = "salao";
-    let historico = carregarHistorico();
-
-    const gerarBtn = document.getElementById("gerarBtn");
-    const pratoInput = document.getElementById("pratoInput");
-    const pessoasInput = document.getElementById("pessoasInput");
-    const porcentagemInput = document.getElementById("porcentagemInput");
-    const statusMsg = document.getElementById("statusMsg");
-    const webRefBox = document.getElementById("webRefBox");
-    const resultadoArea = document.getElementById("resultadoArea");
-
-    function normalizar(texto) {
-      return String(texto || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .trim();
-    }
-
-    function obterPorcentagemAtual() {
-      const val = parseFloat(porcentagemInput.value);
-      if (Number.isNaN(val) || val <= 0) return 100;
-      return Math.min(500, Math.max(1, val));
-    }
-
-    function obterMultiplicador() {
-      return obterPorcentagemAtual() / 100;
-    }
-
-    function obterNomeAmbiente() {
-      const pct = obterPorcentagemAtual();
-      if (modoAmbiente === "personalizado") {
-        return `Personalizado (${pct}%)`;
-      }
-      const fixo = AMBIENTES_FIXOS[modoAmbiente] || AMBIENTES_FIXOS.salao;
-      return `${fixo.nome} (${pct}%)`;
-    }
-
-    function sincronizarBotoesAmbiente() {
-      document.querySelectorAll(".env-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.env === modoAmbiente);
-      });
-    }
-
-    function carregarPctSalvo() {
-      try {
-        const salvo = localStorage.getItem(PCT_STORAGE_KEY);
-        if (salvo) {
-          const num = parseFloat(salvo);
-          if (!Number.isNaN(num) && num >= 1 && num <= 500) {
-            porcentagemInput.value = num;
-          }
-        }
-      } catch {
-        // Ignora caso localStorage esteja bloqueado
-      }
-    }
-
-    function salvarPctPersonalizado(pct) {
-      try {
-        localStorage.setItem(PCT_STORAGE_KEY, String(pct));
-      } catch {
-        // Ignora caso localStorage esteja bloqueado
-      }
-    }
-
-    function carregarHistorico() {
-      try {
-        const salvo = localStorage.getItem(STORAGE_KEY);
-        const parsed = JSON.parse(salvo || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function salvarHistorico() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(historico));
-      } catch {
-        // Ignora caso localStorage esteja bloqueado
-      }
-    }
-
-    function renderizarHistorico() {
-      const histEl = document.getElementById("historyList");
-      if (!historico.length) {
-        histEl.innerHTML = `<span style="font-size:0.85rem;color:#64748b;">Nenhuma ficha salva no histórico.</span>`;
-        return;
-      }
-
-      histEl.innerHTML = historico
-        .map(
-          (item, i) => `
-          <div class="history-pill">
-            <button type="button" class="history-btn" data-hist="${i}">
-              ${item.nome} (${item.pessoas}p)
+            <button id="reload-btn" type="button" class="hud-panel rounded-xl px-3 py-2 text-[11px] font-display font-bold tracking-wider text-amber-300 border-amber-400/60 hover:bg-amber-500/20 active:scale-95 transition">
+                RECARREGAR
             </button>
-            <button
-              type="button"
-              class="history-del"
-              data-del="${i}"
-              title="Excluir ${item.nome} do histórico"
-              aria-label="Excluir ${item.nome} do histórico"
-            >×</button>
-          </div>
-        `
-        )
-        .join("");
-    }
+        </div>
 
-    function adicionarHistorico(ficha, pessoas) {
-      const entrada = { nome: ficha.nome, pessoas };
-      const idx = historico.findIndex((h) => normalizar(h.nome) === normalizar(entrada.nome));
-      if (idx > -1) historico.splice(idx, 1);
-      historico.unshift(entrada);
-      if (historico.length > 10) historico.pop();
-      salvarHistorico();
-      renderizarHistorico();
-    }
-
-    function excluirHistorico(index) {
-      if (index < 0 || index >= historico.length) return;
-      const removido = historico[index];
-      historico.splice(index, 1);
-      salvarHistorico();
-      renderizarHistorico();
-      statusMsg.textContent = `"${removido.nome}" removido do histórico.`;
-    }
-
-    function inferirPerfilPorTexto(texto, nomePrato) {
-      const limpo = String(nomePrato || "").trim();
-      const t = normalizar(`${limpo} ${texto}`);
-      const ingredientesBase = [];
-      const perfil = ["Pesquisa Web + Estimativa"];
-      let calorias = 330;
-      let carboidratos = 26;
-      let proteinas = 23;
-      let gorduras = 14;
-      let fibras = 3.5;
-      let sodio = 540;
-      let pesoPorcaoBase = 300;
-      let categoria = "Prato Principal";
-
-      if (t.includes("salada") || t.includes("folha") || t.includes("legume") || t.includes("vegetal")) {
-        categoria = "Salada / Guarnição";
-        perfil.push("Rico em Fibras", "Baixa Densidade Calórica");
-        calorias = 180;
-        carboidratos = 14;
-        proteinas = 7;
-        gorduras = 9;
-        fibras = 5.2;
-        sodio = 290;
-        pesoPorcaoBase = 200;
-        ingredientesBase.push(
-          { nome: "Hortaliças e folhas frescas higienizadas", qtd: 110, un: "g", obs: "Cortar no momento do preparo" },
-          { nome: "Legumes complementares (tomate, cenoura, pepino)", qtd: 75, un: "g", obs: "Em cortes uniformes" },
-          { nome: "Azeite extravirgem e limão/vinagre", qtd: 12, un: "ml", obs: "Temperar na hora de servir" }
-        );
-      } else if (t.includes("peixe") || t.includes("camarao") || t.includes("salmao") || t.includes("bacalhau") || t.includes("tilapia")) {
-        categoria = "Prato Principal — Pescados";
-        perfil.push("Fonte Proteica", "Leve");
-        calorias = 310;
-        carboidratos = 12;
-        proteinas = 29;
-        gorduras = 15;
-        fibras = 2.5;
-        sodio = 520;
-        pesoPorcaoBase = 290;
-        ingredientesBase.push(
-          { nome: "Filé ou posta de pescado", qtd: 160, un: "g", obs: "Limpo e temperado com limão e ervas" },
-          { nome: "Cebola, alho e tomate", qtd: 45, un: "g", obs: "Base aromática do cozimento" },
-          { nome: "Azeite ou óleo vegetal", qtd: 10, un: "ml", obs: "Para selar ou refogar" },
-          { nome: "Ervas frescas e sal", qtd: 8, un: "g", obs: "Ajustar com moderação" }
-        );
-      } else if (t.includes("frango") || t.includes("galinha")) {
-        categoria = "Prato Principal — Aves";
-        perfil.push("Alto Teor Proteico");
-        calorias = 325;
-        carboidratos = 15;
-        proteinas = 33;
-        gorduras = 13;
-        fibras = 2.8;
-        sodio = 510;
-        pesoPorcaoBase = 290;
-        ingredientesBase.push(
-          { nome: "Corte de frango selecionado", qtd: 160, un: "g", obs: "Limpo e porcionado" },
-          { nome: "Cebola, alho e temperos naturais", qtd: 30, un: "g", obs: "Picados" },
-          { nome: "Azeite ou óleo", qtd: 9, un: "ml", obs: "Para cocção" },
-          { nome: "Sal e pimenta", qtd: 3, un: "g", obs: "Com moderação" }
-        );
-      } else if (t.includes("carne") || t.includes("bife") || t.includes("picanha") || t.includes("costela") || t.includes("almondega")) {
-        categoria = "Prato Principal — Carnes";
-        perfil.push("Rico em Proteínas e Ferro");
-        calorias = 390;
-        carboidratos = 10;
-        proteinas = 31;
-        gorduras = 24;
-        fibras = 1.6;
-        sodio = 580;
-        pesoPorcaoBase = 280;
-        ingredientesBase.push(
-          { nome: "Corte bovino ou suíno escolhido", qtd: 165, un: "g", obs: "Porcionado conforme o preparo" },
-          { nome: "Alho, cebola e ervas", qtd: 30, un: "g", obs: "Refogado base" },
-          { nome: "Azeite ou gordura de preparo", qtd: 9, un: "ml", obs: "Controlar excessos" },
-          { nome: "Sal e temperos secos", qtd: 4, un: "g", obs: "A gosto" }
-        );
-      } else if (t.includes("sopa") || t.includes("caldo") || t.includes("canja")) {
-        categoria = "Sopa / Caldo";
-        perfil.push("Reconfortante", "Hidratante");
-        calorias = 240;
-        carboidratos = 24;
-        proteinas = 14;
-        gorduras = 8;
-        fibras = 4.2;
-        sodio = 610;
-        pesoPorcaoBase = 350;
-        ingredientesBase.push(
-          { nome: "Base proteica ou legumes picados", qtd: 140, un: "g", obs: "Em cubos pequenos" },
-          { nome: "Caldo natural ou água", qtd: 190, un: "ml", obs: "Para cocção e encorpar" },
-          { nome: "Cebola, alho e cheiro-verde", qtd: 25, un: "g", obs: "Refogar antes do caldo" }
-        );
-      } else {
-        ingredientesBase.push(
-          { nome: `Base principal de ${limpo}`, qtd: 150, un: "g", obs: "Higienizar e preparar" },
-          { nome: "Temperos frescos (alho, cebola, ervas)", qtd: 25, un: "g", obs: "Picados" },
-          { nome: "Azeite ou óleo", qtd: 8, un: "ml", obs: "Para cocção" },
-          { nome: "Sal", qtd: 3, un: "g", obs: "Usar com moderação" }
-        );
-      }
-
-      return {
-        nome: limpo,
-        categoria,
-        tempo: "35 min",
-        fatorCoccao: 1.1,
-        pesoPorcaoBase,
-        perfil,
-        alergenos: ["Verificar ingredientes específicos da receita"],
-        nutriPorPorcao: { calorias, carboidratos, proteinas, gorduras, fibras, sodio },
-        ingredientesBase,
-        acompanhamentosBase: [
-          { nome: "Arroz ou cereal cozido", qtd: 100, un: "g", motivo: "Equilibra o aporte energético da refeição." },
-          { nome: "Salada fresca de folhas e legumes", qtd: 75, un: "g", motivo: "Aumenta fibras e frescor ao prato." }
-        ],
-        passos: [
-          `Separe, higienize e pré-prepare os ingredientes para ${limpo}.`,
-          "Realize o preparo respeitando o ponto de cocção e os tempos de cada ingrediente.",
-          "Ajuste o tempero ao final, padronize as porções e sirva em seguida."
-        ],
-        dica: "Padronize o peso das porções na montagem e confira os rótulos dos ingredientes industrializados para maior precisão nutricional."
-      };
-    }
-
-    function fetchComTimeout(url, ms) {
-      if (typeof fetch !== "function") return Promise.resolve(null);
-      return new Promise((resolve) => {
-        let finalizou = false;
-        const timer = setTimeout(() => {
-          if (!finalizou) {
-            finalizou = true;
-            resolve(null);
-          }
-        }, ms);
-
-        fetch(url)
-          .then((resp) => {
-            if (finalizou) return null;
-            if (!resp || !resp.ok) return null;
-            return resp.json();
-          })
-          .then((data) => {
-            if (!finalizou) {
-              finalizou = true;
-              clearTimeout(timer);
-              resolve(data);
-            }
-          })
-          .catch(() => {
-            if (!finalizou) {
-              finalizou = true;
-              clearTimeout(timer);
-              resolve(null);
-            }
-          });
-      });
-    }
-
-    async function consultarWebPrato(nomePrato) {
-      const q = encodeURIComponent(String(nomePrato || "").trim());
-      const resultados = [];
-
-      const wikiUrl = `https://pt.wikipedia.org/w/api.php?action=query&list=search&srsearch=${q}&utf8=1&format=json&origin=*`;
-      const wikiData = await fetchComTimeout(wikiUrl, 3000);
-      const hit = wikiData && wikiData.query && wikiData.query.search && wikiData.query.search[0];
-      if (hit) {
-        resultados.push({
-          fonte: "Wikipedia PT",
-          titulo: hit.title,
-          trecho: String(hit.snippet || "").replace(/<[^>]+>/g, "")
-        });
-      }
-
-      const offUrl = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${q}&search_simple=1&action=process&json=1&page_size=1`;
-      const offData = await fetchComTimeout(offUrl, 3000);
-      const prod = offData && offData.products && offData.products[0];
-      if (prod && (prod.product_name || prod.product_name_pt)) {
-        const nut = prod.nutriments || {};
-        resultados.push({
-          fonte: "Open Food Facts",
-          titulo: prod.product_name_pt || prod.product_name,
-          trecho: prod.categories || prod.generic_name || "Registro de alimento encontrado na base aberta.",
-          nutriments: {
-            kcal100g: nut["energy-kcal_100g"],
-            carb100g: nut.carbohydrates_100g,
-            prot100g: nut.proteins_100g,
-            fat100g: nut.fat_100g,
-            fiber100g: nut.fiber_100g,
-            sodium100g: nut.sodium_100g
-          }
-        });
-      }
-
-      return resultados;
-    }
-
-    function formatarQuantidade(qtdBase, unidade, pessoas, mult = 1) {
-      const total = qtdBase * pessoas * mult;
-      if (unidade === "g" && total >= 1000) {
-        return `${(total / 1000).toFixed(2).replace(".", ",")} kg`;
-      }
-      if (unidade === "ml" && total >= 1000) {
-        return `${(total / 1000).toFixed(2).replace(".", ",")} L`;
-      }
-      const valorFormatado = Number.isInteger(total) ? total : total.toFixed(1).replace(".", ",");
-      return `${valorFormatado} ${unidade}`;
-    }
-
-    function renderizarFicha() {
-      if (!fichaAtual) return;
-
-      const pessoas = Math.max(1, parseInt(pessoasInput.value, 10) || 1);
-      pessoasInput.value = pessoas;
-
-      const mult = obterMultiplicador();
-      const nomeAmb = obterNomeAmbiente();
-      const pesoPorcaoAjustada = Math.round(fichaAtual.pesoPorcaoBase * mult);
-      const pesoTotalGramas = Math.round(pesoPorcaoAjustada * pessoas);
-      const rendimentoTexto = pesoTotalGramas >= 1000
-        ? `${(pesoTotalGramas / 1000).toFixed(2).replace(".", ",")} kg`
-        : `${pesoTotalGramas} g`;
-
-      document.getElementById("tituloPrato").textContent = fichaAtual.nome;
-      document.getElementById("badgePessoas").textContent = `${pessoas} ${pessoas === 1 ? "pessoa" : "pessoas"} · ${nomeAmb}`;
-      document.getElementById("rendimentoTotal").textContent = rendimentoTexto;
-      document.getElementById("fatorCoccao").textContent = `Fator cocção: ${fichaAtual.fatorCoccao.toFixed(2)}`;
-      document.getElementById("qtdPorcoes").textContent = pessoas;
-      document.getElementById("ambienteLabel").textContent = `Ambiente: ${nomeAmb}`;
-      document.getElementById("pesoPorcao").textContent = `${pesoPorcaoAjustada} g`;
-      document.getElementById("tempoPreparo").textContent = fichaAtual.tempo;
-      document.getElementById("categoriaPrato").textContent = fichaAtual.categoria;
-
-      const tagsEl = document.getElementById("nutriTags");
-      tagsEl.innerHTML = [
-        ...fichaAtual.perfil.map((p) => `<span class="tag-purple">${p}</span>`),
-        ...fichaAtual.alergenos.map((a) => `<span class="tag-purple">Atenção: ${a}</span>`)
-      ].join("");
-
-      const n = fichaAtual.nutriPorPorcao;
-      const kcalPorcao = Math.round(n.calorias * mult);
-      const carbPorcao = Number((n.carboidratos * mult).toFixed(1));
-      const protPorcao = Number((n.proteinas * mult).toFixed(1));
-      const gordPorcao = Number((n.gorduras * mult).toFixed(1));
-      const fibPorcao = Number((n.fibras * mult).toFixed(1));
-      const sodPorcao = Math.round(n.sodio * mult);
-
-      const itensNutri = [
-        { label: "Calorias", val: `${kcalPorcao} kcal`, tot: `Total: ${Math.round(kcalPorcao * pessoas)} kcal` },
-        { label: "Carboidratos", val: `${carbPorcao} g`, tot: `Total: ${(carbPorcao * pessoas).toFixed(1)} g` },
-        { label: "Proteínas", val: `${protPorcao} g`, tot: `Total: ${(protPorcao * pessoas).toFixed(1)} g` },
-        { label: "Gorduras Totais", val: `${gordPorcao} g`, tot: `Total: ${(gordPorcao * pessoas).toFixed(1)} g` },
-        { label: "Fibras", val: `${fibPorcao} g`, tot: `Total: ${(fibPorcao * pessoas).toFixed(1)} g` },
-        { label: "Sódio", val: `${sodPorcao} mg`, tot: `Total: ${Math.round(sodPorcao * pessoas)} mg` }
-      ];
-
-      document.getElementById("nutriGrid").innerHTML = itensNutri
-        .map(
-          (item) => `
-          <div class="nutri-item">
-            <div class="nutri-name">${item.label}</div>
-            <div class="nutri-num">${item.val}</div>
-            <div class="nutri-total">${item.tot}</div>
-          </div>
-        `
-        )
-        .join("");
-
-      document.getElementById("badgeIngredientes").textContent = `${fichaAtual.ingredientesBase.length} itens`;
-      document.getElementById("ingredientesBody").innerHTML = fichaAtual.ingredientesBase
-        .map(
-          (ing) => `
-          <tr>
-            <td><strong>${ing.nome}</strong></td>
-            <td>${formatarQuantidade(ing.qtd, ing.un, pessoas, mult)}</td>
-            <td>${ing.obs}</td>
-          </tr>
-        `
-        )
-        .join("");
-
-      document.getElementById("acompanhamentosList").innerHTML = fichaAtual.acompanhamentosBase
-        .map(
-          (acomp) => `
-          <div class="acomp-card">
-            <div class="acomp-top">
-              <span class="acomp-title">${acomp.nome}</span>
-              <span class="acomp-qty">${formatarQuantidade(acomp.qtd, acomp.un, pessoas, mult)}</span>
+        <!-- Status ao vivo do Giroscópio e Coordenadas (Yaw / Pitch) -->
+        <div class="hud-panel rounded-xl px-2.5 py-1.5 text-center flex flex-col items-center gap-0.5 mb-1">
+            <div class="flex items-center gap-1.5">
+                <span id="sensor-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span id="sensor-status" class="text-[9px] font-display font-bold tracking-wider text-amber-300">AGUARDANDO GIROSCÓPIO</span>
             </div>
-            <p class="acomp-desc">${acomp.motivo}</p>
-          </div>
-        `
-        )
-        .join("");
+            <span id="heading-debug" class="text-[10px] font-display text-cyan-200">YAW: 0° | PITCH: 0°</span>
+        </div>
 
-      document.getElementById("passosList").innerHTML = fichaAtual.passos
-        .map((passo) => `<li>${passo}</li>`)
-        .join("");
+        <!-- Botão de Tiro Grande -->
+        <button id="fire-btn" type="button" class="pointer-events-auto w-24 h-24 sm:w-28 sm:h-28 rounded-full font-display font-black text-sm sm:text-base tracking-widest text-white flex flex-col items-center justify-center">
+            <span>ATIRAR</span>
+            <span class="text-[10px] text-cyan-100/90 mt-0.5">LASER</span>
+        </button>
+    </footer>
 
-      document.getElementById("dicaBox").innerHTML = `<strong>Dica Silene Rodrigues Nutre:</strong> ${fichaAtual.dica}`;
+    <!-- TELA INICIAL -->
+    <section id="start-screen" class="fixed inset-0 z-40 flex items-center justify-center p-5 bg-slate-950/78 backdrop-blur-sm">
+        <div class="hud-panel rounded-3xl p-6 sm:p-8 max-w-md w-full text-center border-cyan-400/60">
+            <div class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-display tracking-widest mb-3">
+                REALIDADE AUMENTADA 360°
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-fuchsia-400 mb-2">
+                LIGHT WARS AR
+            </h1>
+            <p class="text-slate-200 text-base mb-4 leading-snug">
+                A câmera traseira mostra o seu ambiente real. Os drones ficam <strong>ancorados em 360°</strong> e a mira acompanha o <strong>movimento do celular</strong>!
+            </p>
+            <ul class="text-left text-sm text-cyan-100/90 space-y-1.5 mb-6 bg-slate-900/60 p-3.5 rounded-xl border border-cyan-500/25">
+                <li>• <strong>Sem arrastar a tela:</strong> gire o celular para esquerda, direita, cima ou baixo para mirar.</li>
+                <li>• <strong>Alvo travado:</strong> a mira fica vermelha quando o drone está alinhado no centro.</li>
+                <li>• <strong>Radar e setas:</strong> use para achar drones que estão atrás ou ao lado.</li>
+            </ul>
+            <button id="start-btn" type="button" class="w-full py-4 rounded-2xl font-display font-bold text-sm sm:text-base tracking-wider text-slate-950 bg-gradient-to-r from-cyan-300 via-emerald-300 to-cyan-400 shadow-[0_0_25px_rgba(0,240,255,0.5)] hover:brightness-110 active:scale-95 transition">
+                INICIAR AR
+            </button>
+            <p class="text-[11px] text-slate-400 mt-3">
+                Exige câmera traseira e giroscópio em conexão HTTPS.
+            </p>
+        </div>
+    </section>
 
-      resultadoArea.classList.remove("hidden");
-    }
+    <!-- TELA DE GAME OVER -->
+    <section id="gameover-screen" class="fixed inset-0 z-40 flex items-center justify-center p-5 bg-slate-950/82 backdrop-blur-md hidden">
+        <div class="hud-panel rounded-3xl p-6 sm:p-8 max-w-md w-full text-center border-rose-500/60">
+            <h2 class="font-display text-3xl sm:text-4xl font-black text-rose-400 mb-1">MISSÃO ENCERRADA</h2>
+            <p class="text-slate-300 text-base mb-6">Seu escudo foi destruído pelos drones.</p>
 
-    async function montarFicha(nomePrato, pessoas) {
-      const textoLimpo = String(nomePrato || "").trim();
-      if (!textoLimpo) {
-        statusMsg.textContent = "Digite o nome do prato antes de clicar em Pesquisar e Montar Ficha.";
-        pratoInput.focus();
-        return;
-      }
+            <div class="grid grid-cols-3 gap-2 mb-6">
+                <div class="bg-slate-900/75 rounded-xl p-3 border border-cyan-500/30">
+                    <div class="text-[10px] tracking-widest text-cyan-300 font-bold">PONTOS</div>
+                    <div id="final-score" class="font-display text-xl font-bold text-white mt-1">0</div>
+                </div>
+                <div class="bg-slate-900/75 rounded-xl p-3 border border-fuchsia-500/30">
+                    <div class="text-[10px] tracking-widest text-fuchsia-300 font-bold">ONDA</div>
+                    <div id="final-wave" class="font-display text-xl font-bold text-fuchsia-400 mt-1">1</div>
+                </div>
+                <div class="bg-slate-900/75 rounded-xl p-3 border border-emerald-500/30">
+                    <div class="text-[10px] tracking-widest text-emerald-300 font-bold">DRONES</div>
+                    <div id="final-drones" class="font-display text-xl font-bold text-emerald-400 mt-1">0</div>
+                </div>
+            </div>
 
-      const qtdPessoas = Math.max(1, parseInt(pessoas, 10) || 1);
-      pratoInput.value = textoLimpo;
-      pessoasInput.value = qtdPessoas;
+            <button id="restart-btn" type="button" class="w-full py-4 rounded-2xl font-display font-bold text-base tracking-wider text-slate-950 bg-gradient-to-r from-emerald-300 to-cyan-300 shadow-[0_0_24px_rgba(57,255,20,0.45)] hover:brightness-110 active:scale-95 transition">
+                JOGAR NOVAMENTE
+            </button>
+        </div>
+    </section>
 
-      const chave = normalizar(textoLimpo);
-      const nomeAmb = obterNomeAmbiente();
-      gerarBtn.disabled = true;
-      gerarBtn.textContent = "Pesquisando na web...";
-      statusMsg.textContent = `Pesquisando "${textoLimpo}" para ${qtdPessoas} pessoa(s) (${nomeAmb})...`;
-      webRefBox.classList.add("hidden");
+    <script>
+        /**
+         * LIGHT WARS AR - 360° SPATIAL AR
+         * Os drones são posicionados em coordenadas esféricas (yaw 0°-360°, pitch -30° a +35°).
+         * A posição na tela é calculada dinamicamente pela diferença angular entre a direção
+         * atual do celular (giroscópio ou arraste) e a posição real do drone no espaço.
+         */
 
-      try {
-        let baseEncontrada = BASE_PRATOS[chave];
-        if (!baseEncontrada) {
-          const chaveParcial = Object.keys(BASE_PRATOS).find(
-            (k) => chave.includes(k) || k.includes(chave)
-          );
-          if (chaveParcial) {
-            baseEncontrada = BASE_PRATOS[chaveParcial];
-          }
+        // ============================================================
+        // 1. REFERÊNCIAS DE DOM
+        // ============================================================
+        const videoEl = document.getElementById('camera-feed');
+        const cameraErrorModal = document.getElementById('camera-error-modal');
+        const cameraErrorReason = document.getElementById('camera-error-reason');
+        const retryCameraBtn = document.getElementById('retry-camera-btn');
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        const radarCanvas = document.getElementById('radar-canvas');
+        const radarCtx = radarCanvas.getContext('2d');
+
+        const hudTop = document.getElementById('hud-top');
+        const hudBottom = document.getElementById('hud-bottom');
+        const startScreen = document.getElementById('start-screen');
+        const gameoverScreen = document.getElementById('gameover-screen');
+        const statusBanner = document.getElementById('status-banner');
+        const crosshair = document.getElementById('crosshair');
+        const lockLabel = document.getElementById('lock-label');
+        const damageFlash = document.getElementById('damage-flash');
+        const muzzleFlash = document.getElementById('muzzle-flash');
+        const headingDebug = document.getElementById('heading-debug');
+        const sensorDot = document.getElementById('sensor-dot');
+        const sensorStatus = document.getElementById('sensor-status');
+        const volumeSlider = document.getElementById('volume-slider');
+
+        const hpBar = document.getElementById('hp-bar');
+        const hpText = document.getElementById('hp-text');
+        const scoreText = document.getElementById('score-text');
+        const waveText = document.getElementById('wave-text');
+        const ammoCurrentText = document.getElementById('ammo-current');
+
+        const finalScoreEl = document.getElementById('final-score');
+        const finalWaveEl = document.getElementById('final-wave');
+        const finalDronesEl = document.getElementById('final-drones');
+
+        const startBtn = document.getElementById('start-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const fireBtn = document.getElementById('fire-btn');
+        const reloadBtn = document.getElementById('reload-btn');
+        const recenterBtn = document.getElementById('recenter-btn');
+        const audioToggleBtn = document.getElementById('audio-toggle');
+        const audioIconOn = document.getElementById('audio-icon-on');
+        const audioIconOff = document.getElementById('audio-icon-off');
+
+        // ============================================================
+        // 2. SISTEMA DE ÁUDIO (WEB AUDIO API)
+        // ============================================================
+        const AudioFX = {
+            ctx: null,
+            muted: false,
+            volume: 0.6,
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            },
+
+            g() {
+                return (this.muted || !this.ctx) ? 0 : this.volume;
+            },
+
+            playLaser() {
+                if (!this.ctx || this.muted) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(1150, now);
+                osc.frequency.exponentialRampToValueAtTime(130, now + 0.16);
+                gain.gain.setValueAtTime(this.g() * 0.28, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.18);
+            },
+
+            playHit() {
+                if (!this.ctx || this.muted) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(640, now);
+                osc.frequency.exponentialRampToValueAtTime(1040, now + 0.08);
+                gain.gain.setValueAtTime(this.g() * 0.24, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            },
+
+            playExplosion() {
+                if (!this.ctx || this.muted) return;
+                const now = this.ctx.currentTime;
+                const bufferSize = this.ctx.sampleRate * 0.35;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.32));
+                }
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(900, now);
+                filter.frequency.exponentialRampToValueAtTime(85, now + 0.32);
+
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(this.g() * 0.45, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.ctx.destination);
+                noise.start(now);
+            },
+
+            playReload() {
+                if (!this.ctx || this.muted) return;
+                const now = this.ctx.currentTime;
+                [340, 560, 780].forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'square';
+                    const t = now + idx * 0.11;
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(this.g() * 0.14, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.09);
+                });
+            },
+
+            playDamage() {
+                if (!this.ctx || this.muted) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(175, now);
+                osc.frequency.linearRampToValueAtTime(60, now + 0.28);
+                gain.gain.setValueAtTime(this.g() * 0.38, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.32);
+            },
+
+            playEmpty() {
+                if (!this.ctx || this.muted) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(220, now);
+                gain.gain.setValueAtTime(this.g() * 0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.07);
+            },
+
+            playLock() {
+                if (!this.ctx || this.muted) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, now);
+                osc.frequency.setValueAtTime(1180, now + 0.045);
+                gain.gain.setValueAtTime(this.g() * 0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            }
+        };
+
+        // ============================================================
+        // 3. CONSTANTES E ESTADO DO JOGO
+        // ============================================================
+        const MAX_AMMO = 12;
+        const FOV_H = 60; // Campo de visão horizontal em graus
+        const FOV_V = 80; // Campo de visão vertical em graus
+
+        const state = {
+            running: false,
+            hp: 100,
+            score: 0,
+            wave: 1,
+            dronesDestroyed: 0,
+            ammo: MAX_AMMO,
+            reloading: false,
+
+            // Orientação atual da câmera do jogador (em graus) — 100% por giroscópio
+            yaw: 0,        // 0..360 (esquerda/direita)
+            pitch: 0,      // -60..60 (cima/baixo)
+            targetYaw: 0,
+            targetPitch: 0,
+            gyroActive: false,
+            yawOffset: 0,
+            rawAlpha: 0,
+            rawBeta: 90,
+            rawGamma: 0,
+            wasLocked: false,
+
+            drones: [],
+            particles: [],
+            lasers: [],
+            floatingTexts: [],
+            lockedDrone: null,
+            spawnTimer: 0,
+            lastTime: 0,
+            bannerTimeout: null
+        };
+
+        // Utilitários de ângulos
+        function normalizeAngle360(deg) {
+            return ((deg % 360) + 360) % 360;
         }
 
-        const achadosWeb = await consultarWebPrato(textoLimpo);
-        const resumoCombinado = achadosWeb.map((r) => `${r.titulo} ${r.trecho}`).join(" ");
-
-        if (baseEncontrada) {
-          fichaAtual = {
-            ...baseEncontrada,
-            nome: textoLimpo
-          };
-        } else {
-          fichaAtual = inferirPerfilPorTexto(resumoCombinado, textoLimpo);
+        function shortestAngleDiff(target, current) {
+            let diff = ((target - current + 540) % 360) - 180;
+            return diff;
         }
 
-        const offItem = achadosWeb.find((r) => r.fonte === "Open Food Facts" && r.nutriments);
-        if (!baseEncontrada && offItem && typeof offItem.nutriments.kcal100g === "number") {
-          const fatorPorcao = fichaAtual.pesoPorcaoBase / 100;
-          const m = offItem.nutriments;
-          fichaAtual.nutriPorPorcao = {
-            calorias: Math.round(m.kcal100g * fatorPorcao),
-            carboidratos: typeof m.carb100g === "number" ? Number((m.carb100g * fatorPorcao).toFixed(1)) : fichaAtual.nutriPorPorcao.carboidratos,
-            proteinas: typeof m.prot100g === "number" ? Number((m.prot100g * fatorPorcao).toFixed(1)) : fichaAtual.nutriPorPorcao.proteinas,
-            gorduras: typeof m.fat100g === "number" ? Number((m.fat100g * fatorPorcao).toFixed(1)) : fichaAtual.nutriPorPorcao.gorduras,
-            fibras: typeof m.fiber100g === "number" ? Number((m.fiber100g * fatorPorcao).toFixed(1)) : fichaAtual.nutriPorPorcao.fibras,
-            sodio: typeof m.sodium100g === "number" ? Math.round(m.sodium100g * 1000 * fatorPorcao) : fichaAtual.nutriPorPorcao.sodio
-          };
+        // ============================================================
+        // 5. CÂMERA TRASEIRA OBRIGATÓRIA (AR)
+        // ============================================================
+        async function initCamera() {
+            cameraErrorModal.classList.add('hidden');
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                cameraErrorReason.textContent = 'API getUserMedia indisponível neste navegador/contexto. Certifique-se de abrir via HTTPS (não use file://).';
+                cameraErrorModal.classList.remove('hidden');
+                return false;
+            }
+
+            const constraintsList = [
+                {
+                    video: {
+                        facingMode: { ideal: 'environment' },
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    },
+                    audio: false
+                },
+                {
+                    video: { facingMode: 'environment' },
+                    audio: false
+                }
+            ];
+
+            let lastErr = null;
+            for (const constraints of constraintsList) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia(constraints);
+                    videoEl.srcObject = stream;
+                    videoEl.setAttribute('autoplay', '');
+                    videoEl.setAttribute('playsinline', '');
+                    videoEl.setAttribute('muted', '');
+                    await videoEl.play();
+                    cameraErrorModal.classList.add('hidden');
+                    showBanner('CÂMERA TRASEIRA ATIVA • GIRE O CELULAR');
+                    return true;
+                } catch (err) {
+                    lastErr = err;
+                }
+            }
+
+            const errName = lastErr?.name || 'ErroDesconhecido';
+            const errMsg = lastErr?.message || 'Não foi possível acessar a câmera traseira.';
+            cameraErrorReason.textContent = `${errName}: ${errMsg}`;
+            cameraErrorModal.classList.remove('hidden');
+            return false;
         }
 
-        if (achadosWeb.length > 0) {
-          webRefBox.innerHTML =
-            `<strong>Consulta na web realizada:</strong> ` +
-            achadosWeb
-              .map((r) => `[${r.fonte}] <strong>${r.titulo}</strong> — ${r.trecho}`)
-              .join(" | ");
-          webRefBox.classList.remove("hidden");
-          statusMsg.textContent = `Ficha montada após pesquisa na web para "${fichaAtual.nome}" (${qtdPessoas} pessoa(s) · ${nomeAmb}).`;
-        } else {
-          statusMsg.textContent = `Ficha montada para "${fichaAtual.nome}" (${qtdPessoas} pessoa(s) · ${nomeAmb}).`;
+        // ============================================================
+        // 6. GIROSCÓPIO / BÚSSOLA 360° (SEM ARRASTE NA TELA)
+        // ============================================================
+        function updateSensorBadge(active) {
+            if (active) {
+                sensorDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                sensorStatus.textContent = 'SENSOR ATIVO';
+                sensorStatus.className = 'text-[9px] font-display font-bold tracking-wider text-emerald-300';
+            } else {
+                sensorDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                sensorStatus.textContent = 'AGUARDANDO GIROSCÓPIO';
+                sensorStatus.className = 'text-[9px] font-display font-bold tracking-wider text-amber-300';
+            }
         }
 
-        renderizarFicha();
-        adicionarHistorico(fichaAtual, qtdPessoas);
-      } catch {
-        fichaAtual = inferirPerfilPorTexto("", textoLimpo);
-        renderizarFicha();
-        adicionarHistorico(fichaAtual, qtdPessoas);
-        statusMsg.textContent = `Ficha montada para "${fichaAtual.nome}" (${qtdPessoas} pessoa(s) · ${nomeAmb}).`;
-      } finally {
-        gerarBtn.disabled = false;
-        gerarBtn.textContent = "Pesquisar e Montar Ficha";
-      }
-    }
+        function handleDeviceOrientation(e) {
+            if (e.alpha === null && e.beta === null) return;
+            state.gyroActive = true;
+            updateSensorBadge(true);
 
-    document.querySelectorAll(".env-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const chaveEnv = btn.dataset.env;
-        modoAmbiente = chaveEnv;
-        if (chaveEnv === "personalizado") {
-          carregarPctSalvo();
-          porcentagemInput.focus();
-          porcentagemInput.select();
-        } else if (AMBIENTES_FIXOS[chaveEnv]) {
-          porcentagemInput.value = AMBIENTES_FIXOS[chaveEnv].pct;
+            const alpha = e.alpha ?? 0;
+            const beta = e.beta ?? 90;
+            const gamma = e.gamma ?? 0;
+
+            state.rawAlpha = alpha;
+            state.rawBeta = beta;
+            state.rawGamma = gamma;
+
+            // Modo retrato (celular em pé): beta ≈ 90° olhando para o horizonte
+            // Compensa leve inclinação lateral (gamma) ao segurar em pé
+            let effectiveAlpha = alpha;
+            if (beta > 85) {
+                effectiveAlpha = normalizeAngle360(alpha + gamma * 0.25);
+            }
+
+            // Converte para yaw 0..360 relativo à recalibração do jogador
+            state.targetYaw = normalizeAngle360(-effectiveAlpha + state.yawOffset);
+            state.targetPitch = Math.max(-55, Math.min(55, beta - 90));
         }
-        sincronizarBotoesAmbiente();
-        if (fichaAtual) {
-          renderizarFicha();
-          statusMsg.textContent = `Porções recalculadas para ${obterNomeAmbiente()}.`;
+
+        async function initGyroscope() {
+            updateSensorBadge(false);
+            if (typeof DeviceOrientationEvent === 'undefined') {
+                showBanner('GIROSCÓPIO NÃO SUPORTADO NESTE APARELHO', 3000);
+                return;
+            }
+            try {
+                if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    const res = await DeviceOrientationEvent.requestPermission();
+                    if (res !== 'granted') {
+                        showBanner('PERMISSÃO DE MOVIMENTO NEGADA', 3000);
+                        return;
+                    }
+                }
+                // Prefere deviceorientationabsolute (Android Chrome) com fallback para deviceorientation
+                if ('ondeviceorientationabsolute' in window) {
+                    window.addEventListener('deviceorientationabsolute', handleDeviceOrientation, true);
+                } else {
+                    window.addEventListener('deviceorientation', handleDeviceOrientation, true);
+                }
+            } catch (err) {
+                console.warn('Giroscópio não autorizado:', err);
+                showBanner('ERRO AO ATIVAR GIROSCÓPIO', 2500);
+            }
         }
-      });
-    });
 
-    porcentagemInput.addEventListener("input", () => {
-      modoAmbiente = "personalizado";
-      sincronizarBotoesAmbiente();
-      const pct = obterPorcentagemAtual();
-      salvarPctPersonalizado(pct);
-      if (fichaAtual) {
-        renderizarFicha();
-        statusMsg.textContent = `Porcentagem ajustada para ${pct}% (${obterNomeAmbiente()}).`;
-      }
-    });
+        function recenterView() {
+            if (state.gyroActive) {
+                state.yawOffset = state.rawAlpha;
+                state.targetYaw = 0;
+                state.yaw = 0;
+                state.targetPitch = 0;
+                state.pitch = 0;
+            } else {
+                state.yaw = 0;
+                state.pitch = 0;
+                state.targetYaw = 0;
+                state.targetPitch = 0;
+            }
+            showBanner('CENTRO RECALIBRADO', 1200);
+        }
 
-    gerarBtn.addEventListener("click", () => {
-      montarFicha(pratoInput.value, pessoasInput.value);
-    });
+        // ============================================================
+        // 7. HUD, MENSAGENS E VIBRAÇÃO
+        // ============================================================
+        function showBanner(text, duration = 2400) {
+            statusBanner.textContent = text;
+            statusBanner.classList.remove('hidden');
+            clearTimeout(state.bannerTimeout);
+            state.bannerTimeout = setTimeout(() => {
+                statusBanner.classList.add('hidden');
+            }, duration);
+        }
 
-    pratoInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        montarFicha(pratoInput.value, pessoasInput.value);
-      }
-    });
+        function updateHUD() {
+            hpText.textContent = Math.max(0, Math.round(state.hp)) + '%';
+            hpBar.style.width = Math.max(0, state.hp) + '%';
+            hpBar.style.backgroundColor = state.hp > 55 ? '#34d399' : (state.hp > 25 ? '#fbbf24' : '#fb7185');
+            scoreText.textContent = state.score;
+            waveText.textContent = state.wave;
+            ammoCurrentText.textContent = state.ammo;
+            headingDebug.textContent = `YAW: ${Math.round(state.yaw)}° | PITCH: ${Math.round(state.pitch)}°`;
+        }
 
-    pessoasInput.addEventListener("input", () => {
-      if (fichaAtual) renderizarFicha();
-    });
+        function vibrate(pattern) {
+            if (navigator.vibrate) {
+                try { navigator.vibrate(pattern); } catch (_) {}
+            }
+        }
 
-    document.getElementById("menosBtn").addEventListener("click", () => {
-      const atual = Math.max(1, parseInt(pessoasInput.value, 10) || 1);
-      pessoasInput.value = Math.max(1, atual - 1);
-      if (fichaAtual) renderizarFicha();
-    });
+        // ============================================================
+        // 8. SPAWN DE DRONES EM COORDENADAS ESFÉRICAS 360°
+        // ============================================================
+        function spawnDrone(nearFront = false) {
+            const isHeavy = Math.random() < Math.min(0.15 + state.wave * 0.05, 0.45);
+            // Se nearFront=true (ex: primeiro drone), spawna próximo para o jogador entender a mecânica
+            const yaw = nearFront
+                ? normalizeAngle360(state.yaw + (Math.random() - 0.5) * 45)
+                : Math.random() * 360;
+            const pitch = nearFront
+                ? (Math.random() - 0.5) * 18
+                : -30 + Math.random() * 65; // -30° até +35°
 
-    document.getElementById("maisBtn").addEventListener("click", () => {
-      const atual = Math.max(1, parseInt(pessoasInput.value, 10) || 1);
-      pessoasInput.value = atual + 1;
-      if (fichaAtual) renderizarFicha();
-    });
+            const colors = isHeavy ? ['#ff00ff', '#ff2a85'] : ['#00f0ff', '#39ff14'];
+            state.drones.push({
+                yaw,
+                pitch,
+                yawSpeed: (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 6 + state.wave * 1.2),
+                bobPhase: Math.random() * Math.PI * 2,
+                radius: isHeavy ? 38 : 28 + Math.random() * 6,
+                hp: isHeavy ? 2 : 1,
+                maxHp: isHeavy ? 2 : 1,
+                color: colors[0],
+                coreColor: colors[1],
+                attackTimer: Math.max(4.5, 8.5 - state.wave * 0.4) + Math.random() * 2,
+                attackDuration: Math.max(4.5, 8.5 - state.wave * 0.4),
+                warning: false,
+                hitFlash: 0,
+                points: isHeavy ? 200 : 100,
+                screenX: 0,
+                screenY: 0,
+                inView: false
+            });
+        }
 
-    document.querySelectorAll(".chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const prato = btn.dataset.prato;
-        const pessoas = Math.max(1, parseInt(pessoasInput.value, 10) || 4);
-        pratoInput.value = prato;
-        montarFicha(prato, pessoas);
-      });
-    });
+        function spawnExplosion(x, y, color) {
+            for (let i = 0; i < 24; i++) {
+                const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+                const speed = 70 + Math.random() * 210;
+                state.particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 2.5 + Math.random() * 4.5,
+                    color: i % 3 === 0 ? '#ffffff' : color,
+                    alpha: 1,
+                    life: 0.45 + Math.random() * 0.35
+                });
+            }
+        }
 
-    document.getElementById("historyList").addEventListener("click", (e) => {
-      const delBtn = e.target.closest(".history-del");
-      if (delBtn) {
-        excluirHistorico(Number(delBtn.dataset.del));
-        return;
-      }
+        function addFloatingText(x, y, text, color = '#39ff14') {
+            state.floatingTexts.push({ x, y, text, color, alpha: 1, vy: -55, life: 0.75 });
+        }
 
-      const histBtn = e.target.closest(".history-btn");
-      if (histBtn) {
-        const item = historico[Number(histBtn.dataset.hist)];
-        if (!item) return;
-        pratoInput.value = item.nome;
-        pessoasInput.value = item.pessoas;
-        montarFicha(item.nome, item.pessoas);
-      }
-    });
+        // ============================================================
+        // 9. COMBATE: ATIRAR NA MIRA CENTRAL FIXA
+        // ============================================================
+        function fireLaser() {
+            if (!state.running) return;
+            AudioFX.init();
 
-    document.getElementById("limparHistBtn").addEventListener("click", () => {
-      historico = [];
-      salvarHistorico();
-      renderizarHistorico();
-      statusMsg.textContent = "Histórico limpo.";
-    });
+            if (state.reloading) return;
+            if (state.ammo <= 0) {
+                AudioFX.playEmpty();
+                showBanner('SEM MUNIÇÃO • RECARREGANDO...', 1000);
+                reloadWeapon();
+                return;
+            }
 
-    document.getElementById("copiarBtn").addEventListener("click", async () => {
-      if (!fichaAtual) {
-        statusMsg.textContent = "Pesquise um prato primeiro para copiar a ficha.";
-        return;
-      }
-      const pessoas = Math.max(1, parseInt(pessoasInput.value, 10) || 1);
-      const mult = obterMultiplicador();
-      const kcalPorcao = Math.round(fichaAtual.nutriPorPorcao.calorias * mult);
+            state.ammo--;
+            updateHUD();
+            AudioFX.playLaser();
+            vibrate(35);
 
-      const linhas = [
-        `*SILENE RODRIGUES NUTRE*`,
-        `*Prato:* ${fichaAtual.nome}`,
-        `*Ambiente / Porcentagem:* ${obterNomeAmbiente()}`,
-        `*Porções / Pessoas:* ${pessoas}`,
-        `*Calorias por porção:* ${kcalPorcao} kcal`,
-        "",
-        "*Ingredientes:*"
-      ];
-      fichaAtual.ingredientesBase.forEach((ing) => {
-        linhas.push(`• ${ing.nome}: ${formatarQuantidade(ing.qtd, ing.un, pessoas, mult)}`);
-      });
-      linhas.push("", "*Acompanhamentos:*");
-      fichaAtual.acompanhamentosBase.forEach((ac) => {
-        linhas.push(`• ${ac.nome}: ${formatarQuantidade(ac.qtd, ac.un, pessoas, mult)}`);
-      });
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
 
-      try {
-        await navigator.clipboard.writeText(linhas.join("\n"));
-        statusMsg.textContent = "Ficha copiada para a área de transferência (pronta para WhatsApp).";
-      } catch {
-        statusMsg.textContent = "Não foi possível copiar automaticamente neste navegador.";
-      }
-    });
+            state.lasers.push({
+                x1: cx,
+                y1: window.innerHeight - 20,
+                x2: cx,
+                y2: cy,
+                alpha: 1
+            });
 
-    document.getElementById("imprimirBtn").addEventListener("click", () => {
-      if (!fichaAtual) {
-        statusMsg.textContent = "Pesquise um prato primeiro para imprimir.";
-        return;
-      }
-      window.print();
-    });
+            crosshair.classList.add('firing');
+            muzzleFlash.style.opacity = '1';
+            setTimeout(() => {
+                crosshair.classList.remove('firing');
+                muzzleFlash.style.opacity = '0';
+            }, 90);
 
-    renderizarHistorico();
-  </script>
+            // Verifica se existe um drone travado na mira central
+            if (state.lockedDrone) {
+                const d = state.lockedDrone;
+                const idx = state.drones.indexOf(d);
+                if (idx !== -1) {
+                    d.hp--;
+                    d.hitFlash = 0.16;
+
+                    if (d.hp <= 0) {
+                        state.score += d.points;
+                        state.dronesDestroyed++;
+                        spawnExplosion(d.screenX, d.screenY, d.color);
+                        addFloatingText(d.screenX, d.screenY - 14, '+' + d.points, '#39ff14');
+                        AudioFX.playExplosion();
+                        vibrate([45, 30, 65]);
+                        state.drones.splice(idx, 1);
+                        state.lockedDrone = null;
+
+                        const newWave = 1 + Math.floor(state.dronesDestroyed / 5);
+                        if (newWave > state.wave) {
+                            state.wave = newWave;
+                            showBanner(`ONDA ${state.wave}! MAIS DRONES NA ÁREA`, 2000);
+                        }
+                    } else {
+                        AudioFX.playHit();
+                        addFloatingText(d.screenX, d.screenY - 14, 'ACERTO!', '#00f0ff');
+                    }
+                    updateHUD();
+                }
+            }
+
+            if (state.ammo === 0) reloadWeapon();
+        }
+
+        function reloadWeapon() {
+            if (!state.running || state.reloading || state.ammo === MAX_AMMO) return;
+            state.reloading = true;
+            reloadBtn.textContent = 'RECARREGANDO...';
+            reloadBtn.classList.add('opacity-60');
+            AudioFX.playReload();
+            showBanner('RECARREGANDO LASER...', 900);
+
+            setTimeout(() => {
+                state.ammo = MAX_AMMO;
+                state.reloading = false;
+                reloadBtn.textContent = 'RECARREGAR';
+                reloadBtn.classList.remove('opacity-60');
+                updateHUD();
+            }, 900);
+        }
+
+        function applyPlayerDamage(amount) {
+            state.hp -= amount;
+            AudioFX.playDamage();
+            vibrate([90, 40, 120]);
+            damageFlash.style.opacity = '1';
+            setTimeout(() => { damageFlash.style.opacity = '0'; }, 220);
+            updateHUD();
+            if (state.hp <= 0) endGame();
+        }
+
+        // ============================================================
+        // 10. CICLO DE VIDA DO JOGO
+        // ============================================================
+        function startGame() {
+            state.running = true;
+            state.hp = 100;
+            state.score = 0;
+            state.wave = 1;
+            state.dronesDestroyed = 0;
+            state.ammo = MAX_AMMO;
+            state.reloading = false;
+            state.drones = [];
+            state.particles = [];
+            state.lasers = [];
+            state.floatingTexts = [];
+            state.lockedDrone = null;
+            state.spawnTimer = 1.2;
+            state.lastTime = performance.now();
+
+            startScreen.classList.add('hidden');
+            gameoverScreen.classList.add('hidden');
+            hudTop.classList.remove('hidden');
+            hudBottom.classList.remove('hidden');
+            crosshair.classList.remove('hidden');
+            updateHUD();
+
+            // 1 drone à frente para feedback imediato + 2 espalhados em 360°
+            spawnDrone(true);
+            spawnDrone(false);
+            spawnDrone(false);
+            requestAnimationFrame(gameLoop);
+        }
+
+        function endGame() {
+            state.running = false;
+            finalScoreEl.textContent = state.score;
+            finalWaveEl.textContent = state.wave;
+            finalDronesEl.textContent = state.dronesDestroyed;
+            hudTop.classList.add('hidden');
+            hudBottom.classList.add('hidden');
+            crosshair.classList.add('hidden');
+            hideArrows();
+            gameoverScreen.classList.remove('hidden');
+        }
+
+        function hideArrows() {
+            arrowLeft.style.display = 'none';
+            arrowRight.style.display = 'none';
+            arrowUp.style.display = 'none';
+            arrowDown.style.display = 'none';
+        }
+
+        // ============================================================
+        // 11. LOOP PRINCIPAL (PROJEÇÃO 360°, RADAR E SETAS)
+        // ============================================================
+        function gameLoop(now) {
+            if (!state.running) return;
+            const dt = Math.min((now - state.lastTime) / 1000, 0.05);
+            state.lastTime = now;
+
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const cx = w / 2;
+            const cy = h / 2;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Spawn periódico de drones em 360°
+            const maxDrones = Math.min(3 + state.wave, 7);
+            state.spawnTimer -= dt;
+            if (state.spawnTimer <= 0 && state.drones.length < maxDrones) {
+                spawnDrone(false);
+                state.spawnTimer = Math.max(1.2, 2.8 - state.wave * 0.18);
+            }
+
+            // Suavização (lerp) do giroscópio para evitar tremores na mira
+            const smoothFactor = Math.min(1, dt * 14);
+            const yawStep = shortestAngleDiff(state.targetYaw, state.yaw);
+            state.yaw = normalizeAngle360(state.yaw + yawStep * smoothFactor);
+            state.pitch += (state.targetPitch - state.pitch) * smoothFactor;
+
+            let closestLocked = null;
+            let closestLockedDist = Infinity;
+            let nearestOffscreen = null;
+            let nearestOffscreenAngle = Infinity;
+
+            // Atualiza e projeta drones
+            for (let i = state.drones.length - 1; i >= 0; i--) {
+                const d = state.drones[i];
+                d.yaw = normalizeAngle360(d.yaw + d.yawSpeed * dt);
+                d.bobPhase += dt * 2.8;
+                if (d.hitFlash > 0) d.hitFlash -= dt;
+
+                // Ataque periódico do drone
+                d.attackTimer -= dt;
+                d.warning = d.attackTimer < 1.5;
+                if (d.attackTimer <= 0) {
+                    applyPlayerDamage(10);
+                    d.attackTimer = d.attackDuration;
+                }
+
+                // Diferença angular entre câmera do jogador e drone
+                const dYaw = shortestAngleDiff(d.yaw, state.yaw);
+                const dPitch = (d.pitch + Math.sin(d.bobPhase) * 2.5) - state.pitch;
+
+                // Projeção perspectiva linear usando FOV
+                const screenX = cx + (dYaw / (FOV_H / 2)) * (w / 2);
+                const screenY = cy - (dPitch / (FOV_V / 2)) * (h / 2);
+                d.screenX = screenX;
+                d.screenY = screenY;
+
+                const inView = Math.abs(dYaw) <= FOV_H * 0.65 && Math.abs(dPitch) <= FOV_V * 0.65;
+                d.inView = inView;
+
+                if (inView) {
+                    drawDrone(d, screenX, screenY);
+                    const distToCenter = Math.hypot(screenX - cx, screenY - cy);
+                    if (distToCenter <= d.radius + 26 && distToCenter < closestLockedDist) {
+                        closestLockedDist = distToCenter;
+                        closestLocked = d;
+                    }
+                } else {
+                    const angularDist = Math.hypot(dYaw, dPitch);
+                    if (angularDist < nearestOffscreenAngle) {
+                        nearestOffscreenAngle = angularDist;
+                        nearestOffscreen = { dYaw, dPitch };
+                    }
+                }
+            }
+
+            // Atualiza estado visual de "ALVO TRAVADO"
+            state.lockedDrone = closestLocked;
+            if (closestLocked) {
+                if (!state.wasLocked) {
+                    AudioFX.playLock();
+                    vibrate(15);
+                }
+                crosshair.classList.add('locked');
+                lockLabel.classList.remove('hidden');
+                fireBtn.classList.add('locked-btn');
+                state.wasLocked = true;
+            } else {
+                crosshair.classList.remove('locked');
+                lockLabel.classList.add('hidden');
+                fireBtn.classList.remove('locked-btn');
+                state.wasLocked = false;
+            }
+
+            // Atualiza setas de direção se não houver drone visível
+            hideArrows();
+            const anyInView = state.drones.some(d => d.inView);
+            if (!anyInView && nearestOffscreen) {
+                if (nearestOffscreen.dYaw < -18) arrowLeft.style.display = 'block';
+                else if (nearestOffscreen.dYaw > 18) arrowRight.style.display = 'block';
+                if (nearestOffscreen.dPitch > 18) arrowUp.style.display = 'block';
+                else if (nearestOffscreen.dPitch < -18) arrowDown.style.display = 'block';
+            }
+
+            // Desenha feixes de laser
+            for (let i = state.lasers.length - 1; i >= 0; i--) {
+                const l = state.lasers[i];
+                l.alpha -= dt * 7.5;
+                if (l.alpha <= 0) {
+                    state.lasers.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = l.alpha;
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = '#00f0ff';
+                ctx.lineWidth = 10 * l.alpha;
+                ctx.shadowColor = '#00f0ff';
+                ctx.shadowBlur = 18;
+                ctx.beginPath();
+                ctx.moveTo(l.x1, l.y1);
+                ctx.lineTo(l.x2, l.y2);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 3 * l.alpha;
+                ctx.beginPath();
+                ctx.moveTo(l.x1, l.y1);
+                ctx.lineTo(l.x2, l.y2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Partículas de explosão
+            for (let i = state.particles.length - 1; i >= 0; i--) {
+                const p = state.particles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.vx *= 0.96;
+                p.vy *= 0.96;
+                p.life -= dt;
+                p.alpha = Math.max(0, p.life / 0.8);
+                if (p.life <= 0) {
+                    state.particles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.shadowColor = p.color;
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Textos flutuantes
+            for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+                const t = state.floatingTexts[i];
+                t.y += t.vy * dt;
+                t.life -= dt;
+                t.alpha = Math.max(0, t.life / 0.75);
+                if (t.life <= 0) {
+                    state.floatingTexts.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = t.alpha;
+                ctx.font = 'bold 18px Orbitron, sans-serif';
+                ctx.fillStyle = t.color;
+                ctx.textAlign = 'center';
+                ctx.shadowColor = t.color;
+                ctx.shadowBlur = 10;
+                ctx.fillText(t.text, t.x, t.y);
+                ctx.restore();
+            }
+
+            // Atualiza Radar Tático Circular e debug de ângulo
+            drawRadar();
+            headingDebug.textContent = `YAW: ${Math.round(state.yaw)}° | PITCH: ${Math.round(state.pitch)}°`;
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        function drawDrone(d, x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            const isDanger = d.warning && Math.floor(performance.now() / 110) % 2 === 0;
+            const ringColor = d.hitFlash > 0 ? '#ffffff' : (isDanger ? '#ff004c' : d.color);
+
+            ctx.strokeStyle = ringColor;
+            ctx.lineWidth = 3;
+            ctx.shadowColor = ringColor;
+            ctx.shadowBlur = 18;
+
+            // Asas laterais holográficas
+            ctx.beginPath();
+            ctx.moveTo(-d.radius * 1.45, 0);
+            ctx.lineTo(-d.radius * 0.75, 0);
+            ctx.moveTo(d.radius * 0.75, 0);
+            ctx.lineTo(d.radius * 1.45, 0);
+            ctx.stroke();
+
+            // Corpo do drone
+            ctx.fillStyle = 'rgba(8, 16, 32, 0.85)';
+            ctx.beginPath();
+            ctx.arc(0, 0, d.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Núcleo brilhante
+            const coreR = d.radius * 0.44;
+            ctx.fillStyle = isDanger ? '#ff2a5f' : d.coreColor;
+            ctx.shadowColor = ctx.fillStyle;
+            ctx.shadowBlur = 22;
+            ctx.beginPath();
+            ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(-coreR * 0.25, -coreR * 0.25, coreR * 0.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Barra de vida acima do drone
+            const bw = d.radius * 1.8;
+            const bh = 5;
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+            ctx.fillRect(-bw / 2, -d.radius - 13, bw, bh);
+            ctx.fillStyle = isDanger ? '#ff004c' : '#39ff14';
+            ctx.fillRect(-bw / 2, -d.radius - 13, bw * (d.hp / d.maxHp), bh);
+
+            ctx.restore();
+        }
+
+        function drawRadar() {
+            const rw = radarCanvas.width;
+            const rh = radarCanvas.height;
+            const rc = rw / 2;
+            const radius = rc - 4;
+
+            radarCtx.clearRect(0, 0, rw, rh);
+
+            // Fundo e anéis do radar
+            radarCtx.fillStyle = 'rgba(4, 14, 28, 0.85)';
+            radarCtx.beginPath();
+            radarCtx.arc(rc, rc, radius, 0, Math.PI * 2);
+            radarCtx.fill();
+
+            radarCtx.strokeStyle = 'rgba(0, 240, 255, 0.25)';
+            radarCtx.lineWidth = 1;
+            radarCtx.beginPath();
+            radarCtx.arc(rc, rc, radius * 0.55, 0, Math.PI * 2);
+            radarCtx.stroke();
+
+            // Cone de visão do jogador (apontando para cima)
+            const halfFovRad = ((FOV_H / 2) * Math.PI) / 180;
+            radarCtx.fillStyle = 'rgba(0, 240, 255, 0.16)';
+            radarCtx.beginPath();
+            radarCtx.moveTo(rc, rc);
+            radarCtx.arc(rc, rc, radius, -Math.PI / 2 - halfFovRad, -Math.PI / 2 + halfFovRad);
+            radarCtx.closePath();
+            radarCtx.fill();
+
+            // Pontos dos drones relativos à direção atual do jogador
+            for (const d of state.drones) {
+                const relYawRad = (shortestAngleDiff(d.yaw, state.yaw) * Math.PI) / 180;
+                const dist = radius * 0.78;
+                const px = rc + Math.sin(relYawRad) * dist;
+                const py = rc - Math.cos(relYawRad) * dist;
+
+                radarCtx.fillStyle = d.warning ? '#ff2a55' : '#ff9900';
+                radarCtx.shadowColor = radarCtx.fillStyle;
+                radarCtx.shadowBlur = 8;
+                radarCtx.beginPath();
+                radarCtx.arc(px, py, 3.8, 0, Math.PI * 2);
+                radarCtx.fill();
+            }
+            radarCtx.shadowBlur = 0;
+
+            // Centro (jogador)
+            radarCtx.fillStyle = '#39ff14';
+            radarCtx.beginPath();
+            radarCtx.arc(rc, rc, 3, 0, Math.PI * 2);
+            radarCtx.fill();
+        }
+
+        // ============================================================
+        // 12. INTERAÇÕES: TOUCH, ARRASTE (PC) E TECLADO
+        // ============================================================
+        // 12. INTERAÇÕES: APENAS BOTÕES E GIROSCÓPIO (SEM ARRASTAR)
+        // ============================================================
+        startBtn.addEventListener('click', async () => {
+            AudioFX.init();
+            await initGyroscope();
+            const camOk = await initCamera();
+            if (camOk) {
+                startGame();
+            }
+        });
+
+        retryCameraBtn.addEventListener('click', async () => {
+            AudioFX.init();
+            const camOk = await initCamera();
+            if (camOk && !state.running) {
+                startGame();
+            }
+        });
+
+        restartBtn.addEventListener('click', () => startGame());
+        recenterBtn.addEventListener('click', recenterView);
+
+        fireBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fireLaser();
+        });
+
+        reloadBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            reloadWeapon();
+        });
+
+        volumeSlider.addEventListener('input', (e) => {
+            AudioFX.volume = parseFloat(e.target.value);
+            if (AudioFX.volume > 0 && AudioFX.muted) {
+                AudioFX.muted = false;
+                audioIconOn.classList.remove('hidden');
+                audioIconOff.classList.add('hidden');
+            }
+        });
+
+        // Atalhos de teclado (opcional para testes)
+        window.addEventListener('keydown', (e) => {
+            if (!state.running) return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                fireLaser();
+            } else if (e.key.toLowerCase() === 'r') {
+                reloadWeapon();
+            }
+        });
+
+        audioToggleBtn.addEventListener('click', () => {
+            AudioFX.muted = !AudioFX.muted;
+            audioIconOn.classList.toggle('hidden', AudioFX.muted);
+            audioIconOff.classList.toggle('hidden', !AudioFX.muted);
+        });
+    </script>
 </body>
 </html>
