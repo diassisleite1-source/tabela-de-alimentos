@@ -3,339 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Light Wars AR - Drones + Detecção de Pessoas (IA)</title>
-  <!-- TensorFlow.js + COCO-SSD para detectar pessoas em tempo real -->
+  <title>Light Wars AR - Corrigido (IA + Radar + Giroscópio)</title>
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: none;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; touch-action: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #05080f; font-family: system-ui, -apple-system, sans-serif; color: #00f5ff; }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #05080f;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: #00f5ff;
-    }
+    #camera-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; background: #05080f; }
+    #game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 
-    #camera-video {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-      background: #05080f;
-    }
+    .hud-top { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 10; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+    .hud-panel { background: rgba(5, 12, 24, 0.78); border: 1px solid rgba(0, 245, 255, 0.5); border-radius: 10px; padding: 8px 10px; pointer-events: auto; }
+    .score-box { font-size: 12px; line-height: 1.3; }
+    .score-val { font-size: 22px; font-weight: 800; color: #39ff14; text-shadow: 0 0 10px rgba(57,255,20,0.7); }
 
-    #game-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      pointer-events: none;
-    }
+    .mode-switch { display: flex; gap: 4px; margin-top: 6px; }
+    .mode-btn { background: rgba(0,245,255,0.12); border: 1px solid rgba(0,245,255,0.4); color: #c8ffff; font-size: 10px; font-weight: 700; padding: 4px 7px; border-radius: 6px; cursor: pointer; }
+    .mode-btn.active { background: #00f5ff; color: #041019; }
 
-    /* HUD Superior */
-    .hud-top {
-      position: fixed;
-      top: 10px;
-      left: 10px;
-      right: 10px;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      pointer-events: none;
-    }
+    .status-col { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 10px; }
+    .badge { padding: 3px 7px; border-radius: 999px; font-weight: 700; font-size: 10px; border: 1px solid; }
+    .badge.ok { background: rgba(57,255,20,0.2); border-color: #39ff14; color: #39ff14; }
+    .badge.warn { background: rgba(255,196,0,0.2); border-color: #ffc400; color: #ffc400; }
+    .badge.err { background: rgba(255,51,102,0.25); border-color: #ff3366; color: #ff668c; }
+    .diag-text { font-family: monospace; font-size: 9px; color: #b8f4ff; text-align: right; }
 
-    .hud-panel {
-      background: rgba(5, 12, 24, 0.72);
-      border: 1px solid rgba(0, 245, 255, 0.45);
-      border-radius: 10px;
-      padding: 8px 10px;
-      backdrop-filter: blur(4px);
-      pointer-events: auto;
-    }
-
-    .score-box {
-      font-size: 13px;
-      line-height: 1.35;
-    }
-    .score-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: #39ff14;
-      text-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
-    }
-
-    .mode-switch {
-      display: flex;
-      gap: 4px;
-      margin-top: 6px;
-    }
-    .mode-btn {
-      background: rgba(0, 245, 255, 0.12);
-      border: 1px solid rgba(0, 245, 255, 0.4);
-      color: #c8ffff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 4px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .mode-btn.active {
-      background: #00f5ff;
-      color: #041019;
-      box-shadow: 0 0 10px rgba(0, 245, 255, 0.8);
-    }
-
-    .status-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      font-size: 11px;
-    }
-
-    .badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 10px;
-      letter-spacing: 0.4px;
-      border: 1px solid;
-    }
-    .badge.ok {
-      background: rgba(57, 255, 20, 0.18);
-      border-color: #39ff14;
-      color: #39ff14;
-    }
-    .badge.warn {
-      background: rgba(255, 196, 0, 0.18);
-      border-color: #ffc400;
-      color: #ffc400;
-    }
-    .badge.err {
-      background: rgba(255, 51, 102, 0.22);
-      border-color: #ff3366;
-      color: #ff668c;
-    }
-
-    .vol-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10px;
-      color: #d0f8ff;
-    }
-    .vol-row input[type="range"] {
-      width: 68px;
-      accent-color: #00f5ff;
-    }
-
-    .gyro-readout {
-      font-family: monospace;
-      font-size: 10px;
-      color: #a8f5ff;
-      text-align: right;
-    }
+    .vol-row { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #d0f8ff; }
+    .vol-row input[type="range"] { width: 64px; accent-color: #00f5ff; }
 
     /* Radar */
-    #radar-wrap {
-      position: fixed;
-      top: 122px;
-      left: 10px;
-      z-index: 9;
-      pointer-events: none;
-    }
-    #radar-canvas {
-      width: 86px;
-      height: 86px;
-      border-radius: 50%;
-      background: rgba(4, 15, 28, 0.68);
-      border: 1.5px solid rgba(0, 245, 255, 0.55);
-      box-shadow: 0 0 12px rgba(0, 245, 255, 0.25);
-    }
+    #radar-wrap { position: fixed; top: 128px; left: 10px; z-index: 9; pointer-events: none; }
+    #radar-canvas { width: 92px; height: 92px; border-radius: 50%; background: rgba(4, 15, 28, 0.72); border: 1.5px solid rgba(0,245,255,0.65); box-shadow: 0 0 12px rgba(0,245,255,0.3); }
 
-    /* Mira Central Fixa */
-    #crosshair {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 68px;
-      height: 68px;
-      transform: translate(-50%, -50%);
-      z-index: 8;
-      pointer-events: none;
-    }
-    .ch-ring {
-      position: absolute;
-      inset: 0;
-      border: 2px solid #00f5ff;
-      border-radius: 50%;
-      box-shadow: 0 0 12px rgba(0, 245, 255, 0.6);
-      transition: transform 0.1s, border-color 0.1s, box-shadow 0.1s;
-    }
-    .ch-dot {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 7px;
-      height: 7px;
-      background: #00f5ff;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-    }
-    .ch-label {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-      color: #ff2a5f;
-      text-shadow: 0 0 8px rgba(255, 42, 95, 0.9);
-      opacity: 0;
-      transition: opacity 0.1s;
-    }
-    #crosshair.locked .ch-ring {
-      border-color: #ff2a5f;
-      transform: scale(0.82);
-      box-shadow: 0 0 18px rgba(255, 42, 95, 0.95);
-    }
-    #crosshair.locked .ch-dot {
-      background: #ff2a5f;
-    }
-    #crosshair.locked .ch-label {
-      opacity: 1;
-    }
+    /* Mira Central */
+    #crosshair { position: fixed; top: 50%; left: 50%; width: 70px; height: 70px; transform: translate(-50%, -50%); z-index: 8; pointer-events: none; }
+    .ch-ring { position: absolute; inset: 0; border: 2px solid #00f5ff; border-radius: 50%; box-shadow: 0 0 12px rgba(0,245,255,0.6); transition: transform 0.1s, border-color 0.1s; }
+    .ch-dot { position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; background: #00f5ff; border-radius: 50%; transform: translate(-50%, -50%); }
+    .ch-label { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 800; white-space: nowrap; color: #ff2a5f; text-shadow: 0 0 8px rgba(255,42,95,0.9); opacity: 0; }
+    #crosshair.locked .ch-ring { border-color: #ff2a5f; transform: scale(0.82); box-shadow: 0 0 18px rgba(255,42,95,0.95); }
+    #crosshair.locked .ch-dot { background: #ff2a5f; }
+    #crosshair.locked .ch-label { opacity: 1; }
 
     /* Botões Inferiores */
-    .hud-bottom {
-      position: fixed;
-      bottom: 18px;
-      left: 14px;
-      right: 14px;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      pointer-events: none;
-    }
+    .hud-bottom { position: fixed; bottom: 18px; left: 14px; right: 14px; z-index: 10; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+    .ammo-panel { background: rgba(5, 12, 24, 0.78); border: 1px solid rgba(0,245,255,0.5); border-radius: 10px; padding: 8px 12px; pointer-events: auto; display: flex; flex-direction: column; gap: 6px; }
+    .ammo-text { font-size: 16px; font-weight: 800; color: #00f5ff; }
+    .small-btn { background: rgba(0,245,255,0.16); border: 1px solid #00f5ff; color: #e6ffff; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+    #fire-btn { width: 92px; height: 92px; border-radius: 50%; border: 3px solid #ff2a5f; background: radial-gradient(circle, rgba(255,42,95,0.9) 0%, rgba(120,0,35,0.9) 100%); color: #fff; font-size: 15px; font-weight: 900; box-shadow: 0 0 24px rgba(255,42,95,0.75); pointer-events: auto; cursor: pointer; }
+    #fire-btn:active { transform: scale(0.92); }
 
-    .ammo-panel {
-      background: rgba(5, 12, 24, 0.72);
-      border: 1px solid rgba(0, 245, 255, 0.45);
-      border-radius: 10px;
-      padding: 8px 12px;
-      pointer-events: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .ammo-text {
-      font-size: 16px;
-      font-weight: 800;
-      color: #00f5ff;
-    }
-    .small-btn {
-      background: rgba(0, 245, 255, 0.15);
-      border: 1px solid #00f5ff;
-      color: #e6ffff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+    #start-overlay { position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle at center, rgba(10,24,48,0.96), #040812); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
+    #start-overlay h1 { font-size: 28px; color: #00f5ff; text-shadow: 0 0 18px rgba(0,245,255,0.8); }
+    #start-overlay p { font-size: 14px; color: #d6f6ff; max-width: 340px; line-height: 1.45; }
+    .start-btn { background: linear-gradient(135deg, #00f5ff, #39ff14); color: #041019; border: none; border-radius: 999px; padding: 15px 34px; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 0 24px rgba(0,245,255,0.65); }
 
-    #fire-btn {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      border: 3px solid #ff2a5f;
-      background: radial-gradient(circle, rgba(255, 42, 95, 0.85) 0%, rgba(120, 0, 35, 0.85) 100%);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.8px;
-      box-shadow: 0 0 24px rgba(255, 42, 95, 0.75);
-      pointer-events: auto;
-      cursor: pointer;
-    }
-    #fire-btn:active {
-      transform: scale(0.92);
-    }
-
-    /* Overlay Inicial */
-    #start-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      background: radial-gradient(circle at center, rgba(10, 24, 48, 0.96), #040812);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      gap: 14px;
-    }
-    #start-overlay h1 {
-      font-size: 28px;
-      color: #00f5ff;
-      text-shadow: 0 0 18px rgba(0, 245, 255, 0.8);
-    }
-    #start-overlay p {
-      font-size: 14px;
-      color: #d6f6ff;
-      max-width: 340px;
-      line-height: 1.45;
-    }
-    .start-btn {
-      background: linear-gradient(135deg, #00f5ff, #39ff14);
-      color: #041019;
-      border: none;
-      border-radius: 999px;
-      padding: 15px 34px;
-      font-size: 17px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 0 24px rgba(0, 245, 255, 0.65);
-    }
-
-    /* Banner de erro da câmera */
-    #cam-error {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 25;
-      background: rgba(30, 6, 14, 0.95);
-      border: 2px solid #ff3366;
-      border-radius: 12px;
-      padding: 16px;
-      width: 88%;
-      max-width: 360px;
-      text-align: center;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      color: #ffd6e0;
-      font-size: 13px;
-    }
+    #cam-error { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 25; background: rgba(30,6,14,0.95); border: 2px solid #ff3366; border-radius: 12px; padding: 16px; width: 88%; max-width: 360px; text-align: center; display: none; flex-direction: column; gap: 10px; color: #ffd6e0; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -343,23 +66,20 @@
   <video id="camera-video" autoplay playsinline muted></video>
   <canvas id="game-canvas"></canvas>
 
-  <!-- Mira Central Fixa -->
   <div id="crosshair">
     <div class="ch-ring"></div>
     <div class="ch-dot"></div>
     <div class="ch-label" id="lock-label">ALVO TRAVADO</div>
   </div>
 
-  <!-- Radar -->
   <div id="radar-wrap">
     <canvas id="radar-canvas" width="120" height="120"></canvas>
   </div>
 
-  <!-- HUD Superior -->
   <div class="hud-top">
     <div class="hud-panel score-box">
       <div>PONTOS: <span class="score-val" id="score-val">0</span></div>
-      <div style="font-size:11px;color:#b8f4ff;">ABATES: <span id="kills-val">0</span></div>
+      <div style="font-size:11px;color:#b8f4ff;">ABATES: <span id="kills-val">0</span> | PESSOAS: <span id="people-count">0</span></div>
       <div class="mode-switch">
         <button class="mode-btn active" data-mode="both">AMBOS</button>
         <button class="mode-btn" data-mode="person">PESSOAS</button>
@@ -368,9 +88,9 @@
     </div>
 
     <div class="hud-panel status-col">
-      <div id="sensor-badge" class="badge warn">AGUARDANDO SENSOR</div>
+      <div id="sensor-badge" class="badge warn">SENSOR: AGUARDANDO</div>
       <div id="ai-badge" class="badge warn">IA: CARREGANDO...</div>
-      <div class="gyro-readout" id="gyro-readout">YAW: 0° | PITCH: 0°</div>
+      <div class="diag-text" id="diag-text">YAW 0° | PITCH 0° | CAM --</div>
       <div class="vol-row">
         <span>🔊</span>
         <input id="vol-slider" type="range" min="0" max="1" step="0.05" value="0.7" />
@@ -378,7 +98,6 @@
     </div>
   </div>
 
-  <!-- HUD Inferior -->
   <div class="hud-bottom">
     <div class="ammo-panel">
       <div class="ammo-text">⚡ <span id="ammo-val">12</span> / 12</div>
@@ -390,27 +109,24 @@
     <button id="fire-btn">ATIRAR</button>
   </div>
 
-  <!-- Erro da câmera -->
   <div id="cam-error">
     <strong style="color:#ff5c85;">Erro ao abrir a câmera traseira</strong>
     <div id="cam-error-msg"></div>
     <button class="small-btn" id="retry-cam-btn">TENTAR CÂMERA NOVAMENTE</button>
   </div>
 
-  <!-- Tela Inicial -->
   <div id="start-overlay">
     <h1>LIGHT WARS AR</h1>
     <p>
-      Aponte a câmera traseira ao seu redor: gire o celular para mirar nos <strong>drones 360°</strong> e nas <strong>pessoas reais</strong> detectadas pela IA na tela.
+      Aponte a câmera traseira para <strong>pessoas reais</strong> ou gire o celular para caçar os <strong>drones 360°</strong>. O radar à esquerda mostra ambos em tempo real.
     </p>
     <p style="font-size:12px;color:#ffc400;">
-      Dica: para liberar câmera e giroscópio no celular, abra este arquivo em um link <strong>HTTPS</strong> (ex: GitHub Pages).
+      Abra em <strong>HTTPS</strong> (GitHub Pages) para liberar câmera, giroscópio e IA.
     </p>
     <button class="start-btn" id="start-btn">INICIAR AR</button>
   </div>
 
   <script>
-    // Elementos
     const video = document.getElementById('camera-video');
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
@@ -428,43 +144,32 @@
 
     const scoreEl = document.getElementById('score-val');
     const killsEl = document.getElementById('kills-val');
+    const peopleCountEl = document.getElementById('people-count');
     const ammoEl = document.getElementById('ammo-val');
     const sensorBadge = document.getElementById('sensor-badge');
     const aiBadge = document.getElementById('ai-badge');
-    const gyroReadout = document.getElementById('gyro-readout');
+    const diagText = document.getElementById('diag-text');
     const crosshair = document.getElementById('crosshair');
     const lockLabel = document.getElementById('lock-label');
     const volSlider = document.getElementById('vol-slider');
 
-    // Estado do jogo
     let gameActive = false;
-    let gameMode = 'both'; // 'both' | 'person' | 'drone'
-    let score = 0;
-    let kills = 0;
-    let ammo = 12;
-    const maxAmmo = 12;
-    let reloading = false;
-    let laserFlash = 0;
-    let lastLockedId = null;
+    let gameMode = 'both';
+    let score = 0, kills = 0, ammo = 12, maxAmmo = 12, reloading = false;
+    let laserFlash = 0, lastLockedId = null;
 
-    // Câmera / Giroscópio 360°
-    const FOV_H = 60;
-    const FOV_V = 80;
-    let rawYaw = 0, rawPitch = 0;
-    let yawOffset = 0, pitchOffset = 0;
-    let camYaw = 0, camPitch = 0;
-    let sensorActive = false;
+    // Giroscópio
+    const FOV_H = 60, FOV_V = 80;
+    let rawYaw = 0, rawPitch = 0, yawOffset = 0, pitchOffset = 0;
+    let camYaw = 0, camPitch = 0, sensorActive = false;
+    let radarSweep = 0;
 
     // Entidades
-    let drones = [];
-    let particles = [];
-    let floatTexts = [];
-    let personDetections = [];
-    let personCooldown = {}; // evita pontuar várias vezes no mesmo quadro
-    let aiModel = null;
-    let aiBusy = false;
+    let drones = [], particles = [], floatTexts = [], personDetections = [];
+    let personCooldown = {};
+    let aiModel = null, aiBusy = false;
 
-    // Áudio Web Audio API
+    // Áudio
     let audioCtx = null;
     function ensureAudio() {
       if (!audioCtx) {
@@ -473,29 +178,26 @@
       }
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     }
-    function playTone(freqStart, freqEnd, dur, type = 'sawtooth', gainMult = 0.25) {
+    function playTone(f1, f2, dur, type = 'sawtooth', volM = 0.25) {
       if (!audioCtx) return;
-      const vol = parseFloat(volSlider.value);
-      if (vol <= 0) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freqStart, now);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + dur);
-      gain.gain.setValueAtTime(gainMult * vol, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + dur);
+      const v = parseFloat(volSlider.value);
+      if (v <= 0) return;
+      const t = audioCtx.currentTime;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f1, t);
+      o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+      g.gain.setValueAtTime(volM * v, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + dur);
     }
-    function sfxLaser() { playTone(980, 140, 0.14, 'sawtooth', 0.28); }
-    function sfxHit() { playTone(520, 1180, 0.16, 'triangle', 0.3); }
-    function sfxLock() { playTone(1100, 1300, 0.05, 'sine', 0.12); }
-    function sfxReload() { playTone(260, 620, 0.22, 'square', 0.16); }
+    const sfxLaser = () => playTone(980, 140, 0.14, 'sawtooth', 0.28);
+    const sfxHit = () => playTone(520, 1180, 0.16, 'triangle', 0.3);
+    const sfxLock = () => playTone(1100, 1300, 0.05, 'sine', 0.12);
+    const sfxReload = () => playTone(260, 620, 0.22, 'square', 0.16);
 
-    // Redimensionar canvas
     function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -503,53 +205,55 @@
     window.addEventListener('resize', resize);
     resize();
 
-    // Câmera traseira
+    function normalizeAngle(deg) {
+      let a = deg % 360;
+      if (a > 180) a -= 360;
+      if (a < -180) a += 360;
+      return a;
+    }
+
+    // Câmera mais leve (640x480 ideal) para IA rodar rápido no celular
     async function startCamera() {
       camErrorBox.style.display = 'none';
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        camErrorMsg.textContent = 'Seu navegador não liberou a câmera. Use HTTPS (ex: GitHub Pages).';
+        camErrorMsg.textContent = 'Navegador sem acesso à câmera. Use HTTPS (GitHub Pages).';
         camErrorBox.style.display = 'flex';
         return false;
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 480 } },
           audio: false
         });
         video.srcObject = stream;
         await video.play();
         return true;
-      } catch (err1) {
+      } catch (e1) {
         try {
-          const stream2 = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: 'environment' },
-            audio: false
-          });
+          const stream2 = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
           video.srcObject = stream2;
           await video.play();
           return true;
-        } catch (err2) {
-          camErrorMsg.textContent = `${err2.name}: ${err2.message}`;
+        } catch (e2) {
+          camErrorMsg.textContent = `${e2.name}: ${e2.message}`;
           camErrorBox.style.display = 'flex';
           return false;
         }
       }
     }
 
-    // Giroscópio / Orientação
     function handleOrientation(e) {
       if (e.alpha === null || e.beta === null) return;
       sensorActive = true;
-      rawYaw = -e.alpha; // girar para direita aumenta yaw
-      rawPitch = e.beta - 90; // celular em pé ≈ 0°
+      rawYaw = -e.alpha;
+      rawPitch = e.beta - 90;
       sensorBadge.textContent = 'SENSOR ATIVO';
       sensorBadge.className = 'badge ok';
     }
 
     async function enableSensors() {
       try {
-        if (typeof DeviceOrientationEvent !== 'undefined' &&
-            typeof DeviceOrientationEvent.requestPermission === 'function') {
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
           const perm = await DeviceOrientationEvent.requestPermission();
           if (perm !== 'granted') {
             sensorBadge.textContent = 'SENSOR NEGADO';
@@ -559,91 +263,81 @@
         }
         window.addEventListener('deviceorientationabsolute', handleOrientation, true);
         window.addEventListener('deviceorientation', handleOrientation, true);
-      } catch (err) {
-        sensorBadge.textContent = 'ERRO NO SENSOR';
+      } catch (e) {
+        sensorBadge.textContent = 'SENSOR ERRO';
         sensorBadge.className = 'badge err';
       }
     }
 
-    function normalizeAngle(deg) {
-      let a = deg % 360;
-      if (a > 180) a -= 360;
-      if (a < -180) a += 360;
-      return a;
-    }
-
-    // Carregar IA COCO-SSD
+    // IA TensorFlow.js + COCO-SSD com fallback de backend
     async function loadAI() {
       try {
-        if (typeof cocoSsd === 'undefined') {
-          aiBadge.textContent = 'IA OFFLINE';
+        if (typeof tf === 'undefined' || typeof cocoSsd === 'undefined') {
+          aiBadge.textContent = 'IA: CDN BLOQUEADO';
           aiBadge.className = 'badge err';
           return;
         }
-        aiBadge.textContent = 'IA: CARREGANDO...';
-        aiBadge.className = 'badge warn';
+        aiBadge.textContent = 'IA: INICIANDO...';
+        try {
+          await tf.setBackend('webgl');
+        } catch {
+          await tf.setBackend('cpu');
+        }
+        await tf.ready();
         aiModel = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
         aiBadge.textContent = 'IA ATIVA';
         aiBadge.className = 'badge ok';
-      } catch (e) {
-        aiBadge.textContent = 'ERRO NA IA';
+      } catch (err) {
+        aiBadge.textContent = 'IA ERRO';
         aiBadge.className = 'badge err';
+        console.error('Erro IA:', err);
       }
     }
 
-    // Loop de detecção de pessoas
     async function detectPeopleLoop() {
-      if (!gameActive || !aiModel || aiBusy || gameMode === 'drone' || video.readyState < 2) {
-        setTimeout(detectPeopleLoop, 220);
-        return;
-      }
-      aiBusy = true;
-      try {
-        const preds = await aiModel.detect(video);
-        const now = performance.now();
-        // Converter coordenadas do vídeo para tela (object-fit: cover)
-        const vw = video.videoWidth || 640;
-        const vh = video.videoHeight || 480;
-        const cw = canvas.width;
-        const ch = canvas.height;
-        const scale = Math.max(cw / vw, ch / vh);
-        const drawW = vw * scale;
-        const drawH = vh * scale;
-        const offsetX = (cw - drawW) / 2;
-        const offsetY = (ch - drawH) / 2;
+      if (!gameActive) return;
+      if (aiModel && !aiBusy && gameMode !== 'drone' && video.videoWidth > 0 && video.videoHeight > 0) {
+        aiBusy = true;
+        try {
+          // limite mais baixo (0.30) para detectar mais facilmente
+          const preds = await aiModel.detect(video, 6, 0.30);
+          const vw = video.videoWidth, vh = video.videoHeight;
+          const cw = canvas.width, ch = canvas.height;
+          const scale = Math.max(cw / vw, ch / vh);
+          const offsetX = (cw - vw * scale) / 2;
+          const offsetY = (ch - vh * scale) / 2;
 
-        personDetections = preds
-          .filter(p => p.class === 'person' && p.score >= 0.45)
-          .map((p, idx) => {
-            const [x, y, w, h] = p.bbox;
-            return {
-              id: 'person_' + idx,
-              x: x * scale + offsetX,
-              y: y * scale + offsetY,
-              w: w * scale,
-              h: h * scale,
-              score: p.score,
-              time: now
-            };
-          });
-      } catch (e) {
-        personDetections = [];
+          personDetections = preds
+            .filter(p => p.class === 'person')
+            .map((p, idx) => {
+              const [x, y, w, h] = p.bbox;
+              return {
+                id: 'person_' + idx,
+                x: x * scale + offsetX,
+                y: y * scale + offsetY,
+                w: w * scale,
+                h: h * scale,
+                score: p.score
+              };
+            });
+          peopleCountEl.textContent = personDetections.length;
+        } catch (e) {
+          console.warn('Falha detect:', e);
+        }
+        aiBusy = false;
       }
-      aiBusy = false;
-      setTimeout(detectPeopleLoop, 140);
+      setTimeout(detectPeopleLoop, 120);
     }
 
     // Drones 360°
     let nextDroneId = 1;
     function spawnDrone() {
-      const yaw = camYaw + (Math.random() * 240 - 120);
-      const pitch = Math.random() * 44 - 22;
       drones.push({
         id: 'drone_' + (nextDroneId++),
-        yaw: normalizeAngle(yaw),
-        pitch,
+        yaw: normalizeAngle(camYaw + (Math.random() * 220 - 110)),
+        pitch: Math.random() * 38 - 19,
         radius: 36,
-        speedYaw: (Math.random() * 14 - 7),
+        speedYaw: (Math.random() * 16 - 8),
         phase: Math.random() * Math.PI * 2
       });
     }
@@ -652,108 +346,95 @@
       for (let i = 0; i < 4; i++) spawnDrone();
     }
 
-    function addExplosion(x, y, color = '#39ff14') {
-      for (let i = 0; i < 18; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 2 + Math.random() * 6;
-        particles.push({
-          x, y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          life: 1,
-          color
-        });
+    function addExplosion(x, y, color) {
+      for (let i = 0; i < 16; i++) {
+        const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 6;
+        particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, color });
       }
     }
-
-    function addFloatText(x, y, text, color = '#39ff14') {
+    function addFloatText(x, y, text, color) {
       floatTexts.push({ x, y, text, color, life: 1 });
     }
 
-    // Alternar modo
     document.querySelectorAll('.mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         gameMode = btn.dataset.mode;
-        if (gameMode === 'drone') personDetections = [];
+        if (gameMode === 'drone') {
+          personDetections = [];
+          peopleCountEl.textContent = '0';
+        }
       });
     });
 
-    // Recarregar
     function reload() {
       if (reloading || ammo === maxAmmo) return;
       reloading = true;
       sfxReload();
       reloadBtn.textContent = 'RECARREGANDO...';
       setTimeout(() => {
-        ammo = maxAmmo;
-        ammoEl.textContent = ammo;
-        reloading = false;
-        reloadBtn.textContent = 'RECARREGAR';
+        ammo = maxAmmo; ammoEl.textContent = ammo;
+        reloading = false; reloadBtn.textContent = 'RECARREGAR';
       }, 650);
     }
     reloadBtn.addEventListener('click', reload);
 
     recenterBtn.addEventListener('click', () => {
-      yawOffset = rawYaw;
-      pitchOffset = rawPitch;
-      camYaw = 0;
-      camPitch = 0;
+      yawOffset = rawYaw; pitchOffset = rawPitch;
+      camYaw = 0; camPitch = 0;
       addFloatText(canvas.width / 2, canvas.height / 2 - 50, 'RECALIBRADO', '#00f5ff');
     });
 
-    // Disparar
+    function projectDrone(d) {
+      const dy = normalizeAngle(d.yaw - camYaw);
+      const dp = d.pitch - camPitch;
+      if (Math.abs(dy) > FOV_H * 0.78 || Math.abs(dp) > FOV_V * 0.78) return { visible: false, dy, dp };
+      return {
+        visible: true,
+        x: canvas.width / 2 + (dy / (FOV_H / 2)) * (canvas.width / 2),
+        y: canvas.height / 2 - (dp / (FOV_V / 2)) * (canvas.height / 2),
+        r: d.radius, dy, dp
+      };
+    }
+
     function fire() {
       if (!gameActive || reloading) return;
       ensureAudio();
-      if (ammo <= 0) {
-        reload();
-        return;
-      }
-      ammo--;
-      ammoEl.textContent = ammo;
+      if (ammo <= 0) { reload(); return; }
+      ammo--; ammoEl.textContent = ammo;
       laserFlash = 1;
       sfxLaser();
       if (navigator.vibrate) navigator.vibrate(25);
 
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
+      const cx = canvas.width / 2, cy = canvas.height / 2;
 
-      // 1) Checar pessoa detectada pela IA
+      // 1) Pessoa detectada pela IA
       if (gameMode === 'person' || gameMode === 'both') {
-        const hitPerson = personDetections.find(p =>
-          cx >= p.x && cx <= p.x + p.w && cy >= p.y && cy <= p.y + p.h
-        );
-        if (hitPerson) {
+        const hitP = personDetections.find(p => cx >= p.x && cx <= p.x + p.w && cy >= p.y && cy <= p.y + p.h);
+        if (hitP) {
           const now = performance.now();
-          if (!personCooldown[hitPerson.id] || now - personCooldown[hitPerson.id] > 350) {
-            personCooldown[hitPerson.id] = now;
-            score += 100;
-            kills += 1;
-            scoreEl.textContent = score;
-            killsEl.textContent = kills;
+          if (!personCooldown[hitP.id] || now - personCooldown[hitP.id] > 300) {
+            personCooldown[hitP.id] = now;
+            score += 100; kills += 1;
+            scoreEl.textContent = score; killsEl.textContent = kills;
             sfxHit();
             if (navigator.vibrate) navigator.vibrate([40, 30, 60]);
             addExplosion(cx, cy, '#39ff14');
-            addFloatText(cx, cy - 35, '+100 ALVO!', '#39ff14');
+            addFloatText(cx, cy - 35, '+100 PESSOA!', '#39ff14');
             return;
           }
         }
       }
 
-      // 2) Checar drone 360°
+      // 2) Drones
       if (gameMode === 'drone' || gameMode === 'both') {
         for (let i = drones.length - 1; i >= 0; i--) {
-          const d = drones[i];
-          const pos = projectDrone(d);
+          const pos = projectDrone(drones[i]);
           if (!pos.visible) continue;
-          const dist = Math.hypot(pos.x - cx, pos.y - cy);
-          if (dist <= pos.r + 22) {
-            score += 150;
-            kills += 1;
-            scoreEl.textContent = score;
-            killsEl.textContent = kills;
+          if (Math.hypot(pos.x - cx, pos.y - cy) <= pos.r + 24) {
+            score += 150; kills += 1;
+            scoreEl.textContent = score; killsEl.textContent = kills;
             sfxHit();
             if (navigator.vibrate) navigator.vibrate([35, 25, 55]);
             addExplosion(pos.x, pos.y, '#00f5ff');
@@ -767,217 +448,160 @@
     }
     fireBtn.addEventListener('click', fire);
 
-    // Projeção do drone 360°
-    function projectDrone(d) {
-      const dy = normalizeAngle(d.yaw - camYaw);
-      const dp = d.pitch - camPitch;
-      if (Math.abs(dy) > FOV_H * 0.75 || Math.abs(dp) > FOV_V * 0.75) {
-        return { visible: false, dy, dp };
-      }
-      const x = canvas.width / 2 + (dy / (FOV_H / 2)) * (canvas.width / 2);
-      const y = canvas.height / 2 - (dp / (FOV_V / 2)) * (canvas.height / 2);
-      return { visible: true, x, y, r: d.radius, dy, dp };
-    }
-
-    // Desenhar radar
-    function drawRadar() {
-      const w = radarCanvas.width;
-      const h = radarCanvas.height;
+    // Radar sempre ativo com varredura, Drones (vermelho) e Pessoas (verde)
+    function drawRadar(dt) {
+      const w = radarCanvas.width, h = radarCanvas.height;
       const cx = w / 2, cy = h / 2, maxR = w / 2 - 6;
       rCtx.clearRect(0, 0, w, h);
 
-      // Círculos
-      rCtx.strokeStyle = 'rgba(0,245,255,0.28)';
+      // Grade circular
+      rCtx.strokeStyle = 'rgba(0,245,255,0.32)';
       rCtx.lineWidth = 1;
       [0.35, 0.7, 1].forEach(f => {
-        rCtx.beginPath();
-        rCtx.arc(cx, cy, maxR * f, 0, Math.PI * 2);
-        rCtx.stroke();
+        rCtx.beginPath(); rCtx.arc(cx, cy, maxR * f, 0, Math.PI * 2); rCtx.stroke();
       });
 
-      // Cone de visão
-      rCtx.fillStyle = 'rgba(0,245,255,0.16)';
+      // Varredura giratória (mostra que o radar está funcionando)
+      radarSweep = (radarSweep + dt * 2.4) % (Math.PI * 2);
+      rCtx.fillStyle = 'rgba(57,255,20,0.18)';
       rCtx.beginPath();
       rCtx.moveTo(cx, cy);
-      rCtx.arc(cx, cy, maxR, -Math.PI / 2 - 0.5, -Math.PI / 2 + 0.5);
+      rCtx.arc(cx, cy, maxR, radarSweep - 0.55, radarSweep);
       rCtx.closePath();
       rCtx.fill();
 
-      // Drones no radar
+      // Drones (pontos vermelhos)
       if (gameMode === 'drone' || gameMode === 'both') {
         drones.forEach(d => {
-          const dyRad = (normalizeAngle(d.yaw - camYaw) * Math.PI) / 180;
-          const px = cx + Math.sin(dyRad) * (maxR * 0.72);
-          const py = cy - Math.cos(dyRad) * (maxR * 0.72);
+          const rad = (normalizeAngle(d.yaw - camYaw) * Math.PI) / 180;
           rCtx.fillStyle = '#ff2a5f';
           rCtx.beginPath();
-          rCtx.arc(px, py, 4, 0, Math.PI * 2);
+          rCtx.arc(cx + Math.sin(rad) * (maxR * 0.72), cy - Math.cos(rad) * (maxR * 0.72), 4.2, 0, Math.PI * 2);
           rCtx.fill();
         });
       }
 
-      // Centro (jogador)
-      rCtx.fillStyle = '#39ff14';
-      rCtx.beginPath();
-      rCtx.arc(cx, cy, 3.5, 0, Math.PI * 2);
-      rCtx.fill();
+      // Pessoas detectadas pela IA (pontos verdes no topo do radar)
+      if (gameMode === 'person' || gameMode === 'both') {
+        personDetections.forEach(p => {
+          const centerNorm = ((p.x + p.w / 2) / canvas.width) - 0.5; // -0.5 a +0.5
+          const ang = centerNorm * 1.1;
+          rCtx.fillStyle = '#39ff14';
+          rCtx.beginPath();
+          rCtx.arc(cx + Math.sin(ang) * (maxR * 0.55), cy - Math.cos(ang) * (maxR * 0.55), 5, 0, Math.PI * 2);
+          rCtx.fill();
+        });
+      }
+
+      // Jogador no centro
+      rCtx.fillStyle = '#00f5ff';
+      rCtx.beginPath(); rCtx.arc(cx, cy, 3.5, 0, Math.PI * 2); rCtx.fill();
     }
 
-    // Loop principal
     let lastTime = performance.now();
     function loop(now) {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // Suavização do giroscópio
       if (sensorActive) {
-        const targetYaw = normalizeAngle(rawYaw - yawOffset);
-        const targetPitch = Math.max(-60, Math.min(60, rawPitch - pitchOffset));
-        const dYaw = normalizeAngle(targetYaw - camYaw);
-        camYaw = normalizeAngle(camYaw + dYaw * 0.22);
-        camPitch = camPitch + (targetPitch - camPitch) * 0.22;
-        gyroReadout.textContent = `YAW: ${camYaw.toFixed(0)}° | PITCH: ${camPitch.toFixed(0)}°`;
+        const tYaw = normalizeAngle(rawYaw - yawOffset);
+        const tPitch = Math.max(-60, Math.min(60, rawPitch - pitchOffset));
+        camYaw = normalizeAngle(camYaw + normalizeAngle(tYaw - camYaw) * 0.25);
+        camPitch = camPitch + (tPitch - camPitch) * 0.25;
       }
 
+      const camRes = video.videoWidth > 0 ? `${video.videoWidth}x${video.videoHeight}` : '--';
+      diagText.textContent = `YAW ${camYaw.toFixed(0)}° | PITCH ${camPitch.toFixed(0)}° | CAM ${camRes}`;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
+      const cx = canvas.width / 2, cy = canvas.height / 2;
+      let locked = false, lockId = null;
 
-      let lockedSomething = false;
-      let currentLockId = null;
-
-      // 1) Caixas das pessoas detectadas pela IA
+      // Pessoas detectadas
       if (gameMode === 'person' || gameMode === 'both') {
         personDetections.forEach(p => {
-          const isLocked = cx >= p.x && cx <= p.x + p.w && cy >= p.y && cy <= p.y + p.h;
-          if (isLocked) {
-            lockedSomething = true;
-            currentLockId = p.id;
-            lockLabel.textContent = 'ALVO HUMANO TRAVADO';
-          }
-          ctx.strokeStyle = isLocked ? '#ff2a5f' : '#39ff14';
-          ctx.lineWidth = isLocked ? 3.5 : 2.5;
+          const isL = cx >= p.x && cx <= p.x + p.w && cy >= p.y && cy <= p.y + p.h;
+          if (isL) { locked = true; lockId = p.id; lockLabel.textContent = 'PESSOA TRAVADA'; }
+          ctx.strokeStyle = isL ? '#ff2a5f' : '#39ff14';
+          ctx.lineWidth = isL ? 3.5 : 2.5;
           ctx.strokeRect(p.x, p.y, p.w, p.h);
 
           const pct = Math.round(p.score * 100);
-          ctx.fillStyle = isLocked ? 'rgba(255,42,95,0.85)' : 'rgba(57,255,20,0.85)';
-          ctx.fillRect(p.x, Math.max(0, p.y - 20), 130, 20);
+          ctx.fillStyle = isL ? 'rgba(255,42,95,0.88)' : 'rgba(57,255,20,0.88)';
+          ctx.fillRect(p.x, Math.max(0, p.y - 20), 118, 20);
           ctx.fillStyle = '#041019';
           ctx.font = 'bold 11px sans-serif';
-          ctx.fillText(`ALVO HUMANO ${pct}%`, p.x + 5, Math.max(14, p.y - 6));
+          ctx.fillText(`PESSOA ${pct}%`, p.x + 6, Math.max(14, p.y - 6));
         });
       }
 
-      // 2) Drones 360°
+      // Drones
       if (gameMode === 'drone' || gameMode === 'both') {
         drones.forEach(d => {
           d.yaw = normalizeAngle(d.yaw + d.speedYaw * dt);
           d.phase += dt * 3;
-          const drawPitch = d.pitch + Math.sin(d.phase) * 1.6;
-          const pos = projectDrone({ ...d, pitch: drawPitch });
+          const pos = projectDrone({ ...d, pitch: d.pitch + Math.sin(d.phase) * 1.6 });
           if (!pos.visible) return;
+          const isL = Math.hypot(pos.x - cx, pos.y - cy) <= pos.r + 24;
+          if (isL) { locked = true; lockId = d.id; lockLabel.textContent = 'DRONE TRAVADO'; }
 
-          const dist = Math.hypot(pos.x - cx, pos.y - cy);
-          const isLocked = dist <= pos.r + 22;
-          if (isLocked) {
-            lockedSomething = true;
-            currentLockId = d.id;
-            lockLabel.textContent = 'DRONE TRAVADO';
-          }
-
-          // Corpo do drone
           ctx.save();
           ctx.translate(pos.x, pos.y);
-          ctx.strokeStyle = isLocked ? '#ff2a5f' : '#00f5ff';
+          ctx.strokeStyle = isL ? '#ff2a5f' : '#00f5ff';
           ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.arc(0, 0, pos.r, 0, Math.PI * 2);
-          ctx.stroke();
-
-          ctx.fillStyle = isLocked ? 'rgba(255,42,95,0.35)' : 'rgba(0,245,255,0.22)';
-          ctx.fill();
-
-          // Núcleo
-          ctx.fillStyle = isLocked ? '#ff2a5f' : '#39ff14';
-          ctx.beginPath();
-          ctx.arc(0, 0, 10, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(0, 0, pos.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = isL ? 'rgba(255,42,95,0.35)' : 'rgba(0,245,255,0.22)'; ctx.fill();
+          ctx.fillStyle = isL ? '#ff2a5f' : '#39ff14';
+          ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         });
       }
 
-      // Feedback da mira travada
-      if (lockedSomething) {
+      if (locked) {
         crosshair.classList.add('locked');
-        if (currentLockId !== lastLockedId) {
-          sfxLock();
-          if (navigator.vibrate) navigator.vibrate(15);
-          lastLockedId = currentLockId;
-        }
+        if (lockId !== lastLockedId) { sfxLock(); if (navigator.vibrate) navigator.vibrate(15); lastLockedId = lockId; }
       } else {
         crosshair.classList.remove('locked');
         lastLockedId = null;
       }
 
-      // Flash do tiro laser
       if (laserFlash > 0) {
-        ctx.strokeStyle = `rgba(255, 42, 95, ${laserFlash})`;
+        ctx.strokeStyle = `rgba(255,42,95,${laserFlash})`;
         ctx.lineWidth = 6 * laserFlash;
-        ctx.beginPath();
-        ctx.moveTo(cx, canvas.height);
-        ctx.lineTo(cx, cy);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, canvas.height); ctx.lineTo(cx, cy); ctx.stroke();
         laserFlash = Math.max(0, laserFlash - dt * 7);
       }
 
-      // Partículas
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
-        pt.x += pt.vx;
-        pt.y += pt.vy;
-        pt.life -= dt * 2.4;
-        if (pt.life <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-        ctx.fillStyle = pt.color;
-        ctx.globalAlpha = pt.life;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
-        ctx.fill();
+        pt.x += pt.vx; pt.y += pt.vy; pt.life -= dt * 2.4;
+        if (pt.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.fillStyle = pt.color; ctx.globalAlpha = pt.life;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2); ctx.fill();
         ctx.globalAlpha = 1;
       }
 
-      // Textos flutuantes
       for (let i = floatTexts.length - 1; i >= 0; i--) {
         const ft = floatTexts[i];
-        ft.y -= dt * 45;
-        ft.life -= dt * 1.4;
-        if (ft.life <= 0) {
-          floatTexts.splice(i, 1);
-          continue;
-        }
-        ctx.globalAlpha = ft.life;
-        ctx.fillStyle = ft.color;
-        ctx.font = 'bold 20px sans-serif';
-        ctx.textAlign = 'center';
+        ft.y -= dt * 45; ft.life -= dt * 1.4;
+        if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
+        ctx.globalAlpha = ft.life; ctx.fillStyle = ft.color;
+        ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(ft.text, ft.x, ft.y);
-        ctx.textAlign = 'left';
-        ctx.globalAlpha = 1;
+        ctx.textAlign = 'left'; ctx.globalAlpha = 1;
       }
 
-      drawRadar();
+      drawRadar(dt);
       requestAnimationFrame(loop);
     }
 
-    // Iniciar
     startBtn.addEventListener('click', async () => {
       ensureAudio();
       startOverlay.style.display = 'none';
       gameActive = true;
       initDrones();
-      await startCamera();
       await enableSensors();
+      await startCamera();
       loadAI();
       detectPeopleLoop();
       requestAnimationFrame(loop);
