@@ -1,328 +1,710 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>LIGHT WARS AR 2.0</title>
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  user-select: none;
-  touch-action: manipulation;
-}
-body {
-  background: #07110c;
-  color: #e4ffe8;
-  font-family: Arial, sans-serif;
-  overflow: hidden;
-}
-#camera,#game {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-#camera {
-  display: none;
-  object-fit: cover;
-}
-#game {
-  pointer-events: auto;
-}
-.panel {
-  background: rgba(5,17,12,.9);
-  border: 1px solid #65ff7066;
-  border-radius: 10px;
-  padding: 10px;
-}
-#top {
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  right: 10px;
-  display: flex;
-  justify-content: space-between;
-  z-index: 5;
-  pointer-events: none;
-}
-.brand {
-  color: #65ff70;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-.score {
-  color: #65ff70;
-  font-size: 24px;
-  font-weight: bold;
-}
-.status {
-  text-align: right;
-  font-size: 10px;
-  line-height: 1.8;
-}
-#radar-box {
-  position: fixed;
-  top: 105px;
-  left: 10px;
-  z-index: 5;
-}
-#radar {
-  width: 100px;
-  height: 100px;
-}
-#mission-box {
-  position: fixed;
-  top: 105px;
-  right: 10px;
-  z-index: 5;
-  width: 145px;
-  text-align: right;
-}
-.mission-name {
-  color: #65ff70;
-  font-size: 11px;
-  font-weight: bold;
-}
-.mission-desc {
-  font-size: 10px;
-  margin-top: 5px;
-}
-#crosshair {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: 65px;
-  height: 65px;
-  transform: translate(-50%,-50%);
-  z-index: 4;
-  pointer-events: none;
-}
-.ring {
-  position: absolute;
-  inset: 0;
-  border: 2px solid #65ff70;
-  border-radius: 50%;
-}
-.dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  background: #65ff70;
-  border-radius: 50%;
-  transform: translate(-50%,-50%);
-}
-.locked .ring {
-  border-color: #ff4357;
-  box-shadow: 0 0 18px #ff4357;
-}
-.locked .dot {
-  background: #ff4357;
-}
-#bottom {
-  position: fixed;
-  bottom: 14px;
-  left: 12px;
-  right: 12px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  z-index: 5;
-  gap: 8px;
-  pointer-events: none;
-}
-#stats,#bottom button {
-  pointer-events: auto;
-}
-.bar-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  margin-bottom: 4px;
-}
-.bar {
-  height: 7px;
-  background: #26362b;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 9px;
-}
-.fill {
-  height: 100%;
-  background: #65ff70;
-}
-#shield-fill {
-  background: #42c7ff;
-}
-#ammo {
-  color: #ffd166;
-  font-weight: bold;
-  font-size: 17px;
-}
-button {
-  background: #13251a;
-  color: white;
-  border: 1px solid #65ff7066;
-  border-radius: 9px;
-  padding: 11px;
-  font-weight: bold;
-}
-#fire {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: #8c1728;
-  border: 3px solid #ff4357;
-  font-size: 14px;
-}
-#reload {
-  color: #ffd166;
-}
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  text-align: center;
-  background: radial-gradient(circle,#14281a,#040a06);
-}
-.overlay h1 {
-  color: #65ff70;
-  font-size: 34px;
-  letter-spacing: 3px;
-}
-.description {
-  max-width: 330px;
-  margin: 22px 0;
-  font-size: 13px;
-  line-height: 1.6;
-}
-.primary {
-  background: linear-gradient(135deg,#65ff70,#b5ff79);
-  color: #07110c;
-  border: none;
-  border-radius: 30px;
-  padding: 15px 32px;
-  font-size: 15px;
-}
-.hidden {
-  display: none !important;
-}
-#toast {
-  position: fixed;
-  top: 43%;
-  width: 100%;
-  text-align: center;
-  color: #65ff70;
-  font-weight: bold;
-  z-index: 10;
-  pointer-events: none;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#04070e" />
+  <link rel="manifest" href="manifest.json" />
+  <title>LIGHT WARS AR — Acerto em Pessoa</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #04070e;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      color: #e8fbff;
+    }
+
+    #camera-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      background: #04070e;
+    }
+
+    #ar-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .visor-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 58%, rgba(2, 6, 14, 0.48) 100%);
+    }
+
+    .hud-left {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud-right {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .glass-pill {
+      background: rgba(8, 18, 32, 0.25);
+      border: 1px solid rgba(110, 243, 255, 0.25);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 8px 12px;
+      pointer-events: auto;
+    }
+
+    .score-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: #5cff9d;
+      text-shadow: 0 0 12px rgba(92, 255, 157, 0.45);
+      line-height: 1.05;
+    }
+
+    .score-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(215, 248, 255, 0.78);
+      margin-top: 2px;
+    }
+
+    #radar-canvas {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: rgba(6, 16, 28, 0.24);
+      border: 1px solid rgba(110, 243, 255, 0.36);
+      backdrop-filter: blur(4px);
+    }
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: rgba(232, 251, 255, 0.9);
+    }
+
+    .dot-status {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffc400;
+      box-shadow: 0 0 8px #ffc400;
+    }
+    .dot-status.ready {
+      background: #5cff9d;
+      box-shadow: 0 0 8px #5cff9d;
+    }
+
+    .ghost-btn {
+      background: rgba(10, 22, 38, 0.32);
+      border: 1px solid rgba(110, 243, 255, 0.32);
+      color: rgba(232, 251, 255, 0.9);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .fire-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .ammo-box {
+      text-align: right;
+      background: rgba(8, 18, 32, 0.25);
+      border: 1px solid rgba(110, 243, 255, 0.25);
+      border-radius: 10px;
+      padding: 6px 10px;
+      backdrop-filter: blur(5px);
+    }
+
+    .ammo-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: #6ef3ff;
+    }
+
+    #fire-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 78, 118, 0.85);
+      background: rgba(255, 56, 100, 0.26);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 56, 100, 0.35);
+    }
+
+    #fire-btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 56, 100, 0.52);
+    }
+
+    #crosshair {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 64px;
+      height: 64px;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .ch-circle {
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid rgba(110, 243, 255, 0.85);
+      border-radius: 50%;
+      transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+
+    .ch-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #6ef3ff;
+      transform: translate(-50%, -50%);
+    }
+
+    .ch-tag {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #5cff9d;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    #crosshair.locked .ch-circle {
+      border-color: #5cff9d;
+      transform: scale(0.84);
+      box-shadow: 0 0 14px rgba(92, 255, 157, 0.65);
+    }
+    #crosshair.locked .ch-center { background: #5cff9d; }
+    #crosshair.locked .ch-tag { opacity: 1; }
+
+    #rotate-hint {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      background: rgba(8, 18, 32, 0.55);
+      border: 1px solid rgba(110, 243, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      color: #bcefff;
+      display: none;
+      pointer-events: none;
+    }
+
+    @media (orientation: portrait) {
+      #rotate-hint { display: block; }
+    }
+
+    #start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: radial-gradient(circle at center, #0c1d33 0%, #04070e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 14px;
+    }
+
+    #start-screen h1 { font-size: 28px; letter-spacing: 2px; color: #6ef3ff; }
+    #start-screen p { max-width: 380px; font-size: 13px; line-height: 1.5; color: rgba(224, 248, 255, 0.85); }
+
+    .play-start {
+      margin-top: 6px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #6ef3ff, #5cff9d);
+      color: #051018;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    #cam-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 25;
+      background: rgba(24, 8, 14, 0.92);
+      border: 1px solid #ff587e;
+      border-radius: 12px;
+      padding: 16px;
+      width: 85%;
+      max-width: 340px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+  </style>
 </head>
 <body>
 
-<video id="camera" autoplay muted playsinline></video>
-<canvas id="game"></canvas>
+  <video id="camera-video" autoplay playsinline muted></video>
+  <canvas id="ar-canvas"></canvas>
+  <div class="visor-vignette"></div>
 
-<div id="top">
-  <div class="panel">
-    <div class="brand">LIGHT WARS AR</div>
-    <div class="score" id="score">000000</div>
-    <div>ABATES: <span id="kills">0</span></div>
-  </div>
-  <div class="panel status">
-    <div id="level">MISSÃO 01</div>
-    <div id="enemy-count">INIMIGOS: 0</div>
-    <div id="sensor">SENSOR: TOQUE</div>
-    <div id="camera-status">CÂMERA: OFF</div>
-  </div>
-</div>
+  <div id="rotate-hint">GIRE O CELULAR NA HORIZONTAL PARA MODO TÁTICO</div>
 
-<div id="radar-box" class="panel">
-  <div class="brand">RADAR 360°</div>
-  <canvas id="radar" width="160" height="160"></canvas>
-</div>
-
-<div id="mission-box" class="panel">
-  <div class="mission-name" id="mission-title">OPERAÇÃO 01</div>
-  <div class="mission-desc" id="mission-desc">
-    Elimine os drones virtuais.
-  </div>
-</div>
-
-<div id="crosshair">
-  <div class="ring"></div>
-  <div class="dot"></div>
-</div>
-
-<div id="toast"></div>
-
-<div id="bottom">
-  <div id="stats" class="panel">
-    <div class="bar-label">
-      <span>VIDA</span><span id="health-text">100%</span>
-    </div>
-    <div class="bar">
-      <div id="health-fill" class="fill" style="width:100%"></div>
-    </div>
-    <div class="bar-label">
-      <span>ESCUDO</span><span id="shield-text">100%</span>
-    </div>
-    <div class="bar">
-      <div id="shield-fill" class="fill" style="width:100%"></div>
-    </div>
-    <div id="ammo">12 / 12</div>
-    <small>MUNIÇÃO</small>
+  <div id="crosshair">
+    <div class="ch-circle"></div>
+    <div class="ch-center"></div>
+    <div class="ch-tag">PESSOA NA MIRA</div>
   </div>
 
-  <button id="pause">Ⅱ</button>
-  <button id="reload">RECARREGAR</button>
-  <button id="fire">ATIRAR</button>
-</div>
+  <div class="hud-left">
+    <div class="glass-pill">
+      <div class="score-num" id="score">0</div>
+      <div class="score-sub">PONTOS • ACERTOS <span id="hits">0</span></div>
+    </div>
+    <canvas id="radar-canvas" width="110" height="110"></canvas>
+  </div>
 
-<div id="menu" class="overlay">
-  <h1>LIGHT WARS</h1>
-  <p class="description">
-    MILITARY OPERATIONS 2.0<br><br>
-    Defenda sua base contra drones virtuais.
-    Complete missões e enfrente chefes especiais.
-  </p>
-  <button id="gyro-option">GIROSCÓPIO</button>
-  <button id="touch-option">CONTROLE POR TOQUE</button>
-  <button id="cam-option">ATIVAR CÂMERA AR</button>
-  <br>
-  <button id="start" class="primary">INICIAR OPERAÇÃO</button>
-</div>
+  <div class="hud-right">
+    <div class="glass-pill">
+      <div class="status-line">
+        <span class="dot-status" id="ai-dot"></span>
+        <span id="ai-status">CARREGANDO DETECTOR...</span>
+      </div>
+    </div>
 
-<div id="pause-screen" class="overlay hidden">
-  <h1>PAUSADO</h1>
-  <p class="description">Operação suspensa.</p>
-  <button id="resume" class="primary">CONTINUAR</button>
-  <button id="exit">VOLTAR AO MENU</button>
-</div>
+    <div class="fire-cluster">
+      <div class="ammo-box">
+        <div class="ammo-num"><span id="ammo">15</span>/15</div>
+        <div style="margin-top:4px;">
+          <button class="ghost-btn" id="reload-btn">RECARREGAR</button>
+        </div>
+      </div>
+      <button id="fire-btn">DISPARAR</button>
+    </div>
+  </div>
 
-<div id="end-screen" class="overlay hidden">
-  <h1 id="end-title">MISSÃO CONCLUÍDA</h1>
-  <p class="description" id="end-description"></p>
-  <p>PONTOS: <span id="final-score">0</span></p>
-  <p>ABATES: <span id="final-kills">0</span></p>
-  <br>
-  <button id="next" class="primary">PRÓXIMA MISSÃO</button>
-  <button id="menu-return">MENU PRINCIPAL</button>
-</div>
+  <div id="cam-modal">
+    <strong style="color:#ff7b9a;">Câmera bloqueada</strong>
+    <div id="cam-err-text"></div>
+    <button class="ghost-btn" id="retry-cam">TENTAR NOVAMENTE</button>
+  </div>
 
-<script>
-/* O JavaScript será acrescentado na parte 2. */
-</script>
+  <div id="start-screen">
+    <h1>LIGHT WARS AR</h1>
+    <p>
+      Coloque o celular na <strong>horizontal</strong> e aponte a câmera traseira para uma <strong>pessoa</strong>. Você só marca ponto quando acertar o tiro nela.
+    </p>
+    <button class="play-start" id="start-btn">INICIAR MISSÃO</button>
+  </div>
+
+  <script>
+    const video = document.getElementById('camera-video');
+    const arCanvas = document.getElementById('ar-canvas');
+    const ctx = arCanvas.getContext('2d');
+    const radarCanvas = document.getElementById('radar-canvas');
+    const rCtx = radarCanvas.getContext('2d');
+
+    const startScreen = document.getElementById('start-screen');
+    const startBtn = document.getElementById('start-btn');
+    const fireBtn = document.getElementById('fire-btn');
+    const reloadBtn = document.getElementById('reload-btn');
+    const retryCamBtn = document.getElementById('retry-cam');
+    const camModal = document.getElementById('cam-modal');
+    const camErrText = document.getElementById('cam-err-text');
+
+    const scoreEl = document.getElementById('score');
+    const hitsEl = document.getElementById('hits');
+    const ammoEl = document.getElementById('ammo');
+    const aiStatusEl = document.getElementById('ai-status');
+    const aiDotEl = document.getElementById('ai-dot');
+    const crosshair = document.getElementById('crosshair');
+
+    let running = false;
+    let score = 0, hits = 0, ammo = 15, maxAmmo = 15, reloading = false;
+    let laserAlpha = 0, lastLockedId = null;
+
+    let model = null;
+    let detecting = false;
+    let people = [];
+    let hitCooldown = {};
+    let particles = [], popups = [];
+
+    let actx = null;
+    function initAudio() {
+      if (!actx) {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (C) actx = new C();
+      }
+      if (actx && actx.state === 'suspended') actx.resume();
+    }
+    function tone(f1, f2, dur, type = 'sawtooth', vol = 0.2) {
+      if (!actx) return;
+      const now = actx.currentTime;
+      const osc = actx.createOscillator();
+      const gain = actx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f1, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(25, f2), now + dur);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(actx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    }
+    const sfxShot = () => tone(920, 150, 0.12, 'sawtooth', 0.22);
+    const sfxHit = () => tone(560, 1220, 0.14, 'triangle', 0.28);
+    const sfxLock = () => tone(1050, 1250, 0.04, 'sine', 0.1);
+    const sfxReload = () => tone(280, 640, 0.18, 'square', 0.14);
+
+    function resize() {
+      arCanvas.width = window.innerWidth;
+      arCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    async function openRearCamera() {
+      camModal.style.display = 'none';
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        camErrText.textContent = 'Use HTTPS (GitHub Pages) para acessar a câmera.';
+        camModal.style.display = 'flex';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        video.srcObject = stream;
+        await video.play();
+      } catch (e) {
+        camErrText.textContent = `${e.name}: ${e.message}`;
+        camModal.style.display = 'flex';
+      }
+    }
+
+    async function loadPersonDetector() {
+      try {
+        if (typeof cocoSsd === 'undefined') {
+          aiStatusEl.textContent = 'SEM REDE PARA IA';
+          return;
+        }
+        aiStatusEl.textContent = 'INICIANDO IA...';
+        model = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
+        aiStatusEl.textContent = 'DETECTOR DE PESSOA ATIVO';
+        aiDotEl.classList.add('ready');
+      } catch (e) {
+        aiStatusEl.textContent = 'FALHA NA IA';
+      }
+    }
+
+    async function detectPeople() {
+      if (!running) return;
+      if (model && !detecting && video.readyState >= 2 && video.videoWidth > 0) {
+        detecting = true;
+        try {
+          const preds = await model.detect(video, 5, 0.55);
+          const vw = video.videoWidth, vh = video.videoHeight;
+          const cw = arCanvas.width, ch = arCanvas.height;
+          const scale = Math.max(cw / vw, ch / vh);
+          const ox = (cw - vw * scale) / 2;
+          const oy = (ch - vh * scale) / 2;
+
+          people = preds
+            .filter(p => p.class === 'person' && p.score >= 0.55)
+            .map((p, i) => {
+              const [x, y, w, h] = p.bbox;
+              const sx = x * scale + ox;
+              const sy = y * scale + oy;
+              const sw = w * scale;
+              const sh = h * scale;
+              return {
+                id: 'p_' + i,
+                x: sx,
+                y: sy,
+                w: sw,
+                h: sh,
+                score: p.score,
+                centerNormX: ((sx + sw / 2) / cw) - 0.5
+              };
+            });
+        } catch {}
+        detecting = false;
+      }
+      setTimeout(detectPeople, 150);
+    }
+
+    function burst(x, y, color) {
+      for (let i = 0; i < 16; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2 + Math.random() * 5.5;
+        particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, color });
+      }
+    }
+
+    function addPopup(x, y, text, color) {
+      popups.push({ x, y, text, color, life: 1 });
+    }
+
+    function reload() {
+      if (reloading || ammo === maxAmmo) return;
+      reloading = true;
+      sfxReload();
+      reloadBtn.textContent = '...';
+      setTimeout(() => {
+        ammo = maxAmmo;
+        ammoEl.textContent = ammo;
+        reloading = false;
+        reloadBtn.textContent = 'RECARREGAR';
+      }, 600);
+    }
+
+    // Só marca ponto se o tiro atingir uma pessoa detectada
+    function fire() {
+      if (!running || reloading) return;
+      initAudio();
+      if (ammo <= 0) { reload(); return; }
+      ammo--;
+      ammoEl.textContent = ammo;
+      laserAlpha = 1;
+      sfxShot();
+      if (navigator.vibrate) navigator.vibrate(20);
+
+      const cx = arCanvas.width / 2;
+      const cy = arCanvas.height / 2;
+
+      const hitPerson = people.find(p => cx >= p.x && cx <= p.x + p.w && cy >= p.y && cy <= p.y + p.h);
+      if (hitPerson) {
+        const now = performance.now();
+        if (!hitCooldown[hitPerson.id] || now - hitCooldown[hitPerson.id] > 450) {
+          hitCooldown[hitPerson.id] = now;
+          score += 100;
+          hits += 1;
+          scoreEl.textContent = score;
+          hitsEl.textContent = hits;
+          sfxHit();
+          if (navigator.vibrate) navigator.vibrate([35, 25, 45]);
+          burst(cx, cy, '#5cff9d');
+          addPopup(cx, cy - 30, 'ACERTOU! +100', '#5cff9d');
+        }
+      }
+    }
+
+    function drawRadar() {
+      const w = radarCanvas.width, h = radarCanvas.height;
+      const cx = w / 2, cy = h / 2, r = w / 2 - 5;
+      rCtx.clearRect(0, 0, w, h);
+
+      rCtx.strokeStyle = 'rgba(110, 243, 255, 0.25)';
+      rCtx.lineWidth = 1;
+      [0.45, 0.9].forEach(m => {
+        rCtx.beginPath();
+        rCtx.arc(cx, cy, r * m, 0, Math.PI * 2);
+        rCtx.stroke();
+      });
+
+      rCtx.fillStyle = 'rgba(110, 243, 255, 0.12)';
+      rCtx.beginPath();
+      rCtx.moveTo(cx, cy);
+      rCtx.arc(cx, cy, r * 0.9, -Math.PI / 2 - 0.55, -Math.PI / 2 + 0.55);
+      rCtx.closePath();
+      rCtx.fill();
+
+      // Mostra apenas pessoas detectadas no radar
+      people.forEach(p => {
+        const ang = p.centerNormX * 1.1;
+        rCtx.fillStyle = '#5cff9d';
+        rCtx.beginPath();
+        rCtx.arc(cx + Math.sin(ang) * r * 0.58, cy - Math.cos(ang) * r * 0.58, 4.5, 0, Math.PI * 2);
+        rCtx.fill();
+      });
+
+      rCtx.fillStyle = '#ffffff';
+      rCtx.beginPath();
+      rCtx.arc(cx, cy, 3, 0, Math.PI * 2);
+      rCtx.fill();
+    }
+
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+
+      ctx.clearRect(0, 0, arCanvas.width, arCanvas.height);
+      const cx = arCanvas.width / 2;
+      const cy = arCanvas.height / 2;
+
+      let locked = false, lockId = null;
+
+      // Desenha marcação transparente apenas em volta de pessoa detectada
+      people.forEach(p => {
+        const isOnTarget = cx >= p.x && cx <= p.x + p.w && cy >= p.y && cy <= p.y + p.h;
+        if (isOnTarget) {
+          locked = true;
+          lockId = p.id;
+        }
+        const col = isOnTarget ? '#5cff9d' : 'rgba(110, 243, 255, 0.72)';
+        const len = 14;
+
+        ctx.strokeStyle = col;
+        ctx.lineWidth = isOnTarget ? 2.4 : 1.5;
+
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + len); ctx.lineTo(p.x, p.y); ctx.lineTo(p.x + len, p.y);
+        ctx.moveTo(p.x + p.w - len, p.y); ctx.lineTo(p.x + p.w, p.y); ctx.lineTo(p.x + p.w, p.y + len);
+        ctx.moveTo(p.x, p.y + p.h - len); ctx.lineTo(p.x, p.y + p.h); ctx.lineTo(p.x + len, p.y + p.h);
+        ctx.moveTo(p.x + p.w - len, p.y + p.h); ctx.lineTo(p.x + p.w, p.y + p.h); ctx.lineTo(p.x + p.w, p.y + p.h - len);
+        ctx.stroke();
+
+        ctx.fillStyle = col;
+        ctx.font = '700 10px system-ui, sans-serif';
+        ctx.fillText(isOnTarget ? 'PESSOA ALINHADA' : 'PESSOA', p.x + 4, Math.max(12, p.y - 5));
+      });
+
+      if (locked) {
+        crosshair.classList.add('locked');
+        if (lockId !== lastLockedId) {
+          sfxLock();
+          if (navigator.vibrate) navigator.vibrate(12);
+          lastLockedId = lockId;
+        }
+      } else {
+        crosshair.classList.remove('locked');
+        lastLockedId = null;
+      }
+
+      if (laserAlpha > 0) {
+        ctx.strokeStyle = `rgba(255, 88, 126, ${laserAlpha * 0.85})`;
+        ctx.lineWidth = 4 * laserAlpha;
+        ctx.beginPath();
+        ctx.moveTo(cx * 0.72, arCanvas.height);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
+        laserAlpha = Math.max(0, laserAlpha - dt * 8);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.x += pt.vx; pt.y += pt.vy; pt.life -= dt * 2.5;
+        if (pt.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = pt.life;
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      for (let i = popups.length - 1; i >= 0; i--) {
+        const pp = popups[i];
+        pp.y -= dt * 38;
+        pp.life -= dt * 1.5;
+        if (pp.life <= 0) { popups.splice(i, 1); continue; }
+        ctx.globalAlpha = pp.life;
+        ctx.fillStyle = pp.color;
+        ctx.font = '800 18px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pp.text, pp.x, pp.y);
+        ctx.textAlign = 'left';
+        ctx.globalAlpha = 1;
+      }
+
+      drawRadar();
+      requestAnimationFrame(frame);
+    }
+
+    reloadBtn.addEventListener('click', reload);
+    fireBtn.addEventListener('click', fire);
+    retryCamBtn.addEventListener('click', openRearCamera);
+
+    startBtn.addEventListener('click', async () => {
+      initAudio();
+      startScreen.style.display = 'none';
+      running = true;
+      await openRearCamera();
+      loadPersonDetector();
+      detectPeople();
+      requestAnimationFrame(frame);
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
