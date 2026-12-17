@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#04070e" />
   <link rel="manifest" href="manifest.json" />
-  <title>LIGHT WARS AR DIAS — Acerto em Pessoa</title>
+  <title>LIGHT WARS AR — Acerto em Pessoa</title>
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
   <style>
@@ -36,6 +36,10 @@
       object-fit: cover;
       z-index: 1;
       background: #04070e;
+    }
+
+    #vision-canvas {
+      display: none;
     }
 
     #ar-canvas {
@@ -161,6 +165,68 @@
       background: rgba(110, 243, 255, 0.25);
     }
 
+    .hp-dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 10;
+      width: min(280px, 44vw);
+      background: rgba(8, 18, 32, 0.28);
+      border: 1px solid rgba(110, 243, 255, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 6px 10px;
+      pointer-events: none;
+    }
+
+    .hp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(232, 251, 255, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .hp-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hp-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #27e888, #6ef3ff);
+      box-shadow: 0 0 10px rgba(92, 255, 157, 0.55);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .hp-fill.mid {
+      background: linear-gradient(90deg, #ff9f1c, #ffd166);
+      box-shadow: 0 0 10px rgba(255, 180, 40, 0.55);
+    }
+
+    .hp-fill.low {
+      background: linear-gradient(90deg, #ff2a5f, #ff7b9a);
+      box-shadow: 0 0 12px rgba(255, 42, 95, 0.75);
+      animation: hpPulse 0.7s infinite alternate;
+    }
+
+    @keyframes hpPulse {
+      from { opacity: 0.75; }
+      to { opacity: 1; }
+    }
+
     .fire-cluster {
       display: flex;
       align-items: center;
@@ -275,6 +341,29 @@
       #rotate-hint { display: block; }
     }
 
+    #gameover-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 26;
+      background: rgba(14, 6, 12, 0.86);
+      border: 1px solid rgba(255, 88, 126, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 18px 24px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #gameover-box h2 {
+      font-size: 20px;
+      color: #ff7b9a;
+      letter-spacing: 1px;
+    }
+
     #start-screen {
       position: fixed;
       inset: 0;
@@ -328,6 +417,7 @@
 <body>
 
   <video id="camera-video" autoplay playsinline muted></video>
+  <canvas id="vision-canvas" width="64" height="48"></canvas>
   <canvas id="ar-canvas"></canvas>
   <div class="visor-vignette"></div>
 
@@ -345,6 +435,16 @@
       <div class="score-sub">PONTOS • ACERTOS <span id="hits">0</span></div>
     </div>
     <canvas id="radar-canvas" width="110" height="110"></canvas>
+  </div>
+
+  <div class="hp-dock">
+    <div class="hp-header">
+      <span>VIDA</span>
+      <span id="hp-text">100%</span>
+    </div>
+    <div class="hp-track">
+      <div class="hp-fill" id="hp-fill"></div>
+    </div>
   </div>
 
   <div class="hud-right">
@@ -369,6 +469,12 @@
     </div>
   </div>
 
+  <div id="gameover-box">
+    <h2>SEM VIDA</h2>
+    <div style="font-size:12px;color:#d6f6ff;">Pontuação final: <strong id="final-score">0</strong></div>
+    <button class="ghost-btn" id="restart-btn">JOGAR NOVAMENTE</button>
+  </div>
+
   <div id="cam-modal">
     <strong style="color:#ff7b9a;">Câmera bloqueada</strong>
     <div id="cam-err-text"></div>
@@ -378,13 +484,15 @@
   <div id="start-screen">
     <h1>LIGHT WARS AR</h1>
     <p>
-      Coloque o celular na <strong>horizontal</strong> e aponte a câmera traseira para uma <strong>pessoa</strong>. Você só marca ponto quando acertar o tiro nela.
+      Coloque o celular na <strong>horizontal</strong> e aponte a câmera traseira para uma <strong>pessoa</strong>. Acertos disparam pulso rápido de flash; clarões rápidos descontam <strong>10% de vida</strong>.
     </p>
     <button class="play-start" id="start-btn">INICIAR MISSÃO</button>
   </div>
 
   <script>
     const video = document.getElementById('camera-video');
+    const visionCanvas = document.getElementById('vision-canvas');
+    const vCtx = visionCanvas.getContext('2d', { willReadFrequently: true });
     const arCanvas = document.getElementById('ar-canvas');
     const ctx = arCanvas.getContext('2d');
     const radarCanvas = document.getElementById('radar-canvas');
@@ -395,19 +503,26 @@
     const fireBtn = document.getElementById('fire-btn');
     const reloadBtn = document.getElementById('reload-btn');
     const updateBtn = document.getElementById('update-btn');
+    const restartBtn = document.getElementById('restart-btn');
     const retryCamBtn = document.getElementById('retry-cam');
     const camModal = document.getElementById('cam-modal');
     const camErrText = document.getElementById('cam-err-text');
+    const gameoverBox = document.getElementById('gameover-box');
+    const finalScoreEl = document.getElementById('final-score');
 
     const scoreEl = document.getElementById('score');
     const hitsEl = document.getElementById('hits');
     const ammoEl = document.getElementById('ammo');
+    const hpTextEl = document.getElementById('hp-text');
+    const hpFillEl = document.getElementById('hp-fill');
     const aiStatusEl = document.getElementById('ai-status');
     const aiDotEl = document.getElementById('ai-dot');
     const crosshair = document.getElementById('crosshair');
 
     let running = false;
     let score = 0, hits = 0, ammo = 15, maxAmmo = 15, reloading = false;
+    let hp = 100;
+    const maxHp = 100;
     let laserAlpha = 0, lastLockedId = null;
 
     let model = null;
@@ -415,6 +530,13 @@
     let people = [];
     let hitCooldown = {};
     let particles = [], popups = [];
+
+    // Controle de flash (saída e entrada)
+    let torchBusy = false;
+    let ignoreFlashUntil = 0;
+    let lastFlashDamageAt = 0;
+    let prevLuma = null;
+    let prevLumaTime = 0;
 
     let actx = null;
     function initAudio() {
@@ -443,6 +565,42 @@
     const sfxHit = () => tone(560, 1220, 0.14, 'triangle', 0.28);
     const sfxLock = () => tone(1050, 1250, 0.04, 'sine', 0.1);
     const sfxReload = () => tone(280, 640, 0.18, 'square', 0.14);
+    const sfxDamage = () => tone(210, 70, 0.22, 'sawtooth', 0.3);
+
+    function syncHpBar() {
+      hp = Math.max(0, Math.min(maxHp, hp));
+      const pct = Math.round((hp / maxHp) * 100);
+      hpFillEl.style.width = `${pct}%`;
+      hpTextEl.textContent = `${pct}%`;
+
+      hpFillEl.classList.remove('mid', 'low');
+      if (pct <= 25) hpFillEl.classList.add('low');
+      else if (pct <= 50) hpFillEl.classList.add('mid');
+
+      if (hp <= 0 && running) {
+        running = false;
+        finalScoreEl.textContent = score;
+        gameoverBox.style.display = 'flex';
+      }
+    }
+
+    function restartMatch() {
+      hp = maxHp;
+      ammo = maxAmmo;
+      score = 0;
+      hits = 0;
+      reloading = false;
+      hitCooldown = {};
+      prevLuma = null;
+      scoreEl.textContent = score;
+      hitsEl.textContent = hits;
+      ammoEl.textContent = ammo;
+      reloadBtn.textContent = 'RECARREGAR';
+      gameoverBox.style.display = 'none';
+      syncHpBar();
+      running = true;
+      detectPeople();
+    }
 
     function resize() {
       arCanvas.width = window.innerWidth;
@@ -471,6 +629,52 @@
       }
     }
 
+    async function pulseTorch() {
+      const track = video.srcObject?.getVideoTracks?.()[0];
+      if (!track?.applyConstraints || torchBusy) return;
+      torchBusy = true;
+      ignoreFlashUntil = performance.now() + 450;
+      try {
+        await track.applyConstraints({ advanced: [{ torch: true }] });
+        await new Promise((r) => setTimeout(r, 85));
+        await track.applyConstraints({ advanced: [{ torch: false }] });
+        await new Promise((r) => setTimeout(r, 55));
+        await track.applyConstraints({ advanced: [{ torch: true }] });
+        await new Promise((r) => setTimeout(r, 85));
+        await track.applyConstraints({ advanced: [{ torch: false }] });
+      } catch {}
+      torchBusy = false;
+    }
+
+    function checkIncomingFlash(now) {
+      if (!running || torchBusy || now < ignoreFlashUntil || video.readyState < 2) return;
+      const vw = visionCanvas.width;
+      const vh = visionCanvas.height;
+      vCtx.drawImage(video, 0, 0, vw, vh);
+      const data = vCtx.getImageData(0, 0, vw, vh).data;
+
+      let sum = 0;
+      const count = data.length / 4;
+      for (let i = 0; i < data.length; i += 4) {
+        sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      }
+      const luma = sum / count;
+
+      if (prevLuma !== null && now - prevLumaTime <= 280) {
+        const delta = luma - prevLuma;
+        if (delta >= 45 && now - lastFlashDamageAt >= 1200) {
+          lastFlashDamageAt = now;
+          hp = Math.max(0, hp - 10);
+          syncHpBar();
+          sfxDamage();
+          if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+          addPopup(arCanvas.width / 2, arCanvas.height / 2 + 40, '-10% FLASH', '#ff587e');
+        }
+      }
+      prevLuma = luma;
+      prevLumaTime = now;
+    }
+
     async function loadPersonDetector() {
       try {
         if (typeof cocoSsd === 'undefined') {
@@ -481,7 +685,7 @@
         model = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
         aiStatusEl.textContent = 'DETECTOR DE PESSOA ATIVO';
         aiDotEl.classList.add('ready');
-      } catch (e) {
+      } catch {
         aiStatusEl.textContent = 'FALHA NA IA';
       }
     }
@@ -570,6 +774,7 @@
           scoreEl.textContent = score;
           hitsEl.textContent = hits;
           sfxHit();
+          pulseTorch();
           if (navigator.vibrate) navigator.vibrate([35, 25, 45]);
           burst(cx, cy, '#5cff9d');
           addPopup(cx, cy - 30, 'ACERTOU! +100', '#5cff9d');
@@ -630,9 +835,16 @@
     }
 
     let last = performance.now();
+    let flashTimer = 0;
     function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
+
+      flashTimer += dt;
+      if (flashTimer >= 0.08) {
+        flashTimer = 0;
+        checkIncomingFlash(now);
+      }
 
       ctx.clearRect(0, 0, arCanvas.width, arCanvas.height);
       const cx = arCanvas.width / 2;
@@ -719,12 +931,14 @@
     reloadBtn.addEventListener('click', reload);
     fireBtn.addEventListener('click', fire);
     updateBtn.addEventListener('click', updateGame);
+    restartBtn.addEventListener('click', restartMatch);
     retryCamBtn.addEventListener('click', openRearCamera);
 
     startBtn.addEventListener('click', async () => {
       initAudio();
       startScreen.style.display = 'none';
       running = true;
+      syncHpBar();
       await openRearCamera();
       loadPersonDetector();
       detectPeople();
