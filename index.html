@@ -138,6 +138,13 @@
       box-shadow: 0 0 8px #5cff9d;
     }
 
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
     .ghost-btn {
       background: rgba(10, 22, 38, 0.32);
       border: 1px solid rgba(110, 243, 255, 0.32);
@@ -148,6 +155,10 @@
       font-weight: 700;
       letter-spacing: 0.5px;
       cursor: pointer;
+    }
+
+    .ghost-btn:active {
+      background: rgba(110, 243, 255, 0.25);
     }
 
     .fire-cluster {
@@ -342,6 +353,9 @@
         <span class="dot-status" id="ai-dot"></span>
         <span id="ai-status">CARREGANDO DETECTOR...</span>
       </div>
+      <div class="top-actions">
+        <button class="ghost-btn" id="update-btn">ATUALIZAR</button>
+      </div>
     </div>
 
     <div class="fire-cluster">
@@ -380,6 +394,7 @@
     const startBtn = document.getElementById('start-btn');
     const fireBtn = document.getElementById('fire-btn');
     const reloadBtn = document.getElementById('reload-btn');
+    const updateBtn = document.getElementById('update-btn');
     const retryCamBtn = document.getElementById('retry-cam');
     const camModal = document.getElementById('cam-modal');
     const camErrText = document.getElementById('cam-err-text');
@@ -532,7 +547,6 @@
       }, 600);
     }
 
-    // Só marca ponto se o tiro atingir uma pessoa detectada
     function fire() {
       if (!running || reloading) return;
       initAudio();
@@ -563,6 +577,24 @@
       }
     }
 
+    async function updateGame() {
+      updateBtn.textContent = 'ATUALIZANDO...';
+      updateBtn.disabled = true;
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.update()));
+        }
+      } catch {}
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now().toString());
+      window.location.replace(url.toString());
+    }
+
     function drawRadar() {
       const w = radarCanvas.width, h = radarCanvas.height;
       const cx = w / 2, cy = h / 2, r = w / 2 - 5;
@@ -583,7 +615,6 @@
       rCtx.closePath();
       rCtx.fill();
 
-      // Mostra apenas pessoas detectadas no radar
       people.forEach(p => {
         const ang = p.centerNormX * 1.1;
         rCtx.fillStyle = '#5cff9d';
@@ -609,7 +640,6 @@
 
       let locked = false, lockId = null;
 
-      // Desenha marcação transparente apenas em volta de pessoa detectada
       people.forEach(p => {
         const isOnTarget = cx >= p.x && cx <= p.x + p.w && cy >= p.y && cy <= p.y + p.h;
         if (isOnTarget) {
@@ -688,6 +718,7 @@
 
     reloadBtn.addEventListener('click', reload);
     fireBtn.addEventListener('click', fire);
+    updateBtn.addEventListener('click', updateGame);
     retryCamBtn.addEventListener('click', openRearCamera);
 
     startBtn.addEventListener('click', async () => {
