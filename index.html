@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUNDO AGORA AI — Portal Autônomo</title>
+  <title>MUNDO AGORA AI — Mossoró / RN</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -397,7 +397,7 @@
       <div class="logo">MA</div>
       <div>
         <h1>MUNDO AGORA AI</h1>
-        <p>Redação autônoma • Ciclo de 20 minutos</p>
+        <p>Agente Repórter focado em Mossoró/RN • Ciclo de 20 minutos</p>
       </div>
     </div>
     <nav id="categoryNav"></nav>
@@ -433,9 +433,9 @@
 
   <script>
     const CYCLE_MS = 20 * 60 * 1000;
-    const STORAGE_KEY_ARTICLES = "mundo_agora_articles_v1";
-    const STORAGE_KEY_LAST_RUN = "mundo_agora_last_run_v1";
-    const CATEGORIES = ["Todas", "Tecnologia", "Games", "Ciência", "Esportes", "Brasil"];
+    const STORAGE_KEY_ARTICLES = "mundo_agora_mossoro_articles_v1";
+    const STORAGE_KEY_LAST_RUN = "mundo_agora_mossoro_last_run_v1";
+    const CATEGORIES = ["Todas", "Política", "Economia", "Segurança Pública"];
 
     const HEADPHONE_SVG = `
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -446,29 +446,111 @@
     `;
 
     const SEED_ARTICLES = [
-      { id: "tech-1", category: "Tecnologia", title: "Modelos locais ganham espaço em estações de trabalho", summary: "Equipes de engenharia reduzem latência e custos operando inferência diretamente em hardware próprio.", content: "A execução de modelos de linguagem em máquinas locais deixou de ser apenas experimento. Novas técnicas de quantização e gerenciamento de memória permitem respostas rápidas em tarefas de código, revisão e automação sem depender exclusivamente de servidores remotos.", photoQuery: "engineer,laptop,office", publishedAt: Date.now() - 3600e3 * 12 },
-      { id: "tech-2", category: "Tecnologia", title: "Redes de fibra óptica aceleram rotas entre capitais", summary: "Novos enlaces reduzem jitter para aplicações em tempo real e serviços em nuvem.", content: "Operadoras concluíram ajustes de roteamento que diminuem o tempo de ida e volta entre centros metropolitanos. O ganho beneficia transmissões ao vivo, sistemas financeiros e plataformas colaborativas.", photoQuery: "server,datacenter,cables", publishedAt: Date.now() - 3600e3 * 11 },
-      { id: "tech-3", category: "Tecnologia", title: "Padrões abertos simplificam apps instaláveis no celular", summary: "Navegadores ampliam recursos de cache e armazenamento para experiências leves.", content: "Aplicações web progressivas seguem ganhando espaço por dispensarem instalações pesadas. Com armazenamento local confiável e interfaces responsivas, equipes conseguem manter ferramentas rápidas em conexões variáveis.", photoQuery: "developer,smartphone,workspace", publishedAt: Date.now() - 3600e3 * 10 },
-      { id: "games-1", category: "Games", title: "Estúdios independentes apostam em mapas dinâmicos", summary: "Rotas variáveis e eventos sazonais mantêm partidas imprevisíveis.", content: "Jogos competitivos e de sobrevivência têm priorizado alterações sutis de iluminação, clima e pontos de extração. A estratégia obriga jogadores a adaptarem táticas em vez de repetir rotas fixas.", photoQuery: "esports,gaming,monitor", publishedAt: Date.now() - 3600e3 * 9 },
-      { id: "games-2", category: "Games", title: "Ajustes de frame pacing viram prioridade em PCs modestos", summary: "Perfis de configuração equilibram nitidez e estabilidade em GPUs integradas.", content: "Comunidades técnicas vêm testando limites de sombras, distância de visão e filas de renderização para eliminar engasgos. O foco atual é manter tempo de quadro constante.", photoQuery: "gamer,headset,desk", publishedAt: Date.now() - 3600e3 * 8 },
-      { id: "games-3", category: "Games", title: "Torneios regionais ampliam transmissão multiplataforma", summary: "Criadores integram chats e estatísticas ao vivo em transmissões curtas.", content: "Campeonatos locais ganham alcance ao combinar cortes rápidos para redes verticais com análises táticas durante os intervalos das partidas.", photoQuery: "arena,broadcast,controller", publishedAt: Date.now() - 3600e3 * 7 },
-      { id: "sci-1", category: "Ciência", title: "Sensores atmosféricos refinam alertas de chuva intensa", summary: "Dados de superfície e satélite cruzam modelos em intervalos menores.", content: "Centros de monitoramento utilizam redes densas de estações automáticas para antecipar pancadas localizadas. A leitura mais granular ajuda defesas civis e logística urbana.", photoQuery: "scientist,laboratory,research", publishedAt: Date.now() - 3600e3 * 6 },
-      { id: "sci-2", category: "Ciência", title: "Novas ligas leves avançam em testes estruturais", summary: "Pesquisadores avaliam resistência térmica para transporte e energia.", content: "Ensaios de fadiga indicam ganhos relevantes na relação peso-resistência em componentes submetidos a ciclos contínuos de aquecimento e pressão.", photoQuery: "chemist,microscope,science", publishedAt: Date.now() - 3600e3 * 5 },
-      { id: "sci-3", category: "Ciência", title: "Observatórios ampliam mapeamento de detritos orbitais", summary: "Rastreamento ótico melhora previsões de manobras preventivas.", content: "Sistemas automatizados acompanham trajetórias em órbita baixa para reduzir riscos de colisão com satélites de comunicação e observação.", photoQuery: "astronomy,telescope,night", publishedAt: Date.now() - 3600e3 * 4 },
-      { id: "spo-1", category: "Esportes", title: "Preparação física prioriza recuperação entre rodadas", summary: "Calendários apertados elevam o peso de sono, hidratação e cargas controladas.", content: "Comissões técnicas monitoram fadiga muscular por telemetria para ajustar treinos táticos e reduzir lesões em sequências curtas de jogos.", photoQuery: "athlete,stadium,training", publishedAt: Date.now() - 3600e3 * 3.5 },
-      { id: "spo-2", category: "Esportes", title: "Análise de espaços livres muda transições ofensivas", summary: "Equipes treinam saídas curtas sob pressão alta para acelerar o terço final.", content: "A leitura coletiva de marcação tem definido posse mais limpa, encurtando o tempo entre recuperação da bola e finalização.", photoQuery: "soccer,field,coach", publishedAt: Date.now() - 3600e3 * 3 },
-      { id: "spo-3", category: "Esportes", title: "Escolas de base ampliam acesso a testes motores", summary: "Avaliações simples ajudam a identificar coordenação e resistência.", content: "Projetos formativos buscam equilibrar técnica e saúde a longo prazo, evitando especialização precoce.", photoQuery: "runner,track,sport", publishedAt: Date.now() - 3600e3 * 2.5 },
-      { id: "bra-1", category: "Brasil", title: "Corredores logísticos do Nordeste ganham novos trechos", summary: "Obras e manutenção buscam reduzir custos de frete entre interior e portos.", content: "A integração rodoviária e portuária é apontada por especialistas como fator decisivo para prazos de entrega e competitividade regional.", photoQuery: "highway,trucks,sunset", publishedAt: Date.now() - 3600e3 * 2 },
-      { id: "bra-2", category: "Brasil", title: "Pequenos comércios adotam pedidos rápidos via navegador", summary: "Catálogos leves reduzem abandono no celular sem exigir cadastro complexo.", content: "Lojas de bairro e serviços locais têm preferido páginas diretas com resumo automático para fechar orçamentos e entregas em poucos toques.", photoQuery: "shopkeeper,city,street", publishedAt: Date.now() - 3600e3 * 1.5 },
-      { id: "bra-3", category: "Brasil", title: "Projetos solares em coberturas reduzem picos de consumo", summary: "Sistemas modulares ganham espaço em residências e galpões.", content: "A geração distribuída segue como alternativa para estabilizar contas de energia em regiões com alta incidência solar ao longo do ano.", photoQuery: "solar,panels,architecture", publishedAt: Date.now() - 3600e3 }
+      {
+        id: "pol-1",
+        category: "Política",
+        title: "Câmara de Mossoró discute transparência em obras nos bairros",
+        summary: "Vereadores avaliam cronograma de manutenção viária e prestação de contas em plenário.",
+        content: "Em pauta na Câmara Municipal de Mossoró, parlamentares cobraram relatórios trimestrais sobre drenagem, pavimentação e serviços em áreas como Paredões, Alto de São Manoel e Bom Jesus. A proposta busca ampliar o acompanhamento popular antes do início do próximo orçamento.",
+        photoQuery: "mossoro,cityhall,council",
+        publishedAt: Date.now() - 3600e3 * 9
+      },
+      {
+        id: "pol-2",
+        category: "Política",
+        title: "Prefeitura de Mossoró detalha metas de convênios com o Estado",
+        summary: "Secretarias municipais revisam contrapartidas para mobilidade urbana e atenção básica.",
+        content: "Equipe técnica do Executivo municipal reuniu-se para alinhar documentos e prazos de convênios firmados com o governo do Rio Grande do Norte. O foco envolve repasses para unidades de saúde e recuperação de corredores de ônibus.",
+        photoQuery: "government,meeting,documents",
+        publishedAt: Date.now() - 3600e3 * 8
+      },
+      {
+        id: "pol-3",
+        category: "Política",
+        title: "Audiência pública em Mossoró reúne moradores sobre orçamento",
+        summary: "Lideranças comunitárias apresentam prioridades para iluminação, creches e praças.",
+        content: "Representantes de associações de bairro participaram de rodada de escuta para sugerir emendas e destinação de recursos no município. A participação local deve orientar o cronograma de entregas da próxima gestão.",
+        photoQuery: "public,hearing,assembly",
+        publishedAt: Date.now() - 3600e3 * 7
+      },
+      {
+        id: "eco-1",
+        category: "Economia",
+        title: "Comércio de Mossoró projeta giro de caixa após compras de fim de ano",
+        summary: "Lojistas do Centro e de galerias apostam em trocas, serviços e liquidações regionais.",
+        content: "O setor varejista de Mossoró avalia o desempenho das vendas sazonais e prepara ações para manter o fluxo de clientes em janeiro. Comerciantes destacam o peso do crediário local, entregas rápidas e compras vindas de cidades vizinhas do Oeste Potiguar.",
+        photoQuery: "commerce,storefront,downtown",
+        publishedAt: Date.now() - 3600e3 * 6
+      },
+      {
+        id: "eco-2",
+        category: "Economia",
+        title: "Cadeia produtiva do sal e energia move empregos no Oeste Potiguar",
+        summary: "Empresas da região monitoram custos de frete, exportação e manutenção industrial.",
+        content: "A economia de Mossoró segue apoiada na diversificação entre comércio, serviços, indústria salineira e geração de energia. Analistas locais apontam que a previsibilidade logística nas rodovias estaduais é decisiva para segurar margens.",
+        photoQuery: "industry,logistics,port",
+        publishedAt: Date.now() - 3600e3 * 5
+      },
+      {
+        id: "eco-3",
+        category: "Economia",
+        title: "Pequenos negócios em Mossoró ampliam vendas por catálogo digital",
+        summary: "Mercados de bairro e prestadores usam WhatsApp e links diretos para fidelizar clientes.",
+        content: "Empreendedores de Mossoró têm combinado atendimento presencial com pedidos rápidos pelo celular para reduzir custos de operação. A estratégia ajuda a manter receitas em períodos de menor movimento nas lojas físicas.",
+        photoQuery: "smallbusiness,market,entrepreneur",
+        publishedAt: Date.now() - 3600e3 * 4
+      },
+      {
+        id: "seg-1",
+        category: "Segurança Pública",
+        title: "Forças de segurança ampliam rondas em corredores de Mossoró",
+        summary: "Operações preventivas reforçam fiscalização em horários de pico no comércio e bairros.",
+        content: "Polícia Militar, Guarda Civil Municipal e órgãos de trânsito mantêm pontos de bloqueio e patrulhamento ostensivo em avenidas de maior circulação em Mossoró. O objetivo é coibir furtos, infrações e ocorrências em áreas residenciais.",
+        photoQuery: "patrol,police,avenue",
+        publishedAt: Date.now() - 3600e3 * 3
+      },
+      {
+        id: "seg-2",
+        category: "Segurança Pública",
+        title: "Monitoramento urbano em Mossoró integra câmeras e denúncias",
+        summary: "Centrais de despacho buscam reduzir tempo de resposta em ocorrências na zona urbana.",
+        content: "O cruzamento de imagens de vias públicas com registros de emergência tem apoiado o planejamento de viaturas em Mossoró. Especialistas reforçam que a iluminação pública e a cooperação comunitária completam o cerco preventivo.",
+        photoQuery: "controlroom,cameras,security",
+        publishedAt: Date.now() - 3600e3 * 2
+      },
+      {
+        id: "seg-3",
+        category: "Segurança Pública",
+        title: "Defesa Civil e trânsito revisam planos de prevenção em Mossoró",
+        summary: "Equipes mapeiam pontos de alagamento e rotas críticas para chuvas e eventos.",
+        content: "Coordenadorias municipais atualizam protocolos de sinalização, isolamento de áreas de risco e apoio integrado com bombeiros e assistência social em Mossoró.",
+        photoQuery: "emergency,rescue,traffic",
+        publishedAt: Date.now() - 3600e3
+      }
     ];
 
     const EXTRA_POOL = [
-      { category: "Tecnologia", title: "Automação de testes reduz falhas em atualizações", summary: "Pipelines verificam layout e scripts antes de liberar novas versões.", content: "Rotinas automatizadas de verificação detectam quebras de interface e erros de console cedo, diminuindo retrabalho.", photoQuery: "code,monitor,office" },
-      { category: "Games", title: "Modo treino ganha métricas de mira e reação", summary: "Ferramentas integradas ajudam jogadores a medir consistência.", content: "Gráficos simples de precisão e tempo de resposta tornam o aquecimento mais objetivo antes das partidas ranqueadas.", photoQuery: "keyboard,mouse,gaming" },
-      { category: "Ciência", title: "Baterias de estado sólido avançam em ciclos de carga", summary: "Testes focam estabilidade térmica e degradação lenta.", content: "Laboratórios avaliam novos eletrólitos para elevar densidade energética sem comprometer segurança.", photoQuery: "battery,lab,engineer" },
-      { category: "Esportes", title: "Arbitragem de vídeo busca agilidade na marcação", summary: "Protocolos priorizam decisões claras sem quebrar o ritmo.", content: "Comunicação objetiva entre campo e cabine tenta reduzir paralisações longas em lances interpretativos.", photoQuery: "referee,stadium,crowd" },
-      { category: "Brasil", title: "Feiras e mercados regionais fortalecem economia local", summary: "Produtores diretos ampliam variedade e giro de mercadorias.", content: "O encontro entre produtores e moradores mantém tradições comerciais e abastece cozinhas domésticas e industriais.", photoQuery: "market,vendors,daylight" }
+      {
+        category: "Política",
+        title: "Comissões da Câmara de Mossoró analisam projetos de mobilidade",
+        summary: "Pareceres avaliam impacto viário, acessibilidade e prazos de execução na cidade.",
+        content: "Projetos de lei voltados ao transporte urbano e à organização do espaço público em Mossoró seguem para análise técnica antes de irem à votação final.",
+        photoQuery: "mossoro,politics,legislature"
+      },
+      {
+        category: "Economia",
+        title: "Feiras e serviços de Mossoró registram disputa por preço e prazo",
+        summary: "Consumidores comparam ofertas locais e fornecedores priorizam giro rápido de estoque.",
+        content: "A dinâmica econômica de Mossoró reflete maior atenção ao orçamento familiar, impulsionando promoções segmentadas e parcerias com produtores do RN.",
+        photoQuery: "mossoro,economy,trade"
+      },
+      {
+        category: "Segurança Pública",
+        title: "Operação integrada reforça fiscalização em vias de Mossoró",
+        summary: "Ações conjuntas focam prevenção de delitos, documentação e segurança viária.",
+        content: "Equipes em campo realizam abordagens orientativas e preventivas em pontos estratégicos de Mossoró, com foco na redução de sinistros e crimes patrimoniais.",
+        photoQuery: "mossoro,security,operations"
+      }
     ];
 
     let activeCategory = "Todas";
@@ -488,20 +570,20 @@
 
     function svgFallbackDataUrl(title, category) {
       const safeTitle = String(title || "MUNDO AGORA AI").replace(/[<>&"]/g, "").slice(0, 42);
-      const safeCat = String(category || "PORTAL").replace(/[<>&"]/g, "");
+      const safeCat = String(category || "MOSSORÓ").replace(/[<>&"]/g, "");
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14223d"/><stop offset="100%" stop-color="#281d4d"/></linearGradient></defs>
         <rect width="800" height="450" fill="url(#g)"/>
         <circle cx="670" cy="95" r="140" fill="#3b82f6" fill-opacity="0.16"/>
-        <text x="48" y="86" fill="#93c5fd" font-family="Arial,sans-serif" font-size="22" font-weight="700">${safeCat.toUpperCase()}</text>
+        <text x="48" y="86" fill="#93c5fd" font-family="Arial,sans-serif" font-size="22" font-weight="700">MOSSORÓ • ${safeCat.toUpperCase()}</text>
         <text x="48" y="210" fill="#f8fafc" font-family="Arial,sans-serif" font-size="34" font-weight="700">${safeTitle}</text>
-        <text x="48" y="402" fill="#94a3b8" font-family="Arial,sans-serif" font-size="18">MUNDO AGORA AI</text>
+        <text x="48" y="402" fill="#94a3b8" font-family="Arial,sans-serif" font-size="18">MUNDO AGORA AI • RN</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
     function getPhotoUrl(article) {
-      const seed = encodeURIComponent(article.id || article.photoQuery || "news");
+      const seed = encodeURIComponent(`mossoro-${article.id || article.photoQuery || "rn"}`);
       return `https://picsum.photos/seed/${seed}/800/450`;
     }
 
@@ -537,13 +619,13 @@
       const now = Date.now();
       const item = {
         ...base,
-        id: `${base.category.toLowerCase()}-${now}-${Math.random().toString(36).slice(2, 6)}`,
+        id: `mossoro-${base.category.toLowerCase().replace(/\s+/g, "-")}-${now}-${Math.random().toString(36).slice(2, 6)}`,
         publishedAt: now
       };
       articles.unshift(item);
       saveArticles();
       renderAll();
-      if (notify) showToast("Nova matéria publicada automaticamente.");
+      if (notify) showToast("Nova matéria de Mossoró publicada automaticamente.");
     }
 
     function formatTime(ts) {
@@ -593,7 +675,7 @@
         return;
       }
       stopSpeech();
-      const text = `${article.title}. ${article.summary}. ${article.content}`;
+      const text = `Mossoró, Rio Grande do Norte. ${article.title}. ${article.summary}. ${article.content}`;
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "pt-BR";
       const voice = pickPtVoice();
@@ -626,9 +708,9 @@
       const dialog = $("articleDialog");
       $("modalImg").src = getPhotoUrl(article);
       $("modalImg").onerror = () => { $("modalImg").src = svgFallbackDataUrl(article.title, article.category); };
-      $("modalTag").textContent = article.category;
+      $("modalTag").textContent = `Mossoró • ${article.category}`;
       $("modalTitle").textContent = article.title;
-      $("modalMeta").textContent = `Publicado em ${formatTime(article.publishedAt)}`;
+      $("modalMeta").textContent = `Mossoró/RN • Publicado em ${formatTime(article.publishedAt)}`;
       $("modalContent").textContent = `${article.summary}\n\n${article.content}`;
       const modalAudio = $("modalAudioBtn");
       modalAudio.setAttribute("data-audio-id", article.id);
@@ -673,7 +755,7 @@
       heroSec.innerHTML = `
         <img src="${getPhotoUrl(hero)}" alt="${hero.title.replace(/"/g, "&quot;")}" />
         <div class="hero-body">
-          <span class="tag">${hero.category}</span>
+          <span class="tag">Mossoró • ${hero.category}</span>
           <h2>${hero.title}</h2>
           <p class="meta">${hero.summary} • ${formatTime(hero.publishedAt)}</p>
           <div class="actions">
@@ -695,7 +777,7 @@
         card.innerHTML = `
           <img src="${getPhotoUrl(article)}" alt="${article.title.replace(/"/g, "&quot;")}" />
           <div class="card-body">
-            <span class="tag">${article.category}</span>
+            <span class="tag">Mossoró • ${article.category}</span>
             <h3>${article.title}</h3>
             <p>${article.summary}</p>
             <div class="card-foot">
