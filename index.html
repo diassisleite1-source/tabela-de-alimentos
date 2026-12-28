@@ -1,130 +1,117 @@
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Garimpo de Ofertas: encontre achadinhos, produtos e ofertas de várias categorias.">
-  <meta name="theme-color" content="#f97316">
-  <title>Garimpo de Ofertas | Achou, gostou, aproveitou!</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="products.js" defer></script>
-  <script src="script.js" defer></script>
-</head>
-<body>
+/*
+========================================
+GARIMPO DE OFERTAS
+BANCO INICIAL COM 10 PRODUTOS
+========================================
 
-<header class="header">
-  <a class="brand" href="#">
-    <span class="brand-icon">🛍️</span>
-    <span>GARIMPO <strong>DE OFERTAS</strong></span>
-  </a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
-  <nav id="navigation">
-    <a href="#inicio">Início</a>
-    <a href="#categorias">Categorias</a>
-    <a href="#ofertas">Ofertas</a>
-    <a href="#sobre">Sobre</a>
-  </nav>
-</header>
+Preencha os campos:
+price: preço atual confirmado
+image: endereço da imagem autorizada
+affiliateLink: link gerado no seu painel Shopee
 
-<main>
-  <section class="hero" id="inicio">
-    <div class="hero-content">
-      <span class="eyebrow">✨ SEU LUGAR DE ACHADINHOS</span>
-      <h1>Achou, gostou,<br><span>aproveitou!</span></h1>
-      <p>Descubra produtos interessantes, novidades e ofertas selecionadas para facilitar suas compras.</p>
-      <a href="#ofertas" class="primary-button">Explorar ofertas →</a>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="hero-circle">🛍️</div>
-      <span class="floating f1">✨</span>
-      <span class="floating f2">🎁</span>
-      <span class="floating f3">💛</span>
-    </div>
-  </section>
+Não use links comuns no campo affiliateLink.
+*/
 
-  <section class="categories section" id="categorias">
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">EXPLORE</span>
-        <h2>Encontre seu achadinho</h2>
-      </div>
-    </div>
-    <div class="category-grid" id="categoryGrid">
-      <button class="category-card active" data-category="Todos">
-        <span>🌟</span>Todos
-      </button>
-      <button class="category-card" data-category="Eletrônicos">
-        <span>📱</span>Eletrônicos
-      </button>
-      <button class="category-card" data-category="Casa e Cozinha">
-        <span>🏠</span>Casa e cozinha
-      </button>
-      <button class="category-card" data-category="Moda">
-        <span>👗</span>Moda
-      </button>
-      <button class="category-card" data-category="Beleza">
-        <span>💄</span>Beleza
-      </button>
-      <button class="category-card" data-category="Infantil">
-        <span>🧸</span>Infantil
-      </button>
-      <button class="category-card" data-category="Esportes">
-        <span>⚽</span>Esportes
-      </button>
-      <button class="category-card" data-category="Outros">
-        <span>🎁</span>Outros
-      </button>
-    </div>
-  </section>
-
-  <section class="offers section" id="ofertas">
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">NOSSA VITRINE</span>
-        <h2>Achadinhos para você</h2>
-        <p>Confira os produtos selecionados.</p>
-      </div>
-    </div>
-
-    <div class="search-box">
-      <span>🔎</span>
-      <input id="searchInput" type="search" placeholder="O que você está procurando?">
-    </div>
-
-    <div class="product-grid" id="productGrid"></div>
-
-    <div class="empty-state" id="emptyState">
-      <span>🛍️</span>
-      <h3>Estamos preparando nossos achadinhos!</h3>
-      <p>Em breve teremos produtos selecionados para você.</p>
-    </div>
-  </section>
-
-  <section class="callout">
-    <span>💛</span>
-    <h2>Seu próximo achadinho pode estar aqui!</h2>
-    <p>Explore nossas categorias e descubra novidades.</p>
-    <a href="#categorias" class="secondary-button">Ver categorias</a>
-  </section>
-
-  <section class="about section" id="sobre">
-    <span class="eyebrow">QUEM SOMOS</span>
-    <h2>Sobre o Garimpo de Ofertas</h2>
-    <p>Somos uma vitrine digital dedicada a reunir produtos e achadinhos de diversas categorias. Nosso objetivo é facilitar sua busca por produtos interessantes e oportunidades de compra.</p>
-  </section>
-</main>
-
-<footer class="footer">
-  <a class="brand footer-brand" href="#">🛍️ GARIMPO DE OFERTAS</a>
-  <p>Achou, gostou, aproveitou!</p>
-  <p class="disclosure">
-    Este site participa de programas de afiliados. Podemos receber
-    comissões por compras qualificadas realizadas através dos links
-    disponibilizados, sem custo adicional para o comprador.
-  </p>
-  <p class="copyright">© <span id="year"></span> Garimpo de Ofertas. Todos os direitos reservados.</p>
-</footer>
-
-</body>
-</html>
+const products = [
+  {
+    id: 1,
+    name: "Suporte Magnético para Celular",
+    category: "Eletrônicos",
+    price: "",
+    oldPrice: "",
+    description: "Suporte prático para posicionar seu celular.",
+    image: "",
+    affiliateLink: ""
+  },
+  {
+    id: 2,
+    name: "Organizador de Gavetas",
+    category: "Casa e Cozinha",
+    price: "",
+    oldPrice: "",
+    description: "Ajude a manter suas gavetas organizadas.",
+    image: "",
+    affiliateLink: ""
+  },
+  {
+    id: 3,
+    name: "Luminária LED",
+    category: "Casa e Cozinha",
+    price: "",
+    oldPrice: "",
+    description: "Iluminação decorativa para diferentes ambientes.",
+    image: "",
+    affiliateLink: ""
+  },
+  {
+    id: 4,
+    name: "Escova Secadora",
+    category: "Beleza",
+    price: "",
+    oldPrice: "",
+    description: "Acessório para auxiliar na rotina de cuidados com os cabelos.",
+    image: "",
+    affiliateLink: ""
+  },
+  {
+    id: 5,
+    name: "Prateleira Multiuso",
+    category: "Casa e Cozinha",
+    price: "",
+    oldPrice: "",
+    description: "Uma opção para aproveitar melhor os espaços.",
+    image: "",
+    affiliateLink: ""
+  },
+  {
+    id: 6,
+    name: "Cesto Organizador Dobrável",
+    category: "Casa e Cozinha",
+    price: "",
+    oldPrice: "",
+    description: "Organização prática para diferentes ambientes.",
+    image: "",
+    affiliateLink: ""
+  },
+  {
+    id: 7,
+    name: "Kit de Utensílios de Cozinha",
+    category: "Casa e Cozinha",
+    price: "",
+    oldPrice: "",
+    description: "Utensílios para ajudar no preparo das refeições.",
+    image: "",
+    affiliateLink: ""
+  },
+  {
+    id: 8,
+    name: "Garrafa Térmica",
+    category: "Outros",
+    price: "",
+    oldPrice: "",
+    description: "Uma opção prática para transportar bebidas.",
+    image: "",
+    affiliateLink: ""
+  },
+  {
+    id: 9,
+    name: "Fone de Ouvido Bluetooth",
+    category: "Eletrônicos",
+    price: "",
+    oldPrice: "",
+    description: "Áudio sem fio para o dia a dia.",
+    image: "",
+    affiliateLink: ""
+  },
+  {
+    id: 10,
+    name: "Air Fryer",
+    category: "Casa e Cozinha",
+    price: "",
+    oldPrice: "",
+    description: "Eletrodoméstico para preparar receitas.",
+    image: "",
+    affiliateLink: ""
+  }
+];
