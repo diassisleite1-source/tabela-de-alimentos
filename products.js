@@ -2,116 +2,117 @@
 /*
 ========================================
 GARIMPO DE OFERTAS
-BANCO INICIAL COM 10 PRODUTOS
+BANCO DE 10 PRODUTOS
+LINKS DE AFILIADO SHOPEE
 ========================================
 
-Preencha os campos:
-price: preço atual confirmado
-image: endereço da imagem autorizada
-affiliateLink: link gerado no seu painel Shopee
-
-Não use links comuns no campo affiliateLink.
+IMPORTANTE:
+Preencha image com a URL autorizada da imagem.
+Preencha price e oldPrice após confirmar o anúncio.
+Os links abaixo são os fornecidos pelo proprietário.
 */
 
 const products = [
   {
     id: 1,
-    name: "Suporte Magnético para Celular",
+    name: "Produto Shopee 01",
     category: "Eletrônicos",
     price: "",
     oldPrice: "",
-    description: "Suporte prático para posicionar seu celular.",
+    description: "Confira este produto e aproveite para conhecer todos os detalhes e benefícios.",
     image: "",
-    affiliateLink: ""
+    affiliateLink: "https://s.shopee.com.br/6AnimzOU1r"
   },
   {
     id: 2,
-    name: "Organizador de Gavetas",
-    category: "Casa e Cozinha",
+    name: "Produto Shopee 02",
+    category: "Eletrônicos",
     price: "",
     oldPrice: "",
-    description: "Ajude a manter suas gavetas organizadas.",
+    description: "Uma opção prática para facilitar sua rotina. Confira as características e ofertas disponíveis.",
     image: "",
-    affiliateLink: ""
+    affiliateLink: "https://s.shopee.com.br/907uAH7gob"
   },
   {
     id: 3,
-    name: "Luminária LED",
-    category: "Casa e Cozinha",
+    name: "Produto Shopee 03",
+    category: "Acessórios",
     price: "",
     oldPrice: "",
-    description: "Iluminação decorativa para diferentes ambientes.",
+    description: "Conheça este produto e confira os detalhes diretamente na Shopee.",
     image: "",
-    affiliateLink: ""
+    affiliateLink: "https://s.shopee.com.br/3BA7DsQHoI"
   },
   {
     id: 4,
-    name: "Escova Secadora",
-    category: "Beleza",
+    name: "Produto Shopee 04",
+    category: "Acessórios",
     price: "",
     oldPrice: "",
-    description: "Acessório para auxiliar na rotina de cuidados com os cabelos.",
+    description: "Uma alternativa interessante para o seu dia a dia. Consulte as ofertas disponíveis.",
     image: "",
-    affiliateLink: ""
+    affiliateLink: "https://s.shopee.com.br/W9M35KH2o"
   },
   {
     id: 5,
-    name: "Prateleira Multiuso",
-    category: "Casa e Cozinha",
+    name: "Produto Shopee 05",
+    category: "Eletrônicos",
     price: "",
     oldPrice: "",
-    description: "Uma opção para aproveitar melhor os espaços.",
+    description: "Confira as características deste produto e veja as condições de compra.",
     image: "",
-    affiliateLink: ""
+    affiliateLink: "https://s.shopee.com.br/A00RMcM5d9"
   },
   {
     id: 6,
-    name: "Cesto Organizador Dobrável",
-    category: "Casa e Cozinha",
+    name: "Produto Shopee 06",
+    category: "Acessórios",
     price: "",
     oldPrice: "",
-    description: "Organização prática para diferentes ambientes.",
+    description: "Produto selecionado para você conhecer. Consulte fotos, avaliações e preço na loja.",
     image: "",
-    affiliateLink: ""
+    affiliateLink: "https://s.shopee.com.br/60UIbJnIxw"
   },
   {
     id: 7,
-    name: "Kit de Utensílios de Cozinha",
-    category: "Casa e Cozinha",
-    price: "",
-    oldPrice: "",
-    description: "Utensílios para ajudar no preparo das refeições.",
-    image: "",
-    affiliateLink: ""
-  },
-  {
-    id: 8,
-    name: "Garrafa Térmica",
+    name: "Produto Shopee 07",
     category: "Outros",
     price: "",
     oldPrice: "",
-    description: "Uma opção prática para transportar bebidas.",
+    description: "Confira esta oferta e veja todos os detalhes do anúncio na Shopee.",
+    image: "",
+    affiliateLink: "https://s.shopee.com.br/6q3Pav4eVk"
+  },
+  {
+    id: 8,
+    name: "Produto em breve",
+    category: "Eletrônicos",
+    price: "",
+    oldPrice: "",
+    description: "Novo produto será adicionado em breve.",
     image: "",
     affiliateLink: ""
   },
   {
     id: 9,
-    name: "Fone de Ouvido Bluetooth",
-    category: "Eletrônicos",
+    name: "Produto em breve",
+    category: "Academia",
     price: "",
     oldPrice: "",
-    description: "Áudio sem fio para o dia a dia.",
+    description: "Novo produto será adicionado em breve.",
     image: "",
     affiliateLink: ""
   },
   {
     id: 10,
-    name: "Air Fryer",
-    category: "Casa e Cozinha",
+    name: "Produto em breve",
+    category: "Ofertas",
     price: "",
     oldPrice: "",
-    description: "Eletrodoméstico para preparar receitas.",
+    description: "Novo produto será adicionado em breve.",
     image: "",
     affiliateLink: ""
   }
 ];
+
+export default products;
