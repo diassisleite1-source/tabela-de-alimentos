@@ -1,827 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mossoró AI Noticia — Mossoró / RN</title>
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #141b29;
-      --surface-2: #1c263a;
-      --border: #27344d;
-      --text: #eef2ff;
-      --muted: #9aa7c2;
-      --accent: #3b82f6;
-      --accent-2: #6366f1;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-    }
-
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      line-height: 1.5;
-    }
-
-    .banner {
-      background: linear-gradient(90deg, rgba(59,130,246,0.18), rgba(99,102,241,0.18));
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      font-size: 13px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .banner-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 8px var(--ok);
-      flex: 0 0 auto;
-    }
-
-    .timer-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-      color: #cbd5e1;
-      font-size: 12px;
-    }
-
-    header {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 20px 16px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: #fff;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 20px;
-      letter-spacing: 0.4px;
-    }
-
-    .brand p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .cat-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .cat-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    main {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 8px 16px 40px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 22px;
-    }
-
-    .hero img {
-      width: 100%;
-      height: 100%;
-      min-height: 260px;
-      max-height: 360px;
-      object-fit: cover;
-      display: block;
-      background: var(--surface-2);
-    }
-
-    .hero-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .tag {
-      display: inline-block;
-      width: fit-content;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(59,130,246,0.18);
-      color: #93c5fd;
-      border: 1px solid rgba(59,130,246,0.35);
-    }
-
-    .hero h2 {
-      margin: 0;
-      font-size: 24px;
-      line-height: 1.25;
-    }
-
-    .meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 6px;
-    }
-
-    .btn-read {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .btn-audio {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-    }
-
-    .btn-audio.playing {
-      border-color: var(--ok);
-      color: var(--ok);
-      box-shadow: 0 0 0 2px rgba(34,197,94,0.2);
-    }
-
-    .btn-audio.unsupported {
-      opacity: 0.45;
-      border-color: var(--warn);
-      color: var(--warn);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      display: block;
-      background: var(--surface-2);
-    }
-
-    .card-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .card h3 {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.3;
-    }
-
-    .card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-top: 6px;
-    }
-
-    footer {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 18px 16px 32px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .btn-clear {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 12px;
-    }
-
-    dialog {
-      width: min(720px, calc(100vw - 24px));
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 0;
-      overflow: hidden;
-    }
-
-    dialog::backdrop {
-      background: rgba(2, 6, 15, 0.78);
-    }
-
-    .modal-img {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .modal-body {
-      padding: 20px;
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .modal-body h2 {
-      margin: 6px 0;
-      font-size: 22px;
-    }
-
-    .modal-body p {
-      color: #dbe4f6;
-      white-space: pre-line;
-      margin: 12px 0 18px;
-    }
-
-    .btn-close {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 99;
-    }
-
-    .toast.show { opacity: 1; }
-
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Garimpo de Ofertas: encontre achadinhos, produtos e ofertas de várias categorias.">
+  <meta name="theme-color" content="#f97316">
+  <title>Garimpo de Ofertas | Achou, gostou, aproveitou!</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="banner">
-    <div class="banner-left">
-      <span class="dot"></span>
-      <span>Portal totalmente automatizado: cria, ilustra e publica as próprias matérias sem intervenção manual.</span>
-    </div>
-    <span class="timer-pill" id="timerPill">Próxima em 20:00</span>
-  </div>
 
-  <header>
-    <div class="brand">
-      <div class="logo">MA</div>
+<header class="header">
+  <a class="brand" href="#">
+    <span class="brand-icon">🛍️</span>
+    <span>GARIMPO <strong>DE OFERTAS</strong></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+  <nav id="navigation">
+    <a href="#inicio">Início</a>
+    <a href="#categorias">Categorias</a>
+    <a href="#ofertas">Ofertas</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="eyebrow">✨ SEU LUGAR DE ACHADINHOS</span>
+      <h1>Achou, gostou,<br><span>aproveitou!</span></h1>
+      <p>Descubra produtos interessantes, novidades e ofertas selecionadas para facilitar suas compras.</p>
+      <a href="#ofertas" class="primary-button">Explorar ofertas →</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-circle">🛍️</div>
+      <span class="floating f1">✨</span>
+      <span class="floating f2">🎁</span>
+      <span class="floating f3">💛</span>
+    </div>
+  </section>
+
+  <section class="categories section" id="categorias">
+    <div class="section-heading">
       <div>
-        <h1>Mossoró AI Noticia</h1>
-        <p>Agente Repórter focado em Mossoró/RN • Ciclo de 20 minutos</p>
+        <span class="eyebrow">EXPLORE</span>
+        <h2>Encontre seu achadinho</h2>
       </div>
     </div>
-    <nav id="categoryNav"></nav>
-  </header>
-
-  <main>
-    <section class="hero" id="heroSection"></section>
-    <section class="grid" id="articlesGrid"></section>
-  </main>
-
-  <footer>
-    <span>Conteúdo gerado e armazenado localmente no navegador.</span>
-    <button class="btn-clear" id="clearCacheBtn" type="button">Limpar cache local</button>
-  </footer>
-
-  <dialog id="articleDialog">
-    <img class="modal-img" id="modalImg" alt="" />
-    <div class="modal-body">
-      <div class="modal-head">
-        <div>
-          <span class="tag" id="modalTag"></span>
-          <h2 id="modalTitle"></h2>
-          <div class="meta" id="modalMeta"></div>
-        </div>
-        <button class="btn-audio" id="modalAudioBtn" type="button" title="Ouvir matéria" aria-label="Ouvir matéria"></button>
-      </div>
-      <p id="modalContent"></p>
-      <button class="btn-close" id="closeDialogBtn" type="button">Fechar</button>
+    <div class="category-grid" id="categoryGrid">
+      <button class="category-card active" data-category="Todos">
+        <span>🌟</span>Todos
+      </button>
+      <button class="category-card" data-category="Eletrônicos">
+        <span>📱</span>Eletrônicos
+      </button>
+      <button class="category-card" data-category="Casa e Cozinha">
+        <span>🏠</span>Casa e cozinha
+      </button>
+      <button class="category-card" data-category="Moda">
+        <span>👗</span>Moda
+      </button>
+      <button class="category-card" data-category="Beleza">
+        <span>💄</span>Beleza
+      </button>
+      <button class="category-card" data-category="Infantil">
+        <span>🧸</span>Infantil
+      </button>
+      <button class="category-card" data-category="Esportes">
+        <span>⚽</span>Esportes
+      </button>
+      <button class="category-card" data-category="Outros">
+        <span>🎁</span>Outros
+      </button>
     </div>
-  </dialog>
+  </section>
 
-  <div class="toast" id="toast"></div>
+  <section class="offers section" id="ofertas">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">NOSSA VITRINE</span>
+        <h2>Achadinhos para você</h2>
+        <p>Confira os produtos selecionados.</p>
+      </div>
+    </div>
 
-  <script>
-    const CYCLE_MS = 20 * 60 * 1000;
-    const STORAGE_KEY_ARTICLES = "mundo_agora_mossoro_articles_v1";
-    const STORAGE_KEY_LAST_RUN = "mundo_agora_mossoro_last_run_v1";
-    const CATEGORIES = ["Todas", "Política", "Economia", "Segurança Pública"];
+    <div class="search-box">
+      <span>🔎</span>
+      <input id="searchInput" type="search" placeholder="O que você está procurando?">
+    </div>
 
-    const HEADPHONE_SVG = `
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
-        <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-      </svg>
-    `;
+    <div class="product-grid" id="productGrid"></div>
 
-    const SEED_ARTICLES = [
-      {
-        id: "pol-1",
-        category: "Política",
-        title: "Câmara de Mossoró discute transparência em obras nos bairros",
-        summary: "Vereadores avaliam cronograma de manutenção viária e prestação de contas em plenário.",
-        content: "Em pauta na Câmara Municipal de Mossoró, parlamentares cobraram relatórios trimestrais sobre drenagem, pavimentação e serviços em áreas como Paredões, Alto de São Manoel e Bom Jesus. A proposta busca ampliar o acompanhamento popular antes do início do próximo orçamento.",
-        photoQuery: "mossoro,cityhall,council",
-        publishedAt: Date.now() - 3600e3 * 9
-      },
-      {
-        id: "pol-2",
-        category: "Política",
-        title: "Prefeitura de Mossoró detalha metas de convênios com o Estado",
-        summary: "Secretarias municipais revisam contrapartidas para mobilidade urbana e atenção básica.",
-        content: "Equipe técnica do Executivo municipal reuniu-se para alinhar documentos e prazos de convênios firmados com o governo do Rio Grande do Norte. O foco envolve repasses para unidades de saúde e recuperação de corredores de ônibus.",
-        photoQuery: "government,meeting,documents",
-        publishedAt: Date.now() - 3600e3 * 8
-      },
-      {
-        id: "pol-3",
-        category: "Política",
-        title: "Audiência pública em Mossoró reúne moradores sobre orçamento",
-        summary: "Lideranças comunitárias apresentam prioridades para iluminação, creches e praças.",
-        content: "Representantes de associações de bairro participaram de rodada de escuta para sugerir emendas e destinação de recursos no município. A participação local deve orientar o cronograma de entregas da próxima gestão.",
-        photoQuery: "public,hearing,assembly",
-        publishedAt: Date.now() - 3600e3 * 7
-      },
-      {
-        id: "eco-1",
-        category: "Economia",
-        title: "Comércio de Mossoró projeta giro de caixa após compras de fim de ano",
-        summary: "Lojistas do Centro e de galerias apostam em trocas, serviços e liquidações regionais.",
-        content: "O setor varejista de Mossoró avalia o desempenho das vendas sazonais e prepara ações para manter o fluxo de clientes em janeiro. Comerciantes destacam o peso do crediário local, entregas rápidas e compras vindas de cidades vizinhas do Oeste Potiguar.",
-        photoQuery: "commerce,storefront,downtown",
-        publishedAt: Date.now() - 3600e3 * 6
-      },
-      {
-        id: "eco-2",
-        category: "Economia",
-        title: "Cadeia produtiva do sal e energia move empregos no Oeste Potiguar",
-        summary: "Empresas da região monitoram custos de frete, exportação e manutenção industrial.",
-        content: "A economia de Mossoró segue apoiada na diversificação entre comércio, serviços, indústria salineira e geração de energia. Analistas locais apontam que a previsibilidade logística nas rodovias estaduais é decisiva para segurar margens.",
-        photoQuery: "industry,logistics,port",
-        publishedAt: Date.now() - 3600e3 * 5
-      },
-      {
-        id: "eco-3",
-        category: "Economia",
-        title: "Pequenos negócios em Mossoró ampliam vendas por catálogo digital",
-        summary: "Mercados de bairro e prestadores usam WhatsApp e links diretos para fidelizar clientes.",
-        content: "Empreendedores de Mossoró têm combinado atendimento presencial com pedidos rápidos pelo celular para reduzir custos de operação. A estratégia ajuda a manter receitas em períodos de menor movimento nas lojas físicas.",
-        photoQuery: "smallbusiness,market,entrepreneur",
-        publishedAt: Date.now() - 3600e3 * 4
-      },
-      {
-        id: "seg-1",
-        category: "Segurança Pública",
-        title: "Forças de segurança ampliam rondas em corredores de Mossoró",
-        summary: "Operações preventivas reforçam fiscalização em horários de pico no comércio e bairros.",
-        content: "Polícia Militar, Guarda Civil Municipal e órgãos de trânsito mantêm pontos de bloqueio e patrulhamento ostensivo em avenidas de maior circulação em Mossoró. O objetivo é coibir furtos, infrações e ocorrências em áreas residenciais.",
-        photoQuery: "patrol,police,avenue",
-        publishedAt: Date.now() - 3600e3 * 3
-      },
-      {
-        id: "seg-2",
-        category: "Segurança Pública",
-        title: "Monitoramento urbano em Mossoró integra câmeras e denúncias",
-        summary: "Centrais de despacho buscam reduzir tempo de resposta em ocorrências na zona urbana.",
-        content: "O cruzamento de imagens de vias públicas com registros de emergência tem apoiado o planejamento de viaturas em Mossoró. Especialistas reforçam que a iluminação pública e a cooperação comunitária completam o cerco preventivo.",
-        photoQuery: "controlroom,cameras,security",
-        publishedAt: Date.now() - 3600e3 * 2
-      },
-      {
-        id: "seg-3",
-        category: "Segurança Pública",
-        title: "Defesa Civil e trânsito revisam planos de prevenção em Mossoró",
-        summary: "Equipes mapeiam pontos de alagamento e rotas críticas para chuvas e eventos.",
-        content: "Coordenadorias municipais atualizam protocolos de sinalização, isolamento de áreas de risco e apoio integrado com bombeiros e assistência social em Mossoró.",
-        photoQuery: "emergency,rescue,traffic",
-        publishedAt: Date.now() - 3600e3
-      }
-    ];
+    <div class="empty-state" id="emptyState">
+      <span>🛍️</span>
+      <h3>Estamos preparando nossos achadinhos!</h3>
+      <p>Em breve teremos produtos selecionados para você.</p>
+    </div>
+  </section>
 
-    const EXTRA_POOL = [
-      {
-        category: "Política",
-        title: "Comissões da Câmara de Mossoró analisam projetos de mobilidade",
-        summary: "Pareceres avaliam impacto viário, acessibilidade e prazos de execução na cidade.",
-        content: "Projetos de lei voltados ao transporte urbano e à organização do espaço público em Mossoró seguem para análise técnica antes de irem à votação final.",
-        photoQuery: "mossoro,politics,legislature"
-      },
-      {
-        category: "Economia",
-        title: "Feiras e serviços de Mossoró registram disputa por preço e prazo",
-        summary: "Consumidores comparam ofertas locais e fornecedores priorizam giro rápido de estoque.",
-        content: "A dinâmica econômica de Mossoró reflete maior atenção ao orçamento familiar, impulsionando promoções segmentadas e parcerias com produtores do RN.",
-        photoQuery: "mossoro,economy,trade"
-      },
-      {
-        category: "Segurança Pública",
-        title: "Operação integrada reforça fiscalização em vias de Mossoró",
-        summary: "Ações conjuntas focam prevenção de delitos, documentação e segurança viária.",
-        content: "Equipes em campo realizam abordagens orientativas e preventivas em pontos estratégicos de Mossoró, com foco na redução de sinistros e crimes patrimoniais.",
-        photoQuery: "mossoro,security,operations"
-      }
-    ];
+  <section class="callout">
+    <span>💛</span>
+    <h2>Seu próximo achadinho pode estar aqui!</h2>
+    <p>Explore nossas categorias e descubra novidades.</p>
+    <a href="#categorias" class="secondary-button">Ver categorias</a>
+  </section>
 
-    let activeCategory = "Todas";
-    let articles = [];
-    let currentSpeakingId = null;
-    let modalOpenedAt = 0;
+  <section class="about section" id="sobre">
+    <span class="eyebrow">QUEM SOMOS</span>
+    <h2>Sobre o Garimpo de Ofertas</h2>
+    <p>Somos uma vitrine digital dedicada a reunir produtos e achadinhos de diversas categorias. Nosso objetivo é facilitar sua busca por produtos interessantes e oportunidades de compra.</p>
+  </section>
+</main>
 
-    const $ = (id) => document.getElementById(id);
+<footer class="footer">
+  <a class="brand footer-brand" href="#">🛍️ GARIMPO DE OFERTAS</a>
+  <p>Achou, gostou, aproveitou!</p>
+  <p class="disclosure">
+    Este site participa de programas de afiliados. Podemos receber
+    comissões por compras qualificadas realizadas através dos links
+    disponibilizados, sem custo adicional para o comprador.
+  </p>
+  <p class="copyright">© <span id="year"></span> Garimpo de Ofertas. Todos os direitos reservados.</p>
+</footer>
 
-    function showToast(msg) {
-      const el = $("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
-    }
-
-    function svgFallbackDataUrl(title, category) {
-      const safeTitle = String(title || "MUNDO AGORA AI").replace(/[<>&"]/g, "").slice(0, 42);
-      const safeCat = String(category || "MOSSORÓ").replace(/[<>&"]/g, "");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14223d"/><stop offset="100%" stop-color="#281d4d"/></linearGradient></defs>
-        <rect width="800" height="450" fill="url(#g)"/>
-        <circle cx="670" cy="95" r="140" fill="#3b82f6" fill-opacity="0.16"/>
-        <text x="48" y="86" fill="#93c5fd" font-family="Arial,sans-serif" font-size="22" font-weight="700">MOSSORÓ • ${safeCat.toUpperCase()}</text>
-        <text x="48" y="210" fill="#f8fafc" font-family="Arial,sans-serif" font-size="34" font-weight="700">${safeTitle}</text>
-        <text x="48" y="402" fill="#94a3b8" font-family="Arial,sans-serif" font-size="18">MUNDO AGORA AI • RN</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    function getPhotoUrl(article) {
-      const seed = encodeURIComponent(`mossoro-${article.id || article.photoQuery || "rn"}`);
-      return `https://picsum.photos/seed/${seed}/800/450`;
-    }
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_ARTICLES) || "null");
-        articles = Array.isArray(saved) && saved.length ? saved : SEED_ARTICLES.slice();
-      } catch {
-        articles = SEED_ARTICLES.slice();
-      }
-      let lastRun = Number(localStorage.getItem(STORAGE_KEY_LAST_RUN) || "0");
-      if (!lastRun) {
-        lastRun = Date.now();
-        localStorage.setItem(STORAGE_KEY_LAST_RUN, String(lastRun));
-      }
-      const elapsed = Date.now() - lastRun;
-      if (elapsed >= CYCLE_MS) {
-        const cycles = Math.min(5, Math.floor(elapsed / CYCLE_MS));
-        for (let i = 0; i < cycles; i++) publishAutonomousArticle(false);
-        localStorage.setItem(STORAGE_KEY_LAST_RUN, String(Date.now()));
-      }
-      saveArticles();
-    }
-
-    function saveArticles() {
-      try {
-        localStorage.setItem(STORAGE_KEY_ARTICLES, JSON.stringify(articles.slice(0, 45)));
-      } catch {}
-    }
-
-    function publishAutonomousArticle(notify = true) {
-      const base = EXTRA_POOL[Math.floor(Math.random() * EXTRA_POOL.length)];
-      const now = Date.now();
-      const item = {
-        ...base,
-        id: `mossoro-${base.category.toLowerCase().replace(/\s+/g, "-")}-${now}-${Math.random().toString(36).slice(2, 6)}`,
-        publishedAt: now
-      };
-      articles.unshift(item);
-      saveArticles();
-      renderAll();
-      if (notify) showToast("Nova matéria de Mossoró publicada automaticamente.");
-    }
-
-    function formatTime(ts) {
-      return new Date(ts).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-    }
-
-    function updateTimer() {
-      const lastRun = Number(localStorage.getItem(STORAGE_KEY_LAST_RUN) || Date.now());
-      const remaining = CYCLE_MS - ((Date.now() - lastRun) % CYCLE_MS);
-      if (Date.now() - lastRun >= CYCLE_MS) {
-        localStorage.setItem(STORAGE_KEY_LAST_RUN, String(Date.now()));
-        publishAutonomousArticle(true);
-      }
-      const totalSec = Math.max(0, Math.floor(remaining / 1000));
-      const min = String(Math.floor(totalSec / 60)).padStart(2, "0");
-      const sec = String(totalSec % 60).padStart(2, "0");
-      $("timerPill").textContent = `Próxima em ${min}:${sec}`;
-    }
-
-    function supportsSpeech() {
-      return typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
-    }
-
-    function pickPtVoice() {
-      if (!supportsSpeech()) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      return voices.find((v) => /pt[-_]BR/i.test(v.lang)) || voices.find((v) => /^pt/i.test(v.lang)) || null;
-    }
-
-    function stopSpeech() {
-      if (supportsSpeech()) {
-        try { window.speechSynthesis.cancel(); } catch {}
-      }
-      currentSpeakingId = null;
-      syncAudioButtons();
-    }
-
-    function toggleSpeech(article, event) {
-      if (event) event.stopPropagation();
-      if (!supportsSpeech()) {
-        showToast("Áudio não suportado neste navegador.");
-        syncAudioButtons();
-        return;
-      }
-      if (currentSpeakingId === article.id) {
-        stopSpeech();
-        return;
-      }
-      stopSpeech();
-      const text = `Mossoró, Rio Grande do Norte. ${article.title}. ${article.summary}. ${article.content}`;
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "pt-BR";
-      const voice = pickPtVoice();
-      if (voice) utter.voice = voice;
-      utter.onend = () => { currentSpeakingId = null; syncAudioButtons(); };
-      utter.onerror = () => { currentSpeakingId = null; syncAudioButtons(); showToast("Não foi possível reproduzir o áudio."); };
-      currentSpeakingId = article.id;
-      syncAudioButtons();
-      try {
-        window.speechSynthesis.speak(utter);
-      } catch {
-        currentSpeakingId = null;
-        syncAudioButtons();
-        showToast("Falha ao iniciar o áudio.");
-      }
-    }
-
-    function syncAudioButtons() {
-      const ok = supportsSpeech();
-      document.querySelectorAll("[data-audio-id]").forEach((btn) => {
-        const id = btn.getAttribute("data-audio-id");
-        btn.classList.toggle("playing", ok && currentSpeakingId === id);
-        btn.classList.toggle("unsupported", !ok);
-        btn.title = ok ? (currentSpeakingId === id ? "Parar áudio" : "Ouvir matéria") : "Áudio indisponível";
-      });
-    }
-
-    function openArticleModal(article, event) {
-      if (event) event.stopPropagation();
-      const dialog = $("articleDialog");
-      $("modalImg").src = getPhotoUrl(article);
-      $("modalImg").onerror = () => { $("modalImg").src = svgFallbackDataUrl(article.title, article.category); };
-      $("modalTag").textContent = `Mossoró • ${article.category}`;
-      $("modalTitle").textContent = article.title;
-      $("modalMeta").textContent = `Mossoró/RN • Publicado em ${formatTime(article.publishedAt)}`;
-      $("modalContent").textContent = `${article.summary}\n\n${article.content}`;
-      const modalAudio = $("modalAudioBtn");
-      modalAudio.setAttribute("data-audio-id", article.id);
-      modalAudio.onclick = (e) => toggleSpeech(article, e);
-      syncAudioButtons();
-      modalOpenedAt = Date.now();
-      if (typeof dialog.showModal === "function") {
-        if (!dialog.open) dialog.showModal();
-      } else {
-        dialog.setAttribute("open", "");
-      }
-    }
-
-    function closeArticleModal() {
-      const dialog = $("articleDialog");
-      stopSpeech();
-      if (typeof dialog.close === "function" && dialog.open) dialog.close();
-      else dialog.removeAttribute("open");
-    }
-
-    function renderNav() {
-      const nav = $("categoryNav");
-      nav.innerHTML = "";
-      CATEGORIES.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => { activeCategory = cat; renderAll(); };
-        nav.appendChild(btn);
-      });
-    }
-
-    function renderAll() {
-      renderNav();
-      const filtered = activeCategory === "Todas" ? articles : articles.filter((a) => a.category === activeCategory);
-      const list = filtered.length ? filtered : articles;
-      const hero = list[0];
-      const rest = list.slice(1);
-
-      const heroSec = $("heroSection");
-      heroSec.innerHTML = `
-        <img src="${getPhotoUrl(hero)}" alt="${hero.title.replace(/"/g, "&quot;")}" />
-        <div class="hero-body">
-          <span class="tag">Mossoró • ${hero.category}</span>
-          <h2>${hero.title}</h2>
-          <p class="meta">${hero.summary} • ${formatTime(hero.publishedAt)}</p>
-          <div class="actions">
-            <button class="btn-read" type="button" id="heroReadBtn">Ler mais</button>
-            <button class="btn-audio" type="button" data-audio-id="${hero.id}" aria-label="Ouvir matéria">${HEADPHONE_SVG}</button>
-          </div>
-        </div>
-      `;
-      const heroImg = heroSec.querySelector("img");
-      heroImg.onerror = () => { heroImg.src = svgFallbackDataUrl(hero.title, hero.category); };
-      $("heroReadBtn").onclick = (e) => openArticleModal(hero, e);
-      heroSec.querySelector(".btn-audio").onclick = (e) => toggleSpeech(hero, e);
-
-      const grid = $("articlesGrid");
-      grid.innerHTML = "";
-      rest.forEach((article) => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <img src="${getPhotoUrl(article)}" alt="${article.title.replace(/"/g, "&quot;")}" />
-          <div class="card-body">
-            <span class="tag">Mossoró • ${article.category}</span>
-            <h3>${article.title}</h3>
-            <p>${article.summary}</p>
-            <div class="card-foot">
-              <span class="meta">${formatTime(article.publishedAt)}</span>
-              <div class="actions">
-                <button class="btn-read" type="button">Ler mais</button>
-                <button class="btn-audio" type="button" data-audio-id="${article.id}" aria-label="Ouvir matéria">${HEADPHONE_SVG}</button>
-              </div>
-            </div>
-          </div>
-        `;
-        const img = card.querySelector("img");
-        img.onerror = () => { img.src = svgFallbackDataUrl(article.title, article.category); };
-        card.querySelector(".btn-read").onclick = (e) => openArticleModal(article, e);
-        card.querySelector(".btn-audio").onclick = (e) => toggleSpeech(article, e);
-        grid.appendChild(card);
-      });
-
-      syncAudioButtons();
-    }
-
-    $("closeDialogBtn").onclick = (e) => { e.stopPropagation(); closeArticleModal(); };
-    $("articleDialog").onclick = (e) => {
-      if (Date.now() - modalOpenedAt < 250) return;
-      if (e.target === $("articleDialog")) closeArticleModal();
-    };
-    $("clearCacheBtn").onclick = () => {
-      stopSpeech();
-      localStorage.removeItem(STORAGE_KEY_ARTICLES);
-      localStorage.setItem(STORAGE_KEY_LAST_RUN, String(Date.now()));
-      articles = SEED_ARTICLES.slice();
-      saveArticles();
-      renderAll();
-      showToast("Cache local limpo.");
-    };
-
-    if (supportsSpeech() && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
-      window.speechSynthesis.onvoiceschanged = () => pickPtVoice();
-    }
-
-    loadState();
-    renderAll();
-    updateTimer();
-    setInterval(updateTimer, 1000);
-  </script>
 </body>
 </html>
